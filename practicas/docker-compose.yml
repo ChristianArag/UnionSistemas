@@ -1,0 +1,71 @@
+# ─────────────────────────────────────────────────────────────
+#  Prácticas Preprofesionales F_AA_119 (UnionSistemas)
+#  Servicios: practicas-backend (FastAPI) y practicas-frontend (Next.js)
+#  Conectados a la BD compartida en el volumen union_sistemas_db_data
+# ─────────────────────────────────────────────────────────────
+
+services:
+  practicas-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: union-practicas-backend:latest
+    container_name: union_practicas_backend
+    restart: unless-stopped
+    ports:
+      - "${PRACTICAS_API_PORT:-8000}:8000"
+    environment:
+      APP_ENV: "production"
+      DEBUG: "false"
+      API_PREFIX: "/api/v1"
+      CORS_ORIGINS: "http://localhost:${PRACTICAS_PORT:-3002},http://localhost:${POLIEMPLEO_PORT:-3001},http://localhost:3000,http://practicas-frontend:3002,http://${SERVER_IP:-localhost}:${PRACTICAS_PORT:-3002}"
+      USE_SQLITE: "true"
+      SQLITE_URL: "sqlite+aiosqlite:////database/union_sistemas.db"
+      USE_LOCAL_CONFIG: "true"
+      LOCAL_CONFIG_PATH: "/app/shared/config/plantilla_F_AA_119_v4.json"
+      TEMPLATES_DIR: "/app/storage/templates"
+      GENERATED_DIR: "/app/storage/generated"
+      UPLOADS_DIR: "/app/storage/datafile"
+      DGIP_ENABLED: "true"
+      DGIP_BACKEND: "sqlite"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+    volumes:
+      - union_db_data:/database
+      - ./storage/datafile:/app/storage/datafile
+      - ./storage/generated:/app/storage/generated
+      - ./shared:/app/shared:ro
+      - ./storage/templates:/app/storage/templates:ro
+    networks:
+      - union_net
+
+  practicas-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: "http://${SERVER_IP:-localhost}:${PRACTICAS_API_PORT:-8000}/api/v1"
+        NEXT_PUBLIC_POLIEMPLEO_URL: "http://${SERVER_IP:-localhost}:${POLIEMPLEO_PORT:-3001}"
+    image: union-practicas-frontend:latest
+    container_name: union_practicas_frontend
+    restart: unless-stopped
+    ports:
+      - "${PRACTICAS_PORT:-3002}:3002"
+    environment:
+      NODE_ENV: "production"
+      PORT: "3002"
+      NEXT_PUBLIC_API_URL: "http://${SERVER_IP:-localhost}:${PRACTICAS_API_PORT:-8000}/api/v1"
+      NEXT_PUBLIC_POLIEMPLEO_URL: "http://${SERVER_IP:-localhost}:${POLIEMPLEO_PORT:-3001}"
+    depends_on:
+      - practicas-backend
+    networks:
+      - union_net
+
+volumes:
+  union_db_data:
+    name: union_sistemas_db_data
+    external: true
+
+networks:
+  union_net:
+    name: union_sistemas_net
+    external: true

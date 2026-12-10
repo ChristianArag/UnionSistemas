@@ -1,0 +1,2320 @@
+{
+  "id": "F_AA_119_v4",
+  "version": "F_AA_119_v4",
+  "tipo_documento": "INFORME DE PRÁCTICAS PREPROFESIONALES",
+  "institucion": "ESCUELA POLITÉCNICA NACIONAL",
+  "activa": true,
+  "plantilla_xlsx_path": "storage/templates/F_AA_119_v4.xlsx",
+  "grid": {
+    "max_col": "J",
+    "max_row": 114,
+    "frozen_rows": 0,
+    "frozen_cols": 0,
+    "hidden_rows": [
+      17,
+      18
+    ],
+    "column_widths": {
+      "A": 13.85546875,
+      "B": 12.5703125,
+      "C": 15.28515625,
+      "D": 13.7109375,
+      "E": 9.0,
+      "F": 10.0,
+      "G": 12.5703125,
+      "H": 10.0,
+      "I": 13.5703125,
+      "J": 12.5703125
+    },
+    "show_headers": true
+  },
+  "merges": [
+    "A100:E100",
+    "A101:E101",
+    "A105:E105",
+    "A106:B106",
+    "A109:E109",
+    "A10:B10",
+    "A110:E110",
+    "A11:B11",
+    "A12:B12",
+    "A13:B13",
+    "A15:C15",
+    "A16:C16",
+    "A17:C17",
+    "A18:C18",
+    "A19:J19",
+    "A20:J20",
+    "A21:C21",
+    "A22:C22",
+    "A23:C23",
+    "A24:J24",
+    "A25:J25",
+    "A27:J27",
+    "A28:J28",
+    "A29:J29",
+    "A30:C30",
+    "A31:C31",
+    "A32:C32",
+    "A33:C33",
+    "A35:B35",
+    "A36:B37",
+    "A38:B39",
+    "A3:J3",
+    "A40:B41",
+    "A42:J42",
+    "A43:J43",
+    "A44:J44",
+    "A45:J45",
+    "A46:J46",
+    "A47:B47",
+    "A48:J48",
+    "A49:B49",
+    "A4:J4",
+    "A54:G54",
+    "A55:J55",
+    "A56:J56",
+    "A57:J57",
+    "A58:J58",
+    "A59:H60",
+    "A5:B5",
+    "A61:J61",
+    "A62:J62",
+    "A63:J63",
+    "A64:J64",
+    "A65:F65",
+    "A66:F66",
+    "A67:F67",
+    "A68:F68",
+    "A69:F69",
+    "A6:B6",
+    "A70:J70",
+    "A71:J71",
+    "A72:J72",
+    "A73:J73",
+    "A75:J75",
+    "A76:J76",
+    "A77:J77",
+    "A78:C78",
+    "A79:C79",
+    "A7:J7",
+    "A80:C80",
+    "A81:J81",
+    "A82:J82",
+    "A83:F83",
+    "A84:F84",
+    "A85:F85",
+    "A86:F86",
+    "A87:J88",
+    "A89:J89",
+    "A8:J8",
+    "A90:J90",
+    "A91:J91",
+    "A92:J93",
+    "A95:J95",
+    "A96:J96",
+    "A97:E97",
+    "A98:B98",
+    "A99:E99",
+    "A9:J9",
+    "B102:E102",
+    "B103:E103",
+    "B112:E112",
+    "B113:E113",
+    "B14:F14",
+    "B26:E26",
+    "B53:J53",
+    "C106:E106",
+    "C10:J10",
+    "C11:J11",
+    "C12:J12",
+    "C13:J13",
+    "C36:C37",
+    "C38:C39",
+    "C40:C41",
+    "C47:J47",
+    "C5:J5",
+    "C98:E98",
+    "D15:J15",
+    "D16:J16",
+    "D17:J17",
+    "D18:J18",
+    "D21:J21",
+    "D22:J22",
+    "D23:J23",
+    "D30:J30",
+    "D31:J31",
+    "D32:J32",
+    "D33:J33",
+    "D36:D37",
+    "D38:D39",
+    "D40:D41",
+    "D49:E49",
+    "D6:J6",
+    "D78:E78",
+    "D79:E79",
+    "D80:E80",
+    "E35:J35",
+    "E74:F74",
+    "E94:F94",
+    "F100:J100",
+    "F101:J101",
+    "F105:J105",
+    "F106:H106",
+    "F107:H107",
+    "F108:H108",
+    "F109:J109",
+    "F36:J36",
+    "F37:J37",
+    "F38:J38",
+    "F39:J39",
+    "F40:J40",
+    "F41:J41",
+    "F78:J78",
+    "F79:J79",
+    "F80:J80",
+    "F97:J97",
+    "F98:G98",
+    "F99:J99",
+    "G102:J102",
+    "G103:J103",
+    "G110:I110",
+    "G112:J112",
+    "G49:H49",
+    "G74:J74",
+    "G94:J94",
+    "H54:J54",
+    "H98:J98",
+    "I106:J106",
+    "I107:J107",
+    "I108:J108",
+    "I26:J26",
+    "I49:J51",
+    "I52:J52",
+    "I83:J83",
+    "I84:J84",
+    "I85:J85",
+    "I86:J86"
+  ],
+  "fases": [
+    {
+      "id": "metadatos_formulario",
+      "titulo": "Encabezado",
+      "orden": 0,
+      "rango_filas": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "fase_1_registro_estudiante",
+      "titulo": "1–4. Registro / Prácticas",
+      "orden": 1,
+      "rango_filas": [
+        9,
+        44
+      ]
+    },
+    {
+      "id": "fase_2_entidad_receptora",
+      "titulo": "5. Entidad Receptora",
+      "orden": 2,
+      "rango_filas": [
+        45,
+        70
+      ]
+    },
+    {
+      "id": "fase_3_tutor_academico",
+      "titulo": "6. Tutor Académico",
+      "orden": 3,
+      "rango_filas": [
+        71,
+        89
+      ]
+    },
+    {
+      "id": "fase_4_comision_practicas",
+      "titulo": "7. Comisión",
+      "orden": 4,
+      "rango_filas": [
+        91,
+        95
+      ]
+    },
+    {
+      "id": "trazabilidad_firmas_y_aprobaciones",
+      "titulo": "8. Firmas",
+      "orden": 5,
+      "rango_filas": [
+        96,
+        114
+      ]
+    }
+  ],
+  "campos": [
+    {
+      "path": "metadatos_formulario.carrera",
+      "celda": "C5",
+      "label": "Carrera",
+      "tipo": "string",
+      "fase": "metadatos_formulario",
+      "requerido": true,
+      "columna_ui": "C",
+      "fila_ui": 5,
+      "readonly": true,
+      "autocompleteField": "carrera"
+    },
+    {
+      "path": "metadatos_formulario.modalidad",
+      "celda": "C6",
+      "label": "Modalidad",
+      "tipo": "enum",
+      "fase": "metadatos_formulario",
+      "requerido": true,
+      "columna_ui": "C",
+      "fila_ui": 6,
+      "opciones": [
+        "PRESENCIAL",
+        "SEMIPRESENCIAL",
+        "DUAL",
+        "EN_LINEA"
+      ]
+    },
+    {
+      "path": "fase_1_registro_estudiante.entidad_receptora.razon_social",
+      "celda": "C10",
+      "label": "Razón Social",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "C",
+      "fila_ui": 10
+    },
+    {
+      "path": "fase_1_registro_estudiante.entidad_receptora.ruc",
+      "celda": "C11",
+      "label": "RUC",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "C",
+      "fila_ui": 11
+    },
+    {
+      "path": "fase_1_registro_estudiante.entidad_receptora.direccion",
+      "celda": "C12",
+      "label": "Dirección",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "C",
+      "fila_ui": 12
+    },
+    {
+      "path": "fase_1_registro_estudiante.entidad_receptora.correo_electronico",
+      "celda": "C13",
+      "label": "Correo Electrónico",
+      "tipo": "email",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "C",
+      "fila_ui": 13
+    },
+    {
+      "path": "fase_1_registro_estudiante.entidad_receptora.ciudad",
+      "celda": "B14",
+      "label": "Ciudad",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "B",
+      "fila_ui": 14
+    },
+    {
+      "path": "fase_1_registro_estudiante.entidad_receptora.telefono",
+      "celda": "H14",
+      "label": "Teléfono",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 14
+    },
+    {
+      "path": "fase_1_registro_estudiante.entidad_receptora.celular",
+      "celda": "J14",
+      "label": "Celular",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "J",
+      "fila_ui": 14
+    },
+    {
+      "path": "fase_1_registro_estudiante.entidad_receptora.tipo_entidad",
+      "celda": "D15",
+      "label": "Tipo de Entidad Receptora",
+      "tipo": "enum",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 15,
+      "opciones": [
+        "PUBLICA",
+        "PRIVADA",
+        "ONG"
+      ]
+    },
+    {
+      "path": "fase_1_registro_estudiante.entidad_receptora.responsable_nombre",
+      "celda": "D16",
+      "label": "Responsable de la Entidad Receptora",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 16
+    },
+    {
+      "path": "fase_1_registro_estudiante.datos_practicante.nombres_apellidos",
+      "celda": "D21",
+      "label": "Nombres y Apellidos",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 21,
+      "readonly": true,
+      "autocompleteField": "nombres_apellidos"
+    },
+    {
+      "path": "fase_1_registro_estudiante.datos_practicante.numero_identificacion",
+      "celda": "D22",
+      "label": "Número de Documento de Identificación",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 22,
+      "readonly": true,
+      "autocompleteField": "cedula"
+    },
+    {
+      "path": "fase_1_registro_estudiante.datos_practicante.creditos_aprobados",
+      "celda": "D23",
+      "label": "Créditos aprobados",
+      "tipo": "number",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 23,
+      "readonly": true,
+      "autocompleteField": "creditos_aprobados"
+    },
+    {
+      "path": "fase_1_registro_estudiante.datos_practicante.nombres_apellidos",
+      "celda": "B26",
+      "label": "Nombre (declaración)",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 26,
+      "readonly": true,
+      "autocompleteField": "nombres_apellidos"
+    },
+    {
+      "path": "fase_1_registro_estudiante.datos_practicante.numero_identificacion",
+      "celda": "I26",
+      "label": "No. documento (declaración)",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 26,
+      "readonly": true,
+      "autocompleteField": "cedula"
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.tipo_practica",
+      "celda": "D30",
+      "label": "Tipo de Práctica Preprofesional",
+      "tipo": "enum",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 30,
+      "opciones": [
+        "LABORAL",
+        "SERVICIO_COMUNITARIO"
+      ]
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.campo_amplio",
+      "celda": "D31",
+      "label": "Campo Amplio",
+      "tipo": "enum",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 31,
+      "opciones": [
+        "EDUCACION",
+        "ARTES Y HUMANIDADES",
+        "CIENCIAS SOCIALES, PERIODISMO, INFORMACION Y DERECHO",
+        "ADMINISTRACION",
+        "CIENCIAS NATURALES, MATEMATICAS Y ESTADISTICA",
+        "TECNOLOGIAS DE LA INFORMACION Y LA COMUNICACIÓN (TIC)",
+        "INGENIERIA, INDUSTRIA Y CONSTRUCCIÓN",
+        "AGRICULTURA, SOLVICULTURA, PESCA Y VETERINARIA",
+        "SALUD Y BIENESTAR",
+        "SERVICIOS"
+      ]
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.campo_especifico",
+      "celda": "D32",
+      "label": "Campo Específico",
+      "tipo": "enum",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 32,
+      "opciones": [
+        "Educación",
+        "Artes",
+        "Humanidades",
+        "Idiomas",
+        "Ciencias sociales y del comportamiento",
+        "Periodismo e información",
+        "Derecho",
+        "Educación comercial y administración",
+        "Ciencias biológicas y afines",
+        "Medio ambiente",
+        "Ciencias físicas",
+        "Matemáticas y estadística",
+        "Tecnologías de la información y la comunicación (TIC)",
+        "Ingeniería y profesiones afines",
+        "Industria y producción",
+        "Arquitectura y construcción",
+        "Agricultura",
+        "Silvicultura",
+        "Pesca",
+        "Veterinaria",
+        "Salud",
+        "Bienestar",
+        "Servicios personales",
+        "Servicios de seguridad",
+        "Servicios de transporte",
+        "Servicios para el medio ambiente"
+      ]
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.tutor_academico_epn",
+      "celda": "D33",
+      "label": "Tutor Académico de la Práctica (EPN)",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 33,
+      "readonly": true,
+      "autocompleteField": "tutor_academico"
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.convenio_si",
+      "celda": "C36",
+      "label": "Convenio SI",
+      "tipo": "mark",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "C",
+      "fila_ui": 36,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.convenio_no",
+      "celda": "D36",
+      "label": "Convenio NO",
+      "tipo": "mark",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "D",
+      "fila_ui": 36,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.proyecto_investigacion_si",
+      "celda": "C38",
+      "label": "Proyecto Investigación SI",
+      "tipo": "mark",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "C",
+      "fila_ui": 38,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.proyecto_investigacion_no",
+      "celda": "D38",
+      "label": "Proyecto Investigación NO",
+      "tipo": "mark",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "D",
+      "fila_ui": 38,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.proyecto_vinculacion_si",
+      "celda": "C40",
+      "label": "Proyecto Vinculación SI",
+      "tipo": "mark",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "C",
+      "fila_ui": 40,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.proyecto_vinculacion_no",
+      "celda": "D40",
+      "label": "Proyecto Vinculación NO",
+      "tipo": "mark",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "D",
+      "fila_ui": 40,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.codigo",
+      "celda": "F36",
+      "label": "Código Convenio",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 36
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.titulo",
+      "celda": "F37",
+      "label": "Título Convenio",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 37
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.proyecto_investigacion_codigo",
+      "celda": "F38",
+      "label": "Código Proyecto Investigación",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 38
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.proyecto_investigacion_titulo",
+      "celda": "F39",
+      "label": "Título Proyecto Investigación",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 39
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.proyecto_vinculacion_codigo",
+      "celda": "F40",
+      "label": "Código Proyecto Vinculación",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 40
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.relacion_institucional.proyecto_vinculacion_titulo",
+      "celda": "F41",
+      "label": "Título Proyecto Vinculación",
+      "tipo": "string",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 41
+    },
+    {
+      "path": "fase_1_registro_estudiante.informacion_practicas.asignaturas_mayor_utilidad",
+      "celda": "A43",
+      "label": "Asignaturas / temáticas de mayor utilidad",
+      "tipo": "textarea",
+      "fase": "fase_1_registro_estudiante",
+      "requerido": false,
+      "columna_ui": "A",
+      "fila_ui": 43
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.area_asignada",
+      "celda": "C47",
+      "label": "Área asignada",
+      "tipo": "string",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": true,
+      "columna_ui": "C",
+      "fila_ui": 47
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.periodo.fecha_inicio",
+      "celda": "D49",
+      "label": "Fecha Inicio",
+      "tipo": "date",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": true,
+      "columna_ui": "D",
+      "fila_ui": 49
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.periodo.fecha_terminacion",
+      "celda": "G49",
+      "label": "Fecha Terminación",
+      "tipo": "date",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": true,
+      "columna_ui": "G",
+      "fila_ui": 49
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.lunes.0.inicio",
+      "celda": "B51",
+      "label": "Lunes Inicio",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 51
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.martes.0.inicio",
+      "celda": "C51",
+      "label": "Martes Inicio",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "C",
+      "fila_ui": 51
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.miercoles.0.inicio",
+      "celda": "D51",
+      "label": "Miércoles Inicio",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "D",
+      "fila_ui": 51
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.jueves.0.inicio",
+      "celda": "E51",
+      "label": "Jueves Inicio",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "E",
+      "fila_ui": 51
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.viernes.0.inicio",
+      "celda": "F51",
+      "label": "Viernes Inicio",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 51
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.sabado.0.inicio",
+      "celda": "G51",
+      "label": "Sábado Inicio",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 51
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.domingo.0.inicio",
+      "celda": "H51",
+      "label": "Domingo Inicio",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 51
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.lunes.0.fin",
+      "celda": "B52",
+      "label": "Lunes Fin",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 52
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.martes.0.fin",
+      "celda": "C52",
+      "label": "Martes Fin",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "C",
+      "fila_ui": 52
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.miercoles.0.fin",
+      "celda": "D52",
+      "label": "Miércoles Fin",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "D",
+      "fila_ui": 52
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.jueves.0.fin",
+      "celda": "E52",
+      "label": "Jueves Fin",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "E",
+      "fila_ui": 52
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.viernes.0.fin",
+      "celda": "F52",
+      "label": "Viernes Fin",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 52
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.sabado.0.fin",
+      "celda": "G52",
+      "label": "Sábado Fin",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 52
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horario_semanal.domingo.0.fin",
+      "celda": "H52",
+      "label": "Domingo Fin",
+      "tipo": "time",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 52
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.total_horas_semanales",
+      "celda": "I52",
+      "label": "Total horas semanales",
+      "tipo": "number",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": true,
+      "columna_ui": "I",
+      "fila_ui": 52,
+      "readonly": true,
+      "autocompleteField": "total_horas_semanales"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.considera_hora_almuerzo",
+      "celda": "B53",
+      "label": "Considera Hora de Almuerzo (Sí / No)",
+      "tipo": "enum",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": true,
+      "opciones": [
+        "Sí",
+        "No"
+      ],
+      "columna_ui": "B",
+      "fila_ui": 53,
+      "ui_only": true,
+      "ui_embed": "observaciones_panel"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.horas_almuerzo",
+      "celda": "B53",
+      "label": "Duración Almuerzo (horas)",
+      "tipo": "number",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 53,
+      "ui_only": true,
+      "ui_embed": "observaciones_panel"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.dias_hora_almuerzo",
+      "celda": "B53",
+      "label": "Días que Aplica Hora de Almuerzo",
+      "tipo": "object",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 53,
+      "ui_only": true,
+      "ui_embed": "observaciones_panel"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.practica_remunerada",
+      "celda": "B53",
+      "label": "Pasantía Remunerada / Pagada (Sí / No)",
+      "tipo": "enum",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": true,
+      "opciones": [
+        "Sí",
+        "No"
+      ],
+      "columna_ui": "B",
+      "fila_ui": 53,
+      "ui_only": true,
+      "ui_embed": "observaciones_panel"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.valor_mensual_cancelado",
+      "celda": "B53",
+      "label": "Valor Mensual Cancelado ($)",
+      "tipo": "number",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 53,
+      "ui_only": true,
+      "ui_embed": "observaciones_panel"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.observaciones_horario",
+      "celda": "B53",
+      "label": "Observaciones",
+      "tipo": "textarea",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 53,
+      "pdf_celda": "B53",
+      "ui_embed": "observaciones_panel"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.numero_total_horas_practicas",
+      "celda": "H54",
+      "label": "Número total de horas de prácticas",
+      "tipo": "number",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": true,
+      "columna_ui": "H",
+      "fila_ui": 54,
+      "readonly": true,
+      "autocompleteField": "numero_total_horas_practicas",
+      "pdf_celda": "H54"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.descripcion_actividades.principales_desarrolladas",
+      "celda": "A56",
+      "label": "Principales actividades desarrolladas",
+      "tipo": "textarea",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": true,
+      "columna_ui": "A",
+      "fila_ui": 56,
+      "pdf_celda": "A56"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.descripcion_actividades.habilidades_adquiridas",
+      "celda": "A58",
+      "label": "Habilidades adquiridas",
+      "tipo": "textarea",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": true,
+      "columna_ui": "A",
+      "fila_ui": 58,
+      "pdf_celda": "A58"
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.seguimiento_tutor_epn.realizado_si",
+      "celda": "J59",
+      "label": "Seguimiento tutor EPN (SI)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "J",
+      "fila_ui": 59,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.seguimiento_tutor_epn.realizado_no",
+      "celda": "J60",
+      "label": "Seguimiento tutor EPN (NO)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "J",
+      "fila_ui": 60,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.seguimiento_tutor_epn.observaciones",
+      "celda": "A62",
+      "label": "Observaciones seguimiento",
+      "tipo": "textarea",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "A",
+      "fila_ui": 62
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.asistencia_puntualidad_excelente",
+      "celda": "G66",
+      "label": "Asistencia y Puntualidad (Excelente)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 66,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.asistencia_puntualidad_muy_buena",
+      "celda": "H66",
+      "label": "Asistencia y Puntualidad (Muy Buena)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 66,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.asistencia_puntualidad_satisfactoria",
+      "celda": "I66",
+      "label": "Asistencia y Puntualidad (Satisfactoria)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 66,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.asistencia_puntualidad_deficiente",
+      "celda": "J66",
+      "label": "Asistencia y Puntualidad (Deficiente)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "J",
+      "fila_ui": 66,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.desempeno_excelente",
+      "celda": "G67",
+      "label": "Desempeño (Excelente)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 67,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.desempeno_muy_buena",
+      "celda": "H67",
+      "label": "Desempeño (Muy Buena)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 67,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.desempeno_satisfactoria",
+      "celda": "I67",
+      "label": "Desempeño (Satisfactoria)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 67,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.desempeno_deficiente",
+      "celda": "J67",
+      "label": "Desempeño (Deficiente)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "J",
+      "fila_ui": 67,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.motivacion_excelente",
+      "celda": "G68",
+      "label": "Motivación (Excelente)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 68,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.motivacion_muy_buena",
+      "celda": "H68",
+      "label": "Motivación (Muy Buena)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 68,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.motivacion_satisfactoria",
+      "celda": "I68",
+      "label": "Motivación (Satisfactoria)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 68,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.motivacion_deficiente",
+      "celda": "J68",
+      "label": "Motivación (Deficiente)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "J",
+      "fila_ui": 68,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.conocimientos_destrezas_excelente",
+      "celda": "G69",
+      "label": "Conocimientos, Destrezas y Valores (Excelente)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 69,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.conocimientos_destrezas_muy_buena",
+      "celda": "H69",
+      "label": "Conocimientos, Destrezas y Valores (Muy Buena)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 69,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.conocimientos_destrezas_satisfactoria",
+      "celda": "I69",
+      "label": "Conocimientos, Destrezas y Valores (Satisfactoria)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 69,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_2_entidad_receptora.actividades_realizadas.evaluacion_cualitativa.conocimientos_destrezas_deficiente",
+      "celda": "J69",
+      "label": "Conocimientos, Destrezas y Valores (Deficiente)",
+      "tipo": "mark",
+      "fase": "fase_2_entidad_receptora",
+      "requerido": false,
+      "columna_ui": "J",
+      "fila_ui": 69,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.conformidad_plan.conforme_si",
+      "celda": "B74",
+      "label": "Conformidad plan (SI)",
+      "tipo": "mark",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 74,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.conformidad_plan.conforme_no",
+      "celda": "D74",
+      "label": "Conformidad plan (NO)",
+      "tipo": "mark",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "D",
+      "fila_ui": 74,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.conformidad_plan.observaciones",
+      "celda": "G74",
+      "label": "Observaciones conformidad",
+      "tipo": "textarea",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 74
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.novedades_reportadas",
+      "celda": "A76",
+      "label": "Novedades reportadas",
+      "tipo": "textarea",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "A",
+      "fila_ui": 76
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.registro_actividades_seguimiento.0.actividad",
+      "celda": "A79",
+      "label": "Actividad seguimiento 1",
+      "tipo": "string",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "A",
+      "fila_ui": 79
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.registro_actividades_seguimiento.0.fecha",
+      "celda": "D79",
+      "label": "Fecha seguimiento 1",
+      "tipo": "date",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "D",
+      "fila_ui": 79
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.registro_actividades_seguimiento.0.resultados_obtenidos",
+      "celda": "F79",
+      "label": "Resultados seguimiento 1",
+      "tipo": "string",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 79
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.registro_actividades_seguimiento.1.actividad",
+      "celda": "A80",
+      "label": "Actividad seguimiento 2",
+      "tipo": "string",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "A",
+      "fila_ui": 80
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.registro_actividades_seguimiento.1.fecha",
+      "celda": "D80",
+      "label": "Fecha seguimiento 2",
+      "tipo": "date",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "D",
+      "fila_ui": 80
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.registro_actividades_seguimiento.1.resultados_obtenidos",
+      "celda": "F80",
+      "label": "Resultados seguimiento 2",
+      "tipo": "string",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "F",
+      "fila_ui": 80
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.recomienda_entidad_receptora_si",
+      "celda": "G84",
+      "label": "Recomienda entidad receptora (SI)",
+      "tipo": "mark",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 84,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.recomienda_entidad_receptora_no",
+      "celda": "H84",
+      "label": "Recomienda entidad receptora (NO)",
+      "tipo": "mark",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 84,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.aporta_perfil_egreso_si",
+      "celda": "G85",
+      "label": "Aporta perfil egreso (SI)",
+      "tipo": "mark",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 85,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.aporta_perfil_egreso_no",
+      "celda": "H85",
+      "label": "Aporta perfil egreso (NO)",
+      "tipo": "mark",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 85,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.recomienda_aprobacion_si",
+      "celda": "G86",
+      "label": "Recomienda aprobación (SI)",
+      "tipo": "mark",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 86,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.recomienda_aprobacion_no",
+      "celda": "H86",
+      "label": "Recomienda aprobación (NO)",
+      "tipo": "mark",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 86,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.observaciones_acciones_mejora",
+      "celda": "A87",
+      "label": "Observaciones / acciones de mejora",
+      "tipo": "textarea",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "A",
+      "fila_ui": 87,
+      "pdf_celda": "A87"
+    },
+    {
+      "path": "fase_4_comision_practicas.recomendacion_comision.avala_aprobacion_si",
+      "celda": "B94",
+      "label": "Avala aprobación comisión (SI)",
+      "tipo": "mark",
+      "fase": "fase_4_comision_practicas",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 94,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_4_comision_practicas.recomendacion_comision.avala_aprobacion_no",
+      "celda": "D94",
+      "label": "Avala aprobación comisión (NO)",
+      "tipo": "mark",
+      "fase": "fase_4_comision_practicas",
+      "requerido": false,
+      "columna_ui": "D",
+      "fila_ui": 94,
+      "validacion": {
+        "patron": "^[xX]?$",
+        "mensaje": "Solo se permite x o X"
+      }
+    },
+    {
+      "path": "fase_4_comision_practicas.recomendacion_comision.observaciones",
+      "celda": "G94",
+      "label": "Observaciones comisión",
+      "tipo": "textarea",
+      "fase": "fase_4_comision_practicas",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 94
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.tutor_academico.fecha_revision",
+      "celda": "C98",
+      "label": "Tutor — Fecha revisión",
+      "tipo": "date",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "C",
+      "fila_ui": 98
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.entidad_receptora.fecha_revision",
+      "celda": "H98",
+      "label": "Entidad — Fecha revisión",
+      "tipo": "date",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "H",
+      "fila_ui": 98
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.tutor_academico.nombre",
+      "celda": "B102",
+      "label": "Tutor — Nombre",
+      "tipo": "string",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 102
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.entidad_receptora.nombre",
+      "celda": "G102",
+      "label": "Entidad — Nombre",
+      "tipo": "string",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 102
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.tutor_academico.identificacion",
+      "celda": "B103",
+      "label": "Tutor — C.I.",
+      "tipo": "string",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 103
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.entidad_receptora.identificacion",
+      "celda": "G103",
+      "label": "Entidad — C.I.",
+      "tipo": "string",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 103
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.comision_practicas.fecha_entrega",
+      "celda": "C106",
+      "label": "Comisión — Fecha revisión",
+      "tipo": "date",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "C",
+      "fila_ui": 106
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.comision_practicas.fecha_aprobacion",
+      "celda": "I107",
+      "label": "Decano — Fecha aprobación",
+      "tipo": "date",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 107
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.decano_director.fecha_entrega",
+      "celda": "I106",
+      "label": "Decano — Fecha entrega",
+      "tipo": "date",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 106
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.decano_director.fecha_registro_saew",
+      "celda": "I108",
+      "label": "Fecha registro SAEW",
+      "tipo": "date",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 108
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.comision_practicas.nombre",
+      "celda": "B112",
+      "label": "Comisión — Nombre",
+      "tipo": "string",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 112
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.decano_director.nombre",
+      "celda": "G112",
+      "label": "Decano — Nombre",
+      "tipo": "string",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 112
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.comision_practicas.identificacion",
+      "celda": "B113",
+      "label": "Comisión — C.I.",
+      "tipo": "string",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "B",
+      "fila_ui": 113
+    },
+    {
+      "path": "trazabilidad_firmas_y_aprobaciones.decano_director.identificacion",
+      "celda": "G113",
+      "label": "Decano — C.I.",
+      "tipo": "string",
+      "fase": "trazabilidad_firmas_y_aprobaciones",
+      "requerido": false,
+      "columna_ui": "G",
+      "fila_ui": 113
+    },
+    {
+      "path": "metadatos_formulario.facultad",
+      "celda": "A4",
+      "label": "Facultad",
+      "tipo": "string",
+      "fase": "metadatos_formulario",
+      "requerido": true,
+      "columna_ui": "A",
+      "fila_ui": 4,
+      "readonly": true,
+      "autocompleteField": "facultad"
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.recomienda_entidad_receptora_observaciones",
+      "celda": "I84",
+      "label": "Recomienda entidad receptora (Observaciones)",
+      "tipo": "string",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 84
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.aporta_perfil_egreso_observaciones",
+      "celda": "I85",
+      "label": "Aporta perfil egreso (Observaciones)",
+      "tipo": "string",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 85
+    },
+    {
+      "path": "fase_3_tutor_academico.seguimiento_y_evaluacion.recomendaciones_finales.recomienda_aprobacion_observaciones",
+      "celda": "I86",
+      "label": "Recomienda aprobación (Observaciones)",
+      "tipo": "string",
+      "fase": "fase_3_tutor_academico",
+      "requerido": false,
+      "columna_ui": "I",
+      "fila_ui": 86
+    }
+  ],
+  "etiquetas_estaticas": [
+    {
+      "celda": "I1",
+      "texto": "FORMULARIO",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "J1",
+      "texto": "F_AA_119",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "I2",
+      "texto": "VERSIÓN",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "J2",
+      "texto": "4",
+      "estilo": "label"
+    },
+    {
+      "celda": "A3",
+      "texto": "ESCUELA POLITÉCNICA NACIONAL",
+      "estilo": "titulo_institucion"
+    },
+    {
+      "celda": "A5",
+      "texto": "CARRERA:",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "A6",
+      "texto": "MODALIDAD:",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "A7",
+      "texto": "INFORME DE PRÁCTICAS PREPROFESIONALES \n(PRÁCTICAS LABORALES O SERVICIO COMUNITARIO)",
+      "estilo": "titulo"
+    },
+    {
+      "celda": "A9",
+      "texto": "1. DATOS DE LA ENTIDAD RECEPTORA",
+      "estilo": "seccion"
+    },
+    {
+      "celda": "A10",
+      "texto": "Razón Social:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A11",
+      "texto": "RUC:",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "A12",
+      "texto": "Dirección:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A13",
+      "texto": "Correo Electrónico:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A14",
+      "texto": "Ciudad:",
+      "estilo": "label"
+    },
+    {
+      "celda": "G14",
+      "texto": "Teléfono:",
+      "estilo": "label"
+    },
+    {
+      "celda": "I14",
+      "texto": "Celular:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A15",
+      "texto": "Tipo de Entidad Receptora:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A16",
+      "texto": "Responsable de la Entidad Receptora:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A20",
+      "texto": "2. DATOS DEL PRACTICANTE",
+      "estilo": "seccion"
+    },
+    {
+      "celda": "A21",
+      "texto": "Nombres y Apellidos:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A22",
+      "texto": "Número de Documento de Identificación:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A23",
+      "texto": "Créditos aprobados:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A25",
+      "texto": "3. RESPONSABILIDAD DE LA INFORMACIÓN Y CONSENTIMIENTO DE TRATAMIENTO DE DATOS",
+      "estilo": "seccion"
+    },
+    {
+      "celda": "A26",
+      "texto": "Yo, ",
+      "estilo": "label"
+    },
+    {
+      "celda": "F26",
+      "texto": ", con documento de identidad No.",
+      "estilo": "label"
+    },
+    {
+      "celda": "A27",
+      "texto": "declaro bajo juramento que la información de este formulario, así como la documentación adjunta al presente es veraz, legítima y auténtica. \nAutorizo a la Escuela Politécnica Nacional para que pueda hacer uso de la información de este formulario, así como de la documentación adjunta para el análisis de la presente solicitud. Así también, autorizo a la Escuela Politécnica Nacional valide y verifique documentalmente en cualquier momento la información y documentación proporcionada por mi persona.\nTengo conocimiento que la Escuela Politécnica Nacional se reserva el derecho de iniciar las acciones administrativas a las que hubiere lugar para comprobar la veracidad, legitimidad y autenticidad de la información y documentación presentada, en caso de identificar lo contrario, se procederá a archivar el trámite sin perjuicio del inicio de los procesos o la aplicación de las sanciones que se puedan ejecutar en el marco del Código Orgánico Integral Penal (Art. 328, Art. 328.1), de la Ley Orgánica para La Optimización y Eficiencia de Trámites Administrativos (Art. 3 y Art. 10), de la Ley Orgánica de Educación Superior (Art. 207), así como del Reglamento de Disciplina y Sanciones de la Institución.",
+      "estilo": "label"
+    },
+    {
+      "celda": "A29",
+      "texto": "4. INFORMACIÓN SOBRE LAS PRÁCTICAS PREPROFESIONALES",
+      "estilo": "seccion"
+    },
+    {
+      "celda": "A30",
+      "texto": "Tipo de Práctica Preprofesional:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A31",
+      "texto": "Campo Amplio:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A32",
+      "texto": "Campo Específico:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A33",
+      "texto": "Tutor Académico de la Práctica (EPN):",
+      "estilo": "label"
+    },
+    {
+      "celda": "A35",
+      "texto": "RELACIÓN CON",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "C35",
+      "texto": "SI",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "D35",
+      "texto": "NO",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "E35",
+      "texto": "DETALLE",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "A36",
+      "texto": "Convenio",
+      "estilo": "label"
+    },
+    {
+      "celda": "E36",
+      "texto": "Código",
+      "estilo": "label"
+    },
+    {
+      "celda": "E37",
+      "texto": "Título",
+      "estilo": "label"
+    },
+    {
+      "celda": "A38",
+      "texto": "Proyecto de Investigación",
+      "estilo": "label"
+    },
+    {
+      "celda": "E38",
+      "texto": "Código",
+      "estilo": "label"
+    },
+    {
+      "celda": "E39",
+      "texto": "Título",
+      "estilo": "label"
+    },
+    {
+      "celda": "A40",
+      "texto": "Proyecto de Vinculación",
+      "estilo": "label"
+    },
+    {
+      "celda": "E40",
+      "texto": "Código",
+      "estilo": "label"
+    },
+    {
+      "celda": "E41",
+      "texto": "Título",
+      "estilo": "label"
+    },
+    {
+      "celda": "A42",
+      "texto": "Asignaturas de la carrera y temáticas de mayor utilidad para el desarrollo de la práctica preprofesional:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A45",
+      "texto": "5. INFORMACIÓN SOBRE LAS ACTIVIDADES REALIZADAS POR EL ESTUDIANTE",
+      "estilo": "seccion"
+    },
+    {
+      "celda": "A46",
+      "texto": "ESTA INFORMACIÓN DEBE SER LLENADA POR UN FUNCIONARIO DE LA ENTIDAD RECEPTORA",
+      "estilo": "aviso"
+    },
+    {
+      "celda": "A47",
+      "texto": "Área asignada:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A48",
+      "texto": "Horario semanal",
+      "estilo": "label"
+    },
+    {
+      "celda": "A49",
+      "texto": "Reporte",
+      "estilo": "label"
+    },
+    {
+      "celda": "C49",
+      "texto": "Inicio:",
+      "estilo": "label"
+    },
+    {
+      "celda": "F49",
+      "texto": "Terminación:",
+      "estilo": "label"
+    },
+    {
+      "celda": "I49",
+      "texto": "TOTAL HORAS SEMANALES",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "B50",
+      "texto": "Lunes",
+      "estilo": "label"
+    },
+    {
+      "celda": "C50",
+      "texto": "Martes",
+      "estilo": "label"
+    },
+    {
+      "celda": "D50",
+      "texto": "Miércoles",
+      "estilo": "label"
+    },
+    {
+      "celda": "E50",
+      "texto": "Jueves",
+      "estilo": "label"
+    },
+    {
+      "celda": "F50",
+      "texto": "Viernes",
+      "estilo": "label"
+    },
+    {
+      "celda": "G50",
+      "texto": "Sábado",
+      "estilo": "label"
+    },
+    {
+      "celda": "H50",
+      "texto": "Domingo",
+      "estilo": "label"
+    },
+    {
+      "celda": "A51",
+      "texto": "Inicio",
+      "estilo": "label"
+    },
+    {
+      "celda": "A52",
+      "texto": "Fin",
+      "estilo": "label"
+    },
+    {
+      "celda": "A53",
+      "texto": "Observaciones:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A54",
+      "texto": "Número total de horas de prácticas:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A55",
+      "texto": "Principales actividades desarrolladas:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A57",
+      "texto": "Habilidades, destrezas o conocimiendos adquiridos durante la reallización de las prácticas:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A59",
+      "texto": "¿El tutor académico de prácticas preprofesionales de la EPN realizó el seguimiento de la práctica preprofesional?:",
+      "estilo": "label"
+    },
+    {
+      "celda": "I59",
+      "texto": "SI",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "I60",
+      "texto": "NO",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "A61",
+      "texto": "Observaciones:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A64",
+      "texto": "Evaluación Cualitativa:",
+      "estilo": "label"
+    },
+    {
+      "celda": "G65",
+      "texto": "Excelente",
+      "estilo": "label"
+    },
+    {
+      "celda": "H65",
+      "texto": "Muy Buena",
+      "estilo": "label"
+    },
+    {
+      "celda": "I65",
+      "texto": "Satisfactoria",
+      "estilo": "label"
+    },
+    {
+      "celda": "J65",
+      "texto": "Deficiente",
+      "estilo": "label"
+    },
+    {
+      "celda": "A66",
+      "texto": "Asistencia y Puntualidad:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A67",
+      "texto": "Desempeño:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A68",
+      "texto": "Motivación:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A69",
+      "texto": "Conocimientos, Destrezas y Valores:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A71",
+      "texto": "6. SEGUIMIENTO Y EVALUACIÓN DE LA PRÁCTICA PREPROFESIONAL",
+      "estilo": "seccion"
+    },
+    {
+      "celda": "A72",
+      "texto": "ESTA INFORMACIÓN DEBE SER LLENADA POR EL TUTOR ACADÉMICO DE PRÁCTICAS PREPROFESIONALES",
+      "estilo": "aviso"
+    },
+    {
+      "celda": "A73",
+      "texto": "¿Las actividades se han desarrollado en conformidad con el plan de prácticas preprofesionales?",
+      "estilo": "label"
+    },
+    {
+      "celda": "A74",
+      "texto": "SI",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "C74",
+      "texto": "NO",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "E74",
+      "texto": "OBSERVACIONES",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "A75",
+      "texto": "Novedades reportadas o encontradas en el desarrollo de la práctica:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A77",
+      "texto": "Actividades de seguimiento ejecutadas:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A78",
+      "texto": "Actividad",
+      "estilo": "label"
+    },
+    {
+      "celda": "D78",
+      "texto": "Fecha",
+      "estilo": "label"
+    },
+    {
+      "celda": "F78",
+      "texto": "Resultados obtenidos",
+      "estilo": "label"
+    },
+    {
+      "celda": "A82",
+      "texto": "Evaluación Cualitativa:",
+      "estilo": "label"
+    },
+    {
+      "celda": "G83",
+      "texto": "SI",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "H83",
+      "texto": "NO",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "I83",
+      "texto": "Observaciones",
+      "estilo": "label"
+    },
+    {
+      "celda": "A84",
+      "texto": "1.     ¿Recomienda que otros estudiantes realicen sus prácticas preprofesionales en esta Entidad Receptora?",
+      "estilo": "label"
+    },
+    {
+      "celda": "A85",
+      "texto": "2.     En general, ¿las prácticas preprofesionales realizadas por el estudiante aportaron a su formación profesional, es decir aportaron a cumplir con su perfil de egreso?",
+      "estilo": "label"
+    },
+    {
+      "celda": "A86",
+      "texto": "3.     ¿Recomienda la aprobación de las prácticas preprofesionales del estudiante?",
+      "estilo": "label"
+    },
+    {
+      "celda": "A87",
+      "texto": "Observaciones / acciones de mejora:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A90",
+      "texto": "7. RECOMENDACIÓN DE LA COMISIÓN DE PRÁCTICAS PREPROFESIONALES",
+      "estilo": "seccion"
+    },
+    {
+      "celda": "A91",
+      "texto": "ESTA INFORMACIÓN DEBE SER LLENADA POR LA COMISIÓN DE PRÁCTICAS PREPROFESIONALES",
+      "estilo": "aviso"
+    },
+    {
+      "celda": "A92",
+      "texto": "La Comisión de Prácticas Preprofesionales, una vez revisada, analizada y validada la información reportada por el estudiante, ¿avala la aprobación de las horas de prácticas preprofesionales?",
+      "estilo": "label"
+    },
+    {
+      "celda": "A94",
+      "texto": "SI",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "C94",
+      "texto": "NO",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "E94",
+      "texto": "OBSERVACIONES",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "A96",
+      "texto": "8. FIRMAS DE RESPONSABILIDAD",
+      "estilo": "seccion"
+    },
+    {
+      "celda": "A97",
+      "texto": "TUTOR ACADÉMICO DE PRÁCTICAS EPN",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "F97",
+      "texto": "ENTIDAD RECEPTORA",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "A98",
+      "texto": "Fecha de Revisión:",
+      "estilo": "label"
+    },
+    {
+      "celda": "F98",
+      "texto": "Fecha de Revisión:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A99",
+      "texto": "f. _____________________________",
+      "estilo": "label"
+    },
+    {
+      "celda": "F99",
+      "texto": "f. _____________________________",
+      "estilo": "label"
+    },
+    {
+      "celda": "A100",
+      "texto": "Tutor",
+      "estilo": "label"
+    },
+    {
+      "celda": "F100",
+      "texto": "Responsable de la Entidad Receptora",
+      "estilo": "label"
+    },
+    {
+      "celda": "A102",
+      "texto": "Nombre:",
+      "estilo": "label"
+    },
+    {
+      "celda": "F102",
+      "texto": "Nombre:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A103",
+      "texto": "C.I.:",
+      "estilo": "label"
+    },
+    {
+      "celda": "F103",
+      "texto": "C.I.:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A105",
+      "texto": "COMISIÓN DE PRÁCTICAS PREPROFESIONALES",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "F105",
+      "texto": "DECANO(A) DE LA FACULTAD / DIRECTOR(A) DE LA ESFOT",
+      "estilo": "subtitulo"
+    },
+    {
+      "celda": "A106",
+      "texto": "Fecha de Revisión:",
+      "estilo": "label"
+    },
+    {
+      "celda": "F106",
+      "texto": "Fecha de Entrega:",
+      "estilo": "label"
+    },
+    {
+      "celda": "F107",
+      "texto": "Fecha de Aprobación:",
+      "estilo": "label"
+    },
+    {
+      "celda": "F108",
+      "texto": "Fecha de Registro en SAEw:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A109",
+      "texto": "f. _____________________________",
+      "estilo": "label"
+    },
+    {
+      "celda": "F109",
+      "texto": "f. _____________________________",
+      "estilo": "label"
+    },
+    {
+      "celda": "A110",
+      "texto": "Presidente de la Comisión de Prácticas Preprofesionales",
+      "estilo": "label"
+    },
+    {
+      "celda": "G110",
+      "texto": "Máxima Autoridad",
+      "estilo": "label"
+    },
+    {
+      "celda": "A112",
+      "texto": "Nombre:",
+      "estilo": "label"
+    },
+    {
+      "celda": "F112",
+      "texto": "Nombre:",
+      "estilo": "label"
+    },
+    {
+      "celda": "A113",
+      "texto": "C.I.:",
+      "estilo": "label"
+    },
+    {
+      "celda": "F113",
+      "texto": "C.I.:",
+      "estilo": "label"
+    }
+  ],
+  "notas": "Generado desde F_AA_119 oficial (FORMULARIO). Coordenadas alineadas 1:1 con la plantilla institucional."
+}

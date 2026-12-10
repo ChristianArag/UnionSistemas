@@ -1,0 +1,17 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+.env
+.env.*
+*.db
+generated/
+.git
+.pytest_cache/
+tests/
+inspect_db.py
+
+scripts/
+serviceAccountKey.json
+*.json
+!requirements.txt

@@ -1,0 +1,137 @@
+{
+    "metadatos_formulario": {
+      "tipo_documento": "INFORME DE PRÁCTICAS PREPROFESIONALES",
+      "version": "F_AA_119_v4",
+      "institucion": "ESCUELA POLITÉCNICA NACIONAL",
+      "facultad": "string",
+      "carrera": "string",
+      "modalidad": "string"
+    },
+    "fase_1_registro_estudiante": {
+      "entidad_receptora": {
+        "razon_social": "string",
+        "ruc": "string",
+        "direccion": "string",
+        "correo_electronico": "string",
+        "ciudad": "string",
+        "telefono": "string",
+        "celular": "string",
+        "tipo_entidad": "enum(PUBLICA, PRIVADA, ONG)",
+        "responsable_nombre": "string"
+      },
+      "datos_practicante": {
+        "nombres_apellidos": "string",
+        "numero_identificacion": "string",
+        "creditos_aprobados": "number"
+      },
+      "consentimiento_informacion": {
+        "acepta_declaracion_juramentada": "boolean"
+      },
+      "informacion_practicas": {
+        "tipo_practica": "enum(LABORAL, SERVICIO_COMUNITARIO)",
+        "campo_amplio": "string",
+        "campo_especifico": "string",
+        "tutor_academico_epn": "string",
+        "relacion_institucional": {
+          "tipo": "enum(CONVENIO, PROYECTO_INVESTIGACION, PROYECTO_VINCULACION, NINGUNO)",
+          "codigo": "string | null",
+          "titulo": "string | null"
+        },
+        "asignaturas_mayor_utilidad": "string"
+      }
+    },
+    "fase_2_entidad_receptora": {
+      "actividades_realizadas": {
+        "area_asignada": "string",
+        "periodo": {
+          "fecha_inicio": "YYYY-MM-DD",
+          "fecha_terminacion": "YYYY-MM-DD"
+        },
+        "horario_semanal": {
+          "lunes": [{ "inicio": "HH:mm", "fin": "HH:mm" }],
+          "martes": [{ "inicio": "HH:mm", "fin": "HH:mm" }],
+          "miercoles": [{ "inicio": "HH:mm", "fin": "HH:mm" }],
+          "jueves": [{ "inicio": "HH:mm", "fin": "HH:mm" }],
+          "viernes": [{ "inicio": "HH:mm", "fin": "HH:mm" }],
+          "sabado": [{ "inicio": "HH:mm", "fin": "HH:mm" }],
+          "domingo": [{ "inicio": "HH:mm", "fin": "HH:mm" }]
+        },
+        "total_horas_semanales": "number",
+        "observaciones_horario": "string",
+        "numero_total_horas_practicas": "number",
+        "pasantia_pagada": {
+          "es_pagada": "boolean",
+          "valor_mensual": "number | null"
+        },
+        "descripcion_actividades": {
+          "principales_desarrolladas": "string",
+          "habilidades_adquiridas": "string"
+        },
+        "seguimiento_tutor_epn": {
+          "realizado": "boolean",
+          "observaciones": "string | null"
+        },
+        "evaluacion_cualitativa": {
+          "asistencia_puntualidad": "enum(EXCELENTE, MUY_BUENA, SATISFACTORIA, DEFICIENTE)",
+          "desempeno": "enum(EXCELENTE, MUY_BUENA, SATISFACTORIA, DEFICIENTE)",
+          "motivacion": "enum(EXCELENTE, MUY_BUENA, SATISFACTORIA, DEFICIENTE)",
+          "conocimientos_destrezas": "enum(EXCELENTE, MUY_BUENA, SATISFACTORIA, DEFICIENTE)"
+        }
+      }
+    },
+    "fase_3_tutor_academico": {
+      "seguimiento_y_evaluacion": {
+        "conformidad_plan": {
+          "conforme": "boolean",
+          "observaciones": "string | null"
+        },
+        "novedades_reportadas": "string",
+        "registro_actividades_seguimiento": [
+          {
+            "actividad": "string",
+            "fecha": "YYYY-MM-DD",
+            "resultados_obtenidos": "string"
+          }
+        ],
+        "recomendaciones_finales": {
+          "recomienda_entidad_receptora": "boolean",
+          "aporta_perfil_egreso": "boolean",
+          "recomienda_aprobacion": "boolean",
+          "observaciones_acciones_mejora": "string"
+        }
+      }
+    },
+    "fase_4_comision_practicas": {
+      "recomendacion_comision": {
+        "avala_aprobacion": "boolean",
+        "observaciones": "string | null"
+      }
+    },
+    "trazabilidad_firmas_y_aprobaciones": {
+      "tutor_academico": {
+        "fecha_revision": "YYYY-MM-DD | null",
+        "estado_firma": "boolean",
+        "nombre": "string",
+        "identificacion": "string"
+      },
+      "entidad_receptora": {
+        "fecha_revision": "YYYY-MM-DD | null",
+        "estado_firma": "boolean",
+        "nombre": "string",
+        "identificacion": "string"
+      },
+      "comision_practicas": {
+        "fecha_entrega": "YYYY-MM-DD | null",
+        "fecha_aprobacion": "YYYY-MM-DD | null",
+        "estado_firma": "boolean",
+        "nombre": "string",
+        "identificacion": "string"
+      },
+      "decano_director": {
+        "fecha_registro_saew": "YYYY-MM-DD | null",
+        "estado_firma": "boolean",
+        "nombre": "string",
+        "identificacion": "string"
+      }
+    }
+  }

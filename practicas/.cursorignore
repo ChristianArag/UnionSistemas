@@ -1,0 +1,72 @@
+# ==========================================
+# .cursorignore / .aiignore
+# ==========================================
+# Este archivo evita que el Agente de IA indexe
+# o intente leer archivos pesados o irrelevantes,
+# ahorrando millones de tokens y mejorando la velocidad.
+
+# ------------------------------------------
+# Bases de datos y archivos pesados
+# ------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+storage/database/
+
+# ------------------------------------------
+# Archivos de subida y media generada
+# ------------------------------------------
+storage/datafile/
+storage/generated/
+frontend/public/uploads/
+*.pdf
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
+
+# ------------------------------------------
+# Dependencias
+# ------------------------------------------
+node_modules/
+backend/.venv/
+backend/env/
+backend/venv/
+__pycache__/
+*.pyc
+
+# ------------------------------------------
+# Builds y archivos compilados
+# ------------------------------------------
+frontend/.next/
+frontend/out/
+frontend/dist/
+backend/build/
+
+# ------------------------------------------
+# Logs y entornos
+# ------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env.*
+!.env.example
+!.env.template
+
+# ------------------------------------------
+# Directorios de IDE y control de versiones
+# ------------------------------------------
+.git/
+.github/
+.vscode/
+.idea/
+.cursor/

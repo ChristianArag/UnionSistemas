@@ -1,0 +1,76 @@
+# =====================================================================
+# UnionSistemas — Reglas de ignorado para GitHub
+# =====================================================================
+
+# Dependencias y builds locales
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+.coverage
+htmlcov/
+
+# Variables de entorno reales (sí se versiona .env.example)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Bases de datos SQLite en ejecución (sí se versiona la semilla database/seed/poliempleo_base.db)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+!database/seed/poliempleo_base.db
+
+# Carpeta runtime local de BD (se conserva vacía con .gitkeep)
+database/data/*
+!database/data/.gitkeep
+
+# Uploads y archivos generados en tiempo de ejecución
+poliempleo/data/uploads/
+practicas/storage/database/*
+!practicas/storage/database/.gitkeep
+practicas/storage/generated/*
+!practicas/storage/generated/.gitkeep
+!practicas/storage/generated/actas/
+practicas/storage/generated/actas/*
+!practicas/storage/generated/actas/.gitkeep
+practicas/storage/datafile/*
+!practicas/storage/datafile/.gitkeep
+!practicas/storage/datafile/readme.md
+!practicas/storage/datafile/pdf_firmados/
+practicas/storage/datafile/pdf_firmados/*
+!practicas/storage/datafile/pdf_firmados/.gitkeep
+
+# Secretos / credenciales locales
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+credentials.json
+
+# Logs, temporales y sistema operativo
+*.log
+*.tmp
+~$*.xlsx
+~$*.docx
+.DS_Store
+Thumbs.db

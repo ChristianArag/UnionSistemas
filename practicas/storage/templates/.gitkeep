@@ -1,0 +1,5 @@
+# Place the official institutional blank template here, e.g.:
+# F_AA_119_v4.xlsx
+#
+# Until the official file is provided, the ExcelGeneratorService scaffolds
+# a structural workbook from config_plantillas mappings.

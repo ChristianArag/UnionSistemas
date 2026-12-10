@@ -1,0 +1,25 @@
+services:
+  union-db:
+    build: .
+    image: union-sistemas-db:latest
+    container_name: union_db
+    restart: unless-stopped
+    ports:
+      - "${DB_ADMIN_PORT:-8080}:8080"
+    environment:
+      DB_FILE: /database/union_sistemas.db
+      PORT: "8080"
+      SEED_DEMO: "${SEED_DEMO:-true}"
+    volumes:
+      - union_db_data:/database
+    networks:
+      - union_net
+
+volumes:
+  union_db_data:
+    name: union_sistemas_db_data
+
+networks:
+  union_net:
+    name: union_sistemas_net
+    driver: bridge

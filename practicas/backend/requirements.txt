@@ -1,0 +1,27 @@
+# Prefer Python 3.11–3.13. On 3.14 set:
+#   PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1
+fastapi>=0.115.6
+uvicorn[standard]>=0.34.0
+pydantic>=2.11.0
+pydantic-settings>=2.8.0
+openpyxl>=3.1.5
+firebase-admin>=6.6.0
+python-multipart>=0.0.20
+httpx>=0.28.1
+pytest>=8.3.4
+pytest-asyncio>=0.25.0
+ruff>=0.8.6
+# ── HITO 1: SQLite (nuevo) ────────────────────────────────────
+sqlalchemy[asyncio]>=2.0.0
+greenlet>=3.0.0
+aiosqlite>=0.20.0
+# ── HITO 2: SQL Server DGIP ───────────────────────────────────
+pymssql>=2.3.0
+# ── PDF extractors ────────────────────────────────────────────
+pdfplumber>=0.11.0
+pypdf>=5.0.0
+# pywin32>=306  # xlsx→PDF via Microsoft Excel COM (Windows only, NO instalar en Docker/Linux)
+# ── Módulo Acta ───────────────────────────────────────────────
+python-docx>=1.1.0
+matplotlib>=3.8.0
+

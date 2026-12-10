@@ -1,0 +1,27 @@
+# Dependencias y compilaciones
+node_modules
+.next
+out
+tsconfig.tsbuildinfo
+
+# Variables de entorno reales (la plantilla .env.example sí se sube)
+.env
+.env.*
+!.env.example
+
+# Datos locales: bases de datos, respaldos y cargas de usuarios (no subir)
+# backup/
+# data/*
+# !data/import/
+# data/import/*
+# !data/import/*.js
+# !data/import/*.py
+# *.db
+# *.db-*
+# *.sqlite
+# *.sqlite3
+
+# Registros y archivos del sistema
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,137 @@
+{
+  "version": "acta_v2",
+  "titulo": "INFORME SEMESTRE {periodo} NIVEL GRADO",
+  "institucion": "Escuela Politécnica Nacional (EPN) - Facultad de Ingeniería de Sistemas (FIS)",
+  "comision": "Comisión de Prácticas Pre-profesionales y Convenios",
+  "campos_cabecera": [
+    { "id": "coordinadora", "label": "Coordinadora", "valor_default": "PhD Myriam Peñafiel" },
+    { "id": "miembro", "label": "Miembro", "valor_default": "PhD. Victor Velepucha" },
+    { "id": "secretaria", "label": "Secretaria", "valor_default": "Ab. Nancy Naranjo" },
+    { "id": "fecha", "label": "Fecha", "valor_default": "{fecha_actual}" },
+    { "id": "periodo", "label": "Período", "valor_default": "{periodo}" }
+  ],
+  "secciones": [
+    {
+      "id": "antecedentes",
+      "numero": "1",
+      "titulo": "ANTECEDENTES",
+      "tipo": "estatico",
+      "subsecciones": [
+        {
+          "id": "marco_legal",
+          "numero": "1.1",
+          "titulo": "MARCO LEGAL",
+          "tipo": "estatico",
+          "contenido": "El marco legal bajo el cual actúa la comisión es:\na) Código del Trabajo.\nb) Reglamento de Régimen Académico RRA CODIFICADORPC-SO-08-No.111-2019, TÍTULO V, VINCULACIÓN CON LA SOCIEDAD, PRÁCTICAS PREPROFESIONALES Y REDES ACADÉMICAS.\nc) \"Guía Procedimental para Prácticas Preprofesionales de las Carreras de Tercer Nivel\" v2 (EPN-VD-DD-1-8-001) del 28-02-2020.\nd) \"Guía para el Estudiante\", punto N. Prácticas Preprofesionales y punto P. Actividades Académicas ítem 6.\ne) Procedimiento Convalidación de actividades extracurriculares como prácticas preprofesionales pare el período académico {periodo_anterior}.\nf) INSTRUCTIVO QUE REGULA EL PROCEDIMIENTO PARA LA SUSCRIPCIÓN, EJECUCIÓN, TERMINACIÓN Y LIQUIDACIÓN DE CONVENIOS INTERINSTITUCIONALES, CARTAS DE INTENCIÓN O COMPROMISO DE LA EPN, Expedido mediante Resolución Administrativa Nro. 007-2021, de 30 de diciembre de 2021.\n\nMediante memorando No. EPN-FISD-2025-228-M, con fecha 22 de abril de 2025, se comunica bajo Res. CFIS-052-2025 la conformación de la Comisión de Prácticas Pre-profesionales para el período académico {periodo_anterior}; sus integrantes son PhD Myriam Peñafiel quien actúo como Jefe de comisión y PhD. Victor Velepucha actúa como miembro de la comisión.\n\nLa comisión se reunió durante el período académico {periodo} los días viernes de 8-10 am de horas, con la colaboración activa eficiente y responsable de la abogada Nancy Naranjo que actuó como secretaria."
+        },
+        {
+          "id": "marco_conceptual",
+          "numero": "1.2",
+          "titulo": "MARCO CONCEPTUAL",
+          "tipo": "estatico",
+          "contenido": "Practicas Pre-profesionales\nLa conceptualización de pasantías y prácticas preprofesionales se define en el \"RRA CODIFICADORPC-SO-08-No.111-2019, TÍTULO V, Artículo 53.- Prácticas preprofesionales y pasantías en las carreras de tercer nivel\":\n\n\"Las pasantías pueden realizarse tanto en el sector público como privado, con algún tipo de compensación. Las pasantías se regularán por la normativa aplicable e incluirán la afiliación del estudiante al Instituto Ecuatoriano de Seguridad Social; sin modificar el carácter y los efectos académicos de las mismas. Las prácticas preprofesionales no generan ningún vínculo u obligación laboral. La experiencia laboral podrá ser reconocida como práctica preprofesional, incluidas las horas de servicios a la comunidad, siempre y cuando las actividades realizadas resulten pertinentes al perfil de egreso, lo cual debe ser validado por evidencias definidas por las IES\".\n\nEl \"RRA CODIFICADORPC-SO-08-No.111-2019, TÍTULO V, Artículo 54.- Características y componentes de las prácticas preprofesionales y pasantías en las carreras de tercer nivel\", indica que para nivel de grado se requieren como mínimo 240 horas de prácticas laborales y 96 horas de prácticas de vinculación con la colectividad.\n\nConvenios\nEl documento que regula los Convenios es el \"INSTRUCTIVO QUE REGULA EL PROCEDIMIENTO PARA LA SUSCRIPCIÓN, EJECUCIÓN, TERMINACIÓN Y LIQUIDACIÓN DE CONVENIOS INTERINSTITUCIONALES, CARTAS DE INTENCIÓN O COMPROMISO DE LA EPN\", Expedido mediante Resolución Administrativa Nro. 007-2021, de 30 de diciembre de 2021. Y en relación al ámbito de la competencia del mismo se definen las competencias de los involucrados, como las funciones y responsabilidades del Administrador del Convenio, Carta de Intención o Compromiso, Memorando de Entendimiento, adenda o cualquier documento que implique compromisos de cualquier índole para la EPN. Tanto para convenios de:\n\n- CONVENIOS QUE SE DESPRENDEN DE PROYECTOS DE INVESTIGACIÓN Y VINCULACIÓN\n- CONVENIOS QUE NO SE DESPRENDEN DE PROYECTOS DE INVESTIGACIÓN Y VINCULACIÓN\n\nDonde adicionalmente cuando el área requirente que solicite la suscripción de un documento pertenezca al ámbito académico, será el Decano/a quien gestione los instrumentos legales a suscribirse, conforme lo determina el artículo 51 del Estatuto Institucional. Para el caso de adendas, le corresponde al administrador designado del convenio realizar el informe en el cual motive y justifique su suscripción.\n\nAdemás, el instructivo considera que los Convenios de Prácticas pre profesionales o Pasantías, deberá constar como Administrador de Convenio, un integrante de la Facultad que motive la suscripción, en este sentido este tipo de convenios serán motivados solamente por los Decanos."
+        }
+      ]
+    },
+    {
+      "id": "informe_ejecucion",
+      "numero": "2",
+      "titulo": "INFORME DE EJECUCIÓN",
+      "tipo": "dinamico_graficas",
+      "contenido_previo": "El trabajo realizado de la Comisión en los dos ámbitos de su competencia consiste en:\n- Actualización permanente de las bases de datos, de prácticas pre-profesionales, pasantía en el one drive creado para el efecto por el subdecanato.\n- Mantenimiento de la base datos de empresas que requieren estudiantes, Convenios de la Fis, Convenios en proceso\n- Revisión y aprobación de las prácticas preprofesionales y pasantías estudiantiles en el seno de la comisión, para posteriormente realizar la actualización en el one drive colaborativo.\n- Seguimiento en empresas de las prácticas realizadas.\n- Revisión de Convenios presentados por las empresas a consideración de la EPN.\n- Revisión de los Convenios para el envío a la DRI.\n- Revisión de formatos de Convenios de la EPN y adecuación de plantillas."
+    },
+    {
+      "id": "convenios",
+      "numero": "3",
+      "titulo": "CONVENIOS",
+      "tipo": "estatico_con_tabla",
+      "contenido_previo": "Los convenios se gestionan por medio de las solicitudes que llegan a través de las Instituciones que las solicitan a la DRI o a nuestros correos. Estas solicitudes se tramitan por medio de reuniones presenciales en contacto directo con la empresa para establecer parámetros mínimos de garantía para los estudiantes, en cuanto a su desarrollo profesional y también importantísimo a su condición personal, seleccionando las empresas que garanticen estos dos elementos a los estudiantes. El semestre {periodo}, se dio el trámite a estos que se detallan a continuación.\n\nLos siguientes convenios de prácticas preprofesionales se gestionaron en el periodo {periodo}, siendo todos ellos asignados como Administrador del convenio al Dr. Víctor Velepucha.",
+      "tabla_convenios": {
+        "id": "tabla_convenios_detalle",
+        "label": "Tabla 1. Convenios",
+        "columnas": ["Empresa con la cual la EPN tiene el convenio", "Fecha convenio", "Memorando", "Estado"],
+        "fuente": "top_5_convenios_kpi"
+      }
+    },
+    {
+      "id": "conclusiones",
+      "numero": "4",
+      "titulo": "Conclusiones",
+      "tipo": "dinamico_conclusiones",
+      "conclusion_general": {
+        "prompt_ia": "A partir de los siguientes análisis de ejecución generados en el informe del semestre {periodo}:\n\n{analisis_seccion_2}\n\nRedacta el párrafo introductorio de Conclusiones para el informe institucional de la Comisión de Prácticas Pre-profesionales y Convenios de la EPN-FIS. Sintetiza los hallazgos principales sin inventar cifras ni datos externos."
+      },
+      "subsecciones": [
+        {
+          "id": "historico_saew",
+          "numero": "4.1",
+          "titulo": "Histórico SAEW",
+          "estado": "eliminado",
+          "nota": "Sección omitida en esta versión por no contar con data histórica disponible."
+        },
+        {
+          "id": "recomendaciones",
+          "numero": "4.2",
+          "titulo": "Recomendaciones",
+          "tipo": "dinamico",
+          "prompt_ia": "Basándote en los siguientes análisis del informe de prácticas del semestre {periodo}:\n\n{analisis_seccion_2}\n\nRedacta de 3 a 5 recomendaciones institucionales concretas y accionables para la Comisión de Prácticas Pre-profesionales y Convenios de la FIS-EPN."
+        }
+      ]
+    }
+  ],
+  "firma": {
+    "cargo": "Coordinadora de la Comisión de Prácticas preprofesionales y Convenios.",
+    "nombre": "{coordinadora}"
+  },
+  "graficas_kpi_disponibles": [
+    {
+      "numero": 1,
+      "id": "listFormalizacion",
+      "titulo": "Formalización y Relacionamiento Estratégico",
+      "tipo_chart": "pie",
+      "prompt_ia": "Analiza el indicador de formalización y relacionamiento estratégico en el período {periodo} ({datos_grafica}; total de practicantes: {total_practicantes}). Redacta un párrafo formal institucional para la EPN-FIS sobre la proporción de prácticas respaldadas por convenio o proyecto frente a autogestión. No inventes cifras."
+    },
+    {
+      "numero": 2,
+      "id": "listCobertura",
+      "titulo": "Cobertura Institucional (CPP vs Autogestión)",
+      "tipo_chart": "pie",
+      "prompt_ia": "Analiza la cobertura institucional (Convocatoria CPP frente a autogestión) en el período {periodo} ({datos_grafica}; total de practicantes: {total_practicantes}). Redacta un párrafo formal institucional para el informe de la EPN-FIS. No inventes cifras."
+    },
+    {
+      "numero": 3,
+      "id": "listSostenibilidad",
+      "titulo": "Sostenibilidad de la Red",
+      "tipo_chart": "bar",
+      "prompt_ia": "Analiza la sostenibilidad de la red de proyectos/convenios en el período {periodo} ({datos_grafica}; total de practicantes: {total_practicantes}). Redacta un párrafo formal institucional destacando proyectos multiuso frente al resto. No inventes cifras."
+    },
+    {
+      "numero": 4,
+      "id": "listTechStack",
+      "titulo": "Calidad y Pertinencia Académica (Tech Stack)",
+      "tipo_chart": "bar",
+      "prompt_ia": "Analiza la pertinencia académica a partir de las habilidades/tecnologías reportadas en el período {periodo} ({datos_grafica}; total de practicantes: {total_practicantes}). Redacta un párrafo formal institucional para la EPN-FIS. No inventes cifras."
+    },
+    {
+      "numero": 5,
+      "id": "listEficacia",
+      "titulo": "Eficacia de Culminación del Trámite",
+      "tipo_chart": "pie",
+      "prompt_ia": "Analiza la eficacia de culminación del trámite en el período {periodo} ({datos_grafica}; total de practicantes: {total_practicantes}). Redacta un párrafo formal institucional sobre estudiantes finalizados frente a no finalizados. No inventes cifras."
+    },
+    {
+      "numero": 6,
+      "id": "listEficiencia",
+      "titulo": "Eficiencia Operativa del Proceso",
+      "tipo_chart": "bar",
+      "prompt_ia": "Analiza la eficiencia operativa del proceso de revisión/comisión en el período {periodo} ({datos_grafica}; total de practicantes: {total_practicantes}). Redacta un párrafo formal institucional para la EPN-FIS. No inventes cifras."
+    },
+    {
+      "numero": 7,
+      "id": "listPartners",
+      "titulo": "Ranking de Partners Estratégicos",
+      "tipo_chart": "bar",
+      "prompt_ia": "Analiza el ranking de partners estratégicos en el período {periodo} ({datos_grafica}; total de practicantes: {total_practicantes}). Redacta un párrafo formal institucional resaltando las entidades de mayor prioridad. No inventes cifras."
+    }
+  ]
+}

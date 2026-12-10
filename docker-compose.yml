@@ -1,0 +1,124 @@
+# ─────────────────────────────────────────────────────────────
+#  UnionSistemas — Orquestación unificada
+#  Levanta en un solo comando:
+#    1. union-db (BD SQLite WAL compartida + monitor :8080)
+#    2. poliempleo (Next.js 14 :3001)
+#    3. practicas-backend (FastAPI :8000) + practicas-frontend (:3002)
+# ─────────────────────────────────────────────────────────────
+
+services:
+  union-db:
+    build:
+      context: ./database
+      dockerfile: Dockerfile
+    image: union-sistemas-db:latest
+    container_name: union_db
+    restart: unless-stopped
+    ports:
+      - "${DB_ADMIN_PORT:-8080}:8080"
+    environment:
+      DB_FILE: /database/union_sistemas.db
+      PORT: "8080"
+      SEED_DEMO: "${SEED_DEMO:-true}"
+    volumes:
+      - union_db_data:/database
+    networks:
+      - union_net
+
+  poliempleo:
+    build:
+      context: ./poliempleo
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_PRACTICAS_URL: "http://${SERVER_IP:-localhost}:${PRACTICAS_PORT:-3002}"
+    image: union-poliempleo:latest
+    container_name: union_poliempleo
+    restart: unless-stopped
+    ports:
+      - "${POLIEMPLEO_PORT:-3001}:3001"
+    environment:
+      PORT: "3001"
+      DATA_DIR: /data
+      DB_FILE: /database/union_sistemas.db
+      SEED_DEMO: "${SEED_DEMO:-true}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+      AI_API_KEY: "${AI_API_KEY:-}"
+      AI_BASE_URL: "${AI_BASE_URL:-https://api.deepseek.com}"
+      AI_MODEL: "${AI_MODEL:-deepseek-chat}"
+    volumes:
+      - union_db_data:/database
+      - poliempleo_uploads:/data
+    depends_on:
+      union-db:
+        condition: service_healthy
+    networks:
+      - union_net
+
+  practicas-backend:
+    build:
+      context: ./practicas/backend
+      dockerfile: Dockerfile
+    image: union-practicas-backend:latest
+    container_name: union_practicas_backend
+    restart: unless-stopped
+    ports:
+      - "${PRACTICAS_API_PORT:-8000}:8000"
+    environment:
+      APP_ENV: "production"
+      DEBUG: "false"
+      API_PREFIX: "/api/v1"
+      CORS_ORIGINS: "http://localhost:${PRACTICAS_PORT:-3002},http://localhost:${POLIEMPLEO_PORT:-3001},http://localhost:3000,http://practicas-frontend:3002,http://${SERVER_IP:-localhost}:${PRACTICAS_PORT:-3002}"
+      USE_SQLITE: "true"
+      SQLITE_URL: "sqlite+aiosqlite:////database/union_sistemas.db"
+      USE_LOCAL_CONFIG: "true"
+      LOCAL_CONFIG_PATH: "/app/shared/config/plantilla_F_AA_119_v4.json"
+      TEMPLATES_DIR: "/app/storage/templates"
+      GENERATED_DIR: "/app/storage/generated"
+      UPLOADS_DIR: "/app/storage/datafile"
+      DGIP_ENABLED: "true"
+      DGIP_BACKEND: "sqlite"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+    volumes:
+      - union_db_data:/database
+      - ./practicas/storage/datafile:/app/storage/datafile
+      - ./practicas/storage/generated:/app/storage/generated
+      - ./practicas/shared:/app/shared:ro
+      - ./practicas/storage/templates:/app/storage/templates:ro
+    depends_on:
+      union-db:
+        condition: service_healthy
+    networks:
+      - union_net
+
+  practicas-frontend:
+    build:
+      context: ./practicas/frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: "http://${SERVER_IP:-localhost}:${PRACTICAS_API_PORT:-8000}/api/v1"
+        NEXT_PUBLIC_POLIEMPLEO_URL: "http://${SERVER_IP:-localhost}:${POLIEMPLEO_PORT:-3001}"
+    image: union-practicas-frontend:latest
+    container_name: union_practicas_frontend
+    restart: unless-stopped
+    ports:
+      - "${PRACTICAS_PORT:-3002}:3002"
+    environment:
+      NODE_ENV: "production"
+      PORT: "3002"
+      NEXT_PUBLIC_API_URL: "http://${SERVER_IP:-localhost}:${PRACTICAS_API_PORT:-8000}/api/v1"
+      NEXT_PUBLIC_POLIEMPLEO_URL: "http://${SERVER_IP:-localhost}:${POLIEMPLEO_PORT:-3001}"
+    depends_on:
+      - practicas-backend
+    networks:
+      - union_net
+
+volumes:
+  union_db_data:
+    name: union_sistemas_db_data
+  poliempleo_uploads:
+    name: union_poliempleo_uploads
+
+networks:
+  union_net:
+    name: union_sistemas_net
+    driver: bridge

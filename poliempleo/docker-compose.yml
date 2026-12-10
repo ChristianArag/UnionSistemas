@@ -1,0 +1,38 @@
+services:
+  poliempleo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_PRACTICAS_URL: "http://${SERVER_IP:-localhost}:${PRACTICAS_PORT:-3002}"
+    image: union-poliempleo:latest
+    container_name: union_poliempleo
+    restart: unless-stopped
+    ports:
+      - "${POLIEMPLEO_PORT:-3001}:3001"
+    environment:
+      PORT: "3001"
+      DATA_DIR: /data
+      DB_FILE: /database/union_sistemas.db
+      SEED_DEMO: "${SEED_DEMO:-true}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+      AI_API_KEY: "${AI_API_KEY:-}"
+      AI_BASE_URL: "${AI_BASE_URL:-https://api.deepseek.com}"
+      AI_MODEL: "${AI_MODEL:-deepseek-chat}"
+    volumes:
+      - union_db_data:/database
+      - poliempleo_uploads:/data
+    networks:
+      - union_net
+
+volumes:
+  union_db_data:
+    name: union_sistemas_db_data
+    external: true
+  poliempleo_uploads:
+    name: union_poliempleo_uploads
+
+networks:
+  union_net:
+    name: union_sistemas_net
+    external: true
