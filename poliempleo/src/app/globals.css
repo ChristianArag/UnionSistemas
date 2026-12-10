@@ -1,40 +1,39 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Talento design system tokens (synced from OpenATS @822cccc).
-   Colors, radii and type come from the "Talento" design system.
+   Talento design system tokens (refinados para UnionSistemas / poliEmpleo).
    ------------------------------------------------------------------ */
 :root {
-  --theme-color: #145962;
-  --theme-color-hover: rgba(20, 89, 98, 0.9);
-  --brand: #355872;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --primary: oklch(0.38 0.06 200);
-  --primary-foreground: oklch(0.98 0.02 200);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --theme-color: #0f5e68;
+  --theme-color-hover: #0b4a52;
+  --brand: #1e3a5f;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --primary: #0f5e68;
+  --primary-foreground: #f8fafc;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
   --ring: var(--theme-color);
   --chart-1: oklch(0.85 0.13 165);
   --chart-2: oklch(0.77 0.15 163);
   --chart-3: oklch(0.7 0.15 162);
   --chart-4: oklch(0.6 0.13 163);
   --chart-5: oklch(0.51 0.1 166);
-  --sidebar-accent: #0e434b;
-  --radius: 0.625rem;
+  --sidebar-accent: #0b4a52;
+  --radius: 0.75rem;
 }
 
 @theme inline {
-  --font-sans: "Google Sans", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
   --font-serif: "Times New Roman", Times, serif;
   --font-garamond: "EB Garamond", Garamond, "Times New Roman", serif;
@@ -73,9 +72,28 @@
 
 @layer base {
   * { border-color: var(--color-border); }
-  body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body {
+    background-color: #f8fafc;
+    background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(15, 118, 110, 0.09), transparent);
+    background-repeat: no-repeat;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
   button, [role="button"] { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+/* Textura sutil y desvanecimiento lateral para marquesinas */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
 }
 
 /* Harvard CV sheet (preview, print and public view) */
@@ -108,7 +126,7 @@
   .harvard-edit .ed:empty::before { content: none; }
 }
 
-/* Pantalla "Buscar empleo": marquesina vertical, líneas de la red y pulso del centro */
+/* Pantalla "Buscar empleo": animaciones auxiliares */
 @keyframes flow-dash { to { stroke-dashoffset: -24; } }
 .flow-line { stroke-dasharray: 6 6; animation: flow-dash 1.2s linear infinite; }
 @keyframes ring-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
@@ -117,7 +135,7 @@
   .flow-line, .ring-pulse { animation: none; }
 }
 
-/* Líneas de postulación: se dibujan al aparecer */
+/* Líneas de postulación */
 @keyframes draw-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .draw-in { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw-in 1s ease-out; }
 @media (prefers-reduced-motion: reduce) { .draw-in { animation: none; } }

@@ -134,23 +134,31 @@ export function CvEditor({ initial, headline: headlineInicial, origin, careers, 
     save(pickTags, next);
   }
 
-  const btn = "inline-flex h-[34px] items-center rounded-md border border-slate-300 px-3 text-sm font-medium hover:bg-slate-50 disabled:opacity-50";
+  const btn =
+    "inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50 md:text-sm";
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Barra de acciones */}
-      <div className="sticky top-[60px] z-30 flex flex-wrap items-center gap-2 rounded-xl border bg-white/95 p-3 backdrop-blur">
-        <button type="button" onClick={() => save()} disabled={pending || !dirty}
-          className="inline-flex h-[34px] items-center rounded-md bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover disabled:opacity-50">
+      {/* Barra de acciones flotante */}
+      <div className="sticky top-[68px] z-30 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200/90 bg-white/90 p-3 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.12)] backdrop-blur-md">
+        <button
+          type="button"
+          onClick={() => save()}
+          disabled={pending || !dirty}
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-b from-[#12707c] to-[#0d535c] px-4 text-xs font-semibold text-white shadow-xs transition hover:from-[#157e8b] hover:to-[#0f5e68] disabled:opacity-50 md:text-sm"
+        >
+          <span className={`size-2 rounded-full ${dirty ? "bg-amber-300" : "bg-emerald-300"}`} />
           {pending ? "Guardando…" : dirty ? "Guardar cambios" : "Guardado"}
         </button>
         <input ref={fileRef} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => e.target.files?.[0] && onUpload(e.target.files[0])} />
         <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} className={btn}>
-          {uploading ? "Leyendo PDF…" : "Subir CV en PDF"}
+          {uploading ? "Leyendo PDF…" : "Importar PDF"}
         </button>
-        <a href={`/api/cv/docx?student=${studentId}`} className={btn}>Word</a>
-        <button type="button" onClick={() => window.print()} className={btn}>PDF</button>
-        <span className="ml-auto text-xs text-muted-foreground">{saved ? `Último guardado: ${new Date(saved.includes("T") ? saved : saved.replace(" ", "T") + "Z").toLocaleString("es-EC")}` : "Sin guardar"}</span>
+        <a href={`/api/cv/docx?student=${studentId}`} className={btn}>Descargar Word</a>
+        <button type="button" onClick={() => window.print()} className={btn}>Imprimir / PDF</button>
+        <span className="ml-auto text-xs text-slate-500">
+          {saved ? `Último guardado: ${new Date(saved.includes("T") ? saved : saved.replace(" ", "T") + "Z").toLocaleString("es-EC")}` : "Sin guardar"}
+        </span>
       </div>
 
       {error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div> : null}

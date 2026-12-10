@@ -31,7 +31,7 @@ export function UserMenu({ trigger, children }: { trigger: ReactNode; children: 
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="Menú de usuario"
-        className="flex items-center rounded-full ring-2 ring-white/20 transition hover:ring-teal-400 focus:outline-none focus-visible:ring-teal-400"
+        className="flex items-center rounded-full ring-2 ring-slate-200 transition hover:ring-theme focus:outline-none focus-visible:ring-theme"
       >
         {trigger}
       </button>

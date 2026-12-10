@@ -18,12 +18,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Google+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap"
+        />
       </head>
-      <body className="min-h-screen bg-slate-50/60">
+      <body className="flex min-h-screen flex-col bg-[#f4f7f9] text-slate-900 antialiased">
         <Navbar />
         <NotificationPrompt />
-        <main className="px-4 py-8">
+        <main className="flex-1 px-4 py-8 md:px-6">
           <Suspense fallback={null}><Flash /></Suspense>
           <div className="mx-auto max-w-6xl">{children}</div>
         </main>
