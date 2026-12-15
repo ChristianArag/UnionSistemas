@@ -18,7 +18,12 @@ export function JobForm({ job }: { job?: Job }) {
           <Field label="Ciudad"><Input name="city" defaultValue={job?.city ?? "Quito"} /></Field>
           <Field label="Número de vacantes"><Input name="vacancies" type="number" min={1} max={99} defaultValue={job?.vacancies ?? 1} /></Field>
           <Field label="Remuneración"><Input name="salary" defaultValue={job?.salary ?? ""} placeholder="Ej. $460 / mes, A convenir" /></Field>
-          <Field label="Fecha límite"><Input name="deadline" type="date" defaultValue={job?.deadline ?? ""} /></Field>
+          <Field
+            label="Fecha límite (Deadline) *"
+            hint="Tras el cierre, Secretaría de Perfiles tiene 3 días laborales para filtrar; si no lo hace, las postulaciones pasan directo a tu empresa."
+          >
+            <Input name="deadline" type="date" required defaultValue={job?.deadline || new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10)} />
+          </Field>
           <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="acepta_discapacidad" defaultChecked={job?.acepta_discapacidad} className="size-4 accent-[var(--theme-color)]" /> Acepta personas con discapacidad</label>
           <Field label="Descripción *" className="sm:col-span-2"><Textarea name="description" required rows={4} defaultValue={job?.description} /></Field>
           <Field label="Responsabilidades" className="sm:col-span-2"><Textarea name="responsibilities" rows={3} defaultValue={job?.responsibilities} /></Field>

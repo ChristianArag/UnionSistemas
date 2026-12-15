@@ -13,12 +13,14 @@ export const metadata = { title: "Ingresar" };
 const DEMO = [
   ["estudiante@demo.com", "Postulante", "Camila · Estudiante EPN"],
   ["empresa@demo.com", "Empresa", "Andes Software Lab"],
-  ["admin@demo.com", "Administración", "Coordinación de Vinculación"],
+  ["perfiles@epn.edu.ec", "Secretaría de Perfiles", "Bandeja de pre-selección y alertas SLA"],
+  ["observatorio@epn.edu.ec", "Secretaría de Observatorio", "Solo filtros de datos y reportes"],
+  ["admin@demo.com", "Coordinación General", "Panel completo de administración"],
 ];
 
 export default function LoginPage({ searchParams }: { searchParams: { next?: string; acceso?: string; marquesina?: string } }) {
   const u = getSession();
-  if (u) redirect(homeFor(u.role));
+  if (u) redirect(homeFor(u.role, u.admin_scope));
   // Acceso de administración: solo el formulario, sin demos ni marquesina.
   const soloLogin = searchParams.acceso === "admin";
   // Marquesina al pie: empresas (por defecto) o postulantes, según el enlace del dial.

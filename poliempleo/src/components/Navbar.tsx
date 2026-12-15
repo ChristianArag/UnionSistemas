@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { getSession, homeFor } from "@/lib/auth";
+import { getSession, homeFor, type AdminScope } from "@/lib/auth";
 import { unreadCount, allTagNames, getStudent } from "@/lib/data";
 import { CAREERS, MODALITIES } from "@/lib/catalog";
 import { logoutAction } from "@/app/actions";
@@ -69,14 +69,25 @@ function MenuItem({ href, label, icon }: { href: string; label: string; icon: Ic
   );
 }
 
-/** Opciones del menú de usuario según el rol (antes estaban en la cabecera). */
-function menuFor(role: string): { href: string; label: string; icon: IconName }[] {
-  const inicio = { href: homeFor(role as "student" | "company" | "admin"), label: "Inicio", icon: "home" as const };
+/** Opciones del menú de usuario según el rol y alcance administrativo. */
+function menuFor(role: string, scope: AdminScope = "general"): { href: string; label: string; icon: IconName }[] {
+  const inicio = { href: homeFor(role as "student" | "company" | "admin", scope), label: "Inicio", icon: "home" as const };
   const buscar = { href: "/empleos", label: "Buscar empleo", icon: "check" as const };
   const ajustes = { href: "/notificaciones", label: "Ajustes de notificaciones y alertas", icon: "megaphone" as const };
   if (role === "student") return [inicio, { href: "/estudiante/cv", label: "Mi HV", icon: "doc" }, buscar, ajustes, { href: "/estudiante/perfil", label: "Mi cuenta", icon: "gear" }];
   if (role === "company") return [inicio, { href: "/empresa/vacantes/nueva", label: "Publicar vacante", icon: "doc" }, buscar, ajustes, { href: "/empresa/perfil", label: "Mi cuenta", icon: "gear" }];
-  return [{ href: "/admin", label: "Centro de Control y Observatorio", icon: "home" as const }, buscar, ajustes];
+  if (scope === "perfiles") {
+    return [{ href: "/secretaria-perfiles", label: "Bandeja de Perfiles y SLA", icon: "check" as const }, ajustes];
+  }
+  if (scope === "observatorio") {
+    return [{ href: "/observatorio", label: "Observatorio y Reportes", icon: "doc" as const }, ajustes];
+  }
+  return [
+    { href: "/admin", label: "Centro de Control y Observatorio", icon: "home" as const },
+    { href: "/secretaria-perfiles", label: "Bandeja de Perfiles y SLA", icon: "check" as const },
+    buscar,
+    ajustes,
+  ];
 }
 
 export function Logo() {
@@ -114,12 +125,22 @@ export function Navbar() {
           {!user && links.map((l) => (
             <Link key={l.href + l.label} href={l.href} className="rounded-md px-2.5 py-1.5 font-medium text-slate-300 hover:bg-white/10 hover:text-white">{l.label}</Link>
           ))}
-          <Link
-            href="/admin-acceso"
-            className="rounded-md px-2.5 py-1.5 font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
-          >
-            Observatorio
-          </Link>
+          {(!user || user.admin_scope !== "perfiles") && (
+            <Link
+              href={user?.admin_scope === "observatorio" ? "/observatorio" : "/admin-acceso"}
+              className="rounded-md px-2.5 py-1.5 font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+            >
+              Observatorio
+            </Link>
+          )}
+          {user?.role === "admin" && (user.admin_scope === "perfiles" || user.admin_scope === "general") && (
+            <Link
+              href="/secretaria-perfiles"
+              className="rounded-md border border-amber-400/35 bg-amber-500/15 px-2.5 py-1.5 font-medium text-amber-200 transition hover:bg-amber-500/25 hover:text-white"
+            >
+              Bandeja Perfiles
+            </Link>
+          )}
           <a
             href={PRACTICAS_URL}
             target="_blank"
@@ -157,7 +178,7 @@ export function Navbar() {
                     </div>
                   </div>
                   <nav className="mt-5 flex flex-col gap-0.5" role="none">
-                    {menuFor(user.role).map((m) => <MenuItem key={m.label} {...m} />)}
+                    {menuFor(user.role, user.admin_scope).map((m) => <MenuItem key={m.label} {...m} />)}
                     {(user.role === "student" || user.role === "admin") && (
                       <a
                         href={PRACTICAS_URL}

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { getJob, jobApplicants } from "@/lib/data";
+import { getJob, jobApplicants, pendingScreeningCountForJob } from "@/lib/data";
+import { computeSla, SCREENING_LABEL } from "@/lib/screening";
 import { deleteJobAction, setJobStatusAction, updateApplicationAction } from "@/app/actions";
 import { APP_STATUSES, JOB_STATUS_LABEL } from "@/lib/catalog";
-import { Avatar, Badge, Card, Empty, LinkButton, PageHeader, ScoreBadge, Stars, TagList, fmtDate } from "@/components/ui";
+import { Alert, Avatar, Badge, Card, Empty, LinkButton, PageHeader, ScoreBadge, Stars, TagList, fmtDate } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Postulantes" };
@@ -20,7 +21,9 @@ export default function Applicants({ params, searchParams }: { params: { id: str
   const u = requireUser("company", "admin");
   const job = getJob(Number(params.id));
   if (!job || (u.role === "company" && job.company_id !== u.id)) notFound();
-  const all = jobApplicants(job.id);
+  const all = jobApplicants(job.id, u.role === "company");
+  const pendingInSecretaria = pendingScreeningCountForJob(job.id);
+  const sla = computeSla(job.deadline || "");
   const origin = searchParams.origen;
   const apps = origin ? all.filter((a) => a.student_origin === origin) : all;
   const here = `/empresa/vacantes/${job.id}${origin ? `?origen=${origin}` : ""}`;
@@ -28,7 +31,13 @@ export default function Applicants({ params, searchParams }: { params: { id: str
   return (
     <>
       <PageHeader title={job.title}
-        description={<>{job.modality} · {job.job_type} · publicada {fmtDate(job.created_at)} · <Badge variant={job.status === "active" ? "success" : "warning"}>{JOB_STATUS_LABEL[job.status]}</Badge></>}
+        description={
+          <>
+            {job.modality} · {job.job_type} · publicada {fmtDate(job.created_at)}
+            {job.deadline ? <> · <strong>Deadline: {job.deadline}</strong> (SLA 3d hábiles: {sla.slaDate})</> : null}
+            {" · "}<Badge variant={job.status === "active" ? "success" : "warning"}>{JOB_STATUS_LABEL[job.status]}</Badge>
+          </>
+        }
         action={u.role === "company" ? (
           <div className="flex flex-wrap gap-2">
             <LinkButton href={`/empleos/${job.id}`} variant="ghost">Ver publicación</LinkButton>
@@ -43,6 +52,14 @@ export default function Applicants({ params, searchParams }: { params: { id: str
               <SubmitButton variant="destructive" confirm="¿Eliminar la vacante y todas sus postulaciones? Esta acción no se puede deshacer.">Eliminar</SubmitButton></form>
           </div>
         ) : null} />
+
+      {u.role === "company" && pendingInSecretaria > 0 ? (
+        <div className="mb-4">
+          <Alert variant="theme" title={`${pendingInSecretaria} perfil${pendingInSecretaria === 1 ? "" : "es"} en filtro previo de Secretaría de Perfiles`}>
+            Los candidatos aparecen aquí una vez aprobados por Secretaría o automáticamente si transcurren 3 días laborales tras el cierre ({sla.slaDate || "sin fecha"}).
+          </Alert>
+        </div>
+      ) : null}
 
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted-foreground">Origen:</span>
@@ -71,8 +88,11 @@ export default function Applicants({ params, searchParams }: { params: { id: str
                       </div>
                       <ScoreBadge score={a.match_score} />
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <Badge variant={a.student_origin === "EPN" ? "theme" : "secondary"}>{a.student_origin === "EPN" ? "EPN" : "Externo"}</Badge>
+                      <Badge variant={a.screening_status === "enviado_automatico" ? "warning" : "success"}>
+                        {SCREENING_LABEL[a.screening_status]}
+                      </Badge>
                       <Stars value={a.rating} />
                     </div>
                     <TagList tags={a.student_tags} highlight={job.tags} max={4} />

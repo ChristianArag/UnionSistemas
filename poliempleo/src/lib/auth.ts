@@ -4,7 +4,8 @@ import { randomBytes } from "node:crypto";
 import { getDb } from "./db";
 
 export type Role = "student" | "company" | "admin";
-export interface SessionUser { id: number; email: string; name: string; role: Role }
+export type AdminScope = "general" | "perfiles" | "observatorio";
+export interface SessionUser { id: number; email: string; name: string; role: Role; admin_scope: AdminScope }
 
 export const SESSION_COOKIE = "talento_session";
 const SESSION_DAYS = 7;
@@ -34,21 +35,34 @@ export function getSession(): SessionUser | null {
   const token = cookies().get(SESSION_COOKIE)?.value;
   if (!token) return null;
   const row = getDb()
-    .prepare(`SELECT u.id, u.email, u.name, u.role FROM sessions s JOIN users u ON u.id = s.user_id
+    .prepare(`SELECT u.id, u.email, u.name, u.role, COALESCE(u.admin_scope, 'general') AS admin_scope FROM sessions s JOIN users u ON u.id = s.user_id
               WHERE s.token = ? AND s.expires_at > datetime('now') AND u.active = 1`)
     .get(token);
   if (!row) return null;
-  return { id: Number(row.id), email: String(row.email), name: String(row.name), role: row.role as Role };
+  const rawScope = String(row.admin_scope ?? "general");
+  const admin_scope: AdminScope = rawScope === "perfiles" || rawScope === "observatorio" ? rawScope : "general";
+  return { id: Number(row.id), email: String(row.email), name: String(row.name), role: row.role as Role, admin_scope };
 }
 
 /** Exige sesión (y opcionalmente un rol). Si no cumple, redirige. */
 export function requireUser(...roles: Role[]): SessionUser {
   const u = getSession();
   if (!u) redirect("/login");
-  if (roles.length && !roles.includes(u.role)) redirect(homeFor(u.role));
+  if (roles.length && !roles.includes(u.role)) redirect(homeFor(u.role, u.admin_scope));
   return u;
 }
 
-export function homeFor(role: Role): string {
-  return role === "student" ? "/empleos" : role === "company" ? "/empresa" : "/admin";
+/** Exige rol administrativo con alcance específico (ej. 'perfiles', 'observatorio' o 'general'). */
+export function requireAdminScope(...scopes: AdminScope[]): SessionUser {
+  const u = requireUser("admin");
+  if (!scopes.includes(u.admin_scope)) redirect(homeFor(u.role, u.admin_scope));
+  return u;
+}
+
+export function homeFor(role: Role, scope: AdminScope = "general"): string {
+  if (role === "student") return "/empleos";
+  if (role === "company") return "/empresa";
+  if (scope === "perfiles") return "/secretaria-perfiles";
+  if (scope === "observatorio") return "/observatorio";
+  return "/admin";
 }

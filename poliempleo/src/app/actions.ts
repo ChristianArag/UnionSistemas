@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import fs from "node:fs";
 import path from "node:path";
 import { getDb, tx, setUserTags, setJobTags, getUserTags, notify, uniq, UPLOAD_DIR } from "@/lib/db";
-import { createSession, destroySession, requireUser, homeFor, type Role } from "@/lib/auth";
+import { createSession, destroySession, requireUser, requireAdminScope, homeFor, type Role, type AdminScope } from "@/lib/auth";
 import { hashPassword, verifyPassword } from "@/lib/passwords";
 import { APP_STATUSES, CAREERS, JOB_TYPES, MODALITIES, origenDe, parseCondicion, tagCategory } from "@/lib/catalog";
 import { computeMatch } from "@/lib/match";
@@ -23,20 +23,21 @@ const back = (path: string, msg: string, kind: "ok" | "error" = "ok") =>
 export async function loginAction(fd: FormData) {
   const email = str(fd, "email", 200).toLowerCase();
   const password = String(fd.get("password") ?? "");
-  const row = getDb().prepare("SELECT id, password_hash, role, active FROM users WHERE email = ?").get(email);
+  const row = getDb().prepare("SELECT id, password_hash, role, COALESCE(admin_scope, 'general') AS admin_scope, active FROM users WHERE email = ?").get(email);
   if (!row || !verifyPassword(password, String(row.password_hash))) back("/login", "Correo o contraseña incorrectos.", "error");
   if (!Number(row!.active)) back("/login", "Tu cuenta está desactivada. Contacta a la coordinación.", "error");
   createSession(Number(row!.id));
   const next = str(fd, "next", 200);
-  redirect(next.startsWith("/") && !next.startsWith("//") ? next : homeFor(row!.role as Role));
+  const scope = (String(row!.admin_scope) as AdminScope) || "general";
+  redirect(next.startsWith("/") && !next.startsWith("//") && scope === "general" ? next : homeFor(row!.role as Role, scope));
 }
 
 export async function demoLoginAction(fd: FormData) {
   const email = str(fd, "email", 200);
-  const row = getDb().prepare("SELECT id, role FROM users WHERE email = ? AND active = 1").get(email);
+  const row = getDb().prepare("SELECT id, role, COALESCE(admin_scope, 'general') AS admin_scope FROM users WHERE email = ? AND active = 1").get(email);
   if (!row) back("/login", "La cuenta de demostración no existe.", "error");
   createSession(Number(row!.id));
-  redirect(homeFor(row!.role as Role));
+  redirect(homeFor(row!.role as Role, (String(row!.admin_scope) as AdminScope) || "general"));
 }
 
 export async function registerAction(fd: FormData) {
@@ -142,16 +143,28 @@ export async function applyAction(fd: FormData) {
   if (job!.my_status) back(`/empleos/${jobId}`, "Ya te postulaste a esta vacante.", "error");
   const st = getStudent(u.id)!;
   const m = computeMatch(st.tags, st.career, job!.tags, job!.careers, cvToText(st.cv));
+  const priority = m.score >= 75 ? "Alta" : m.score >= 50 ? "Media" : "Baja";
   tx((db) => {
-    const r = db.prepare("INSERT INTO applications (job_id, student_id, message, match_score) VALUES (?, ?, ?, ?)")
-      .run(jobId, u.id, str(fd, "message", 1000), m.score);
-    db.prepare("UPDATE applications SET linea_tecnica = (SELECT linea_tecnica FROM jobs WHERE id = ?) WHERE id = ?").run(jobId, Number(r.lastInsertRowid));
-    db.prepare("INSERT INTO application_events (application_id, status, note) VALUES (?, 'En revisión', 'Postulación recibida')")
-      .run(Number(r.lastInsertRowid));
-    notify(db, job!.company_id, "Nueva postulación", `${u.name} se postuló a ${job!.title} (afinidad ${m.score}%).`, `/empresa/vacantes/${jobId}`);
+    const r = db.prepare(
+      "INSERT INTO applications (job_id, student_id, message, match_score, screening_status, screening_priority) VALUES (?, ?, ?, ?, 'pendiente_secretaria', ?)",
+    ).run(jobId, u.id, str(fd, "message", 1000), m.score, priority);
+    const appId = Number(r.lastInsertRowid);
+    db.prepare("UPDATE applications SET linea_tecnica = (SELECT linea_tecnica FROM jobs WHERE id = ?) WHERE id = ?").run(jobId, appId);
+    db.prepare("INSERT INTO application_events (application_id, status, note) VALUES (?, 'En revisión', 'Postulación recibida en bandeja de Secretaría de Perfiles (pendiente de pre-selección)')")
+      .run(appId);
+    const perfilesUsers = db.prepare("SELECT id FROM users WHERE role = 'admin' AND admin_scope = 'perfiles' AND active = 1").all();
+    for (const pu of perfilesUsers) {
+      notify(
+        db,
+        Number(pu.id),
+        "Nueva postulación por revisar",
+        `${u.name} aplicó a "${job!.title}" (afinidad ${m.score}% · prioridad ${priority}). Deadline: ${job!.deadline || "sin fecha"}.`,
+        "/secretaria-perfiles",
+      );
+    }
   });
   revalidatePath("/", "layout");
-  back(`/empleos/${jobId}`, "¡Postulación enviada! Puedes seguir su estado en «Mis postulaciones».");
+  back(`/empleos/${jobId}`, "¡Postulación enviada! Pasó a revisión inicial de Secretaría de Perfiles antes de enviarse a la empresa.");
 }
 
 export async function withdrawAction(fd: FormData) {
@@ -194,10 +207,11 @@ export async function saveJobAction(fd: FormData) {
   const modality = MODALITIES.includes(str(fd, "modality") as (typeof MODALITIES)[number]) ? str(fd, "modality") : "Híbrido";
   const type = JOB_TYPES.includes(str(fd, "job_type") as (typeof JOB_TYPES)[number]) ? str(fd, "job_type") : "Tiempo completo";
   const careers = fd.getAll("careers").map(String).filter((c) => (CAREERS as readonly string[]).includes(c));
+  const defaultDeadline = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
   const vals = [
     title, description, str(fd, "requirements", 3000), str(fd, "responsibilities", 3000), str(fd, "city", 80) || "Quito",
     modality, type, Math.max(1, Math.min(99, Number(fd.get("vacancies")) || 1)), str(fd, "salary", 80) || "A convenir",
-    JSON.stringify(careers), str(fd, "deadline", 10) || null,
+    JSON.stringify(careers), str(fd, "deadline", 10) || defaultDeadline,
   ];
   const discap = fd.get("acepta_discapacidad") ? 1 : 0;
   const lineaTec = lineaDe(`${title} ${description} ${str(fd, "requirements", 3000)} ${str(fd, "responsibilities", 3000)}`);
@@ -240,6 +254,90 @@ export async function deleteJobAction(fd: FormData) {
   getDb().prepare("DELETE FROM jobs WHERE id = ? AND company_id = ?").run(Number(fd.get("id")), u.id);
   revalidatePath("/", "layout");
   back("/empresa", "Vacante eliminada.");
+}
+
+/** Acción exclusiva de Secretaría de Perfiles: aprobar y enviar a empresa, descartar o cambiar prioridad. */
+export async function screenApplicationAction(fd: FormData) {
+  const u = requireAdminScope("perfiles", "general");
+  const appId = Number(fd.get("application_id"));
+  const decision = str(fd, "decision", 40);
+  const priorityRaw = str(fd, "priority", 20);
+  const priority = priorityRaw === "Alta" || priorityRaw === "Baja" ? priorityRaw : "Media";
+  const note = str(fd, "note", 500);
+  const backUrl = str(fd, "back", 200) || "/secretaria-perfiles";
+
+  const db = getDb();
+  const app = db
+    .prepare(
+      `SELECT a.id, a.job_id, a.student_id, a.match_score, j.title AS job_title, j.company_id, su.name AS student_name
+       FROM applications a
+       JOIN jobs j ON j.id = a.job_id
+       JOIN users su ON su.id = a.student_id
+       WHERE a.id = ?`,
+    )
+    .get(appId);
+  if (!app) back(backUrl, "Postulación no encontrada.", "error");
+
+  if (decision === "actualizar_prioridad") {
+    db.prepare("UPDATE applications SET screening_priority = ?, updated_at = datetime('now') WHERE id = ?").run(priority, appId);
+    revalidatePath("/", "layout");
+    back(backUrl, `Prioridad actualizada a ${priority}.`);
+  }
+
+  if (decision === "aprobado_empresa") {
+    tx((d) => {
+      d.prepare(
+        `UPDATE applications
+         SET screening_status = 'aprobado_empresa', screening_priority = ?, screening_note = ?,
+             screened_by = ?, screened_at = datetime('now'), updated_at = datetime('now')
+         WHERE id = ?`,
+      ).run(priority, note || "Perfil validado y enviado por Secretaría de Perfiles", u.id, appId);
+      d.prepare(
+        "INSERT INTO application_events (application_id, status, note) VALUES (?, 'En revisión', ?)",
+      ).run(appId, note ? `Aprobado por Secretaría de Perfiles: ${note}` : "Perfil aprobado por Secretaría y enviado a la empresa");
+      notify(
+        d,
+        Number(app!.company_id),
+        "Perfil pre-seleccionado recibido",
+        `Secretaría de Perfiles aprobó y envió a ${String(app!.student_name)} para "${String(app!.job_title)}" (afinidad ${Number(app!.match_score)}%, prioridad ${priority}).`,
+        `/empresa/vacantes/${Number(app!.job_id)}`,
+      );
+      notify(
+        d,
+        Number(app!.student_id),
+        "Tu perfil pasó el filtro de Secretaría",
+        `Tu postulación a "${String(app!.job_title)}" fue aprobada por Secretaría y enviada a la empresa.`,
+        "/estudiante/postulaciones",
+      );
+    });
+    revalidatePath("/", "layout");
+    back(backUrl, `Perfil de ${String(app!.student_name)} aprobado y enviado a la empresa.`);
+  }
+
+  if (decision === "descartado_secretaria") {
+    tx((d) => {
+      d.prepare(
+        `UPDATE applications
+         SET screening_status = 'descartado_secretaria', status = 'Rechazado', screening_priority = ?,
+             screening_note = ?, screened_by = ?, screened_at = datetime('now'), updated_at = datetime('now')
+         WHERE id = ?`,
+      ).run(priority, note || "Descartado en filtro inicial de Secretaría de Perfiles", u.id, appId);
+      d.prepare(
+        "INSERT INTO application_events (application_id, status, note) VALUES (?, 'Rechazado', ?)",
+      ).run(appId, note ? `Descartado por Secretaría de Perfiles: ${note}` : "Descartado en revisión inicial por afinidad/requisitos");
+      notify(
+        d,
+        Number(app!.student_id),
+        "Actualización de postulación",
+        `Tu postulación a "${String(app!.job_title)}" no superó el filtro inicial de Secretaría.${note ? ` Nota: ${note}` : ""}`,
+        "/estudiante/postulaciones",
+      );
+    });
+    revalidatePath("/", "layout");
+    back(backUrl, `Perfil de ${String(app!.student_name)} descartado.`);
+  }
+
+  back(backUrl, "Acción no reconocida.", "error");
 }
 
 /** Cambia el estado de una postulación, guarda nota/valoración, registra historial y notifica al estudiante. */

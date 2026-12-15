@@ -19,7 +19,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             {user ? (
               <Link
-                href={homeFor(user.role)}
+                href={homeFor(user.role, user.admin_scope)}
                 className="inline-flex items-center gap-3 rounded-full bg-theme px-6 py-3 text-[0.875rem] font-semibold text-white transition-colors hover:bg-theme-hover"
               >
                 Ir a mi panel

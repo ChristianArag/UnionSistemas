@@ -1,5 +1,6 @@
 // Consultas de lectura usadas por las páginas (componentes de servidor).
 import { getDb, getJobTags, getUserTags } from "./db";
+import { processExpiredDeadlines, type ScreeningPriority, type ScreeningStatus } from "./screening";
 import { computeMatch } from "./match";
 import { parseCvJson, cvToText, type HarvardCv } from "./cv";
 
@@ -137,6 +138,7 @@ export interface Application {
   id: number; job_id: number; student_id: number; status: string; match_score: number; rating: number | null; note: string;
   message: string; created_at: string; updated_at: string; job_title: string; company_id: number; company_name: string;
   student_name: string; student_origin: string; student_career: string; student_headline: string; student_tags: string[];
+  screening_status: ScreeningStatus; screening_priority: ScreeningPriority; screening_note: string;
   events: { status: string; note: string; created_at: string }[];
 }
 
@@ -155,6 +157,9 @@ function toApp(r: Record<string, unknown>, withEvents = true): Application {
     company_name: s(r.company_name), student_name: s(r.student_name), student_origin: s(r.student_origin),
     student_career: s(r.student_career), student_headline: s(r.student_headline),
     student_tags: getUserTags(db, Number(r.student_id)),
+    screening_status: (s(r.screening_status) as ScreeningStatus) || "pendiente_secretaria",
+    screening_priority: (s(r.screening_priority) as ScreeningPriority) || "Media",
+    screening_note: s(r.screening_note),
     events: withEvents
       ? db.prepare("SELECT status, note, created_at FROM application_events WHERE application_id = ? ORDER BY id").all(Number(r.id))
           .map((e) => ({ status: s(e.status), note: s(e.note), created_at: s(e.created_at) }))
@@ -166,8 +171,20 @@ export function studentApplications(studentId: number): Application[] {
   return getDb().prepare(`${APP_SELECT} WHERE a.student_id = ? ORDER BY a.updated_at DESC`).all(studentId).map((r) => toApp(r));
 }
 
-export function jobApplicants(jobId: number): Application[] {
-  return getDb().prepare(`${APP_SELECT} WHERE a.job_id = ? ORDER BY a.match_score DESC`).all(jobId).map((r) => toApp(r, false));
+export function jobApplicants(jobId: number, onlyReleasedToCompany = false): Application[] {
+  processExpiredDeadlines();
+  const where = onlyReleasedToCompany
+    ? "WHERE a.job_id = ? AND COALESCE(a.screening_status, 'pendiente_secretaria') IN ('aprobado_empresa', 'enviado_automatico')"
+    : "WHERE a.job_id = ?";
+  return getDb().prepare(`${APP_SELECT} ${where} ORDER BY a.match_score DESC`).all(jobId).map((r) => toApp(r, false));
+}
+
+export function pendingScreeningCountForJob(jobId: number): number {
+  processExpiredDeadlines();
+  const row = getDb()
+    .prepare("SELECT COUNT(*) AS c FROM applications WHERE job_id = ? AND COALESCE(screening_status, 'pendiente_secretaria') = 'pendiente_secretaria'")
+    .get(jobId) as { c: number } | undefined;
+  return Number(row?.c ?? 0);
 }
 
 export function getApplication(id: number): Application | null {
@@ -175,9 +192,15 @@ export function getApplication(id: number): Application | null {
   return r ? toApp(r) : null;
 }
 
-/** ¿La empresa tiene una postulación de este estudiante? (para permitir ver su CV) */
+/** ¿La empresa tiene una postulación liberada (aprobada por Secretaría o envío automático SLA) de este estudiante? */
 export function companyCanSeeStudent(companyId: number, studentId: number) {
-  return !!getDb().prepare(`SELECT 1 FROM applications a JOIN jobs j ON j.id = a.job_id WHERE j.company_id = ? AND a.student_id = ?`)
+  processExpiredDeadlines();
+  return !!getDb()
+    .prepare(
+      `SELECT 1 FROM applications a JOIN jobs j ON j.id = a.job_id
+       WHERE j.company_id = ? AND a.student_id = ?
+         AND COALESCE(a.screening_status, 'pendiente_secretaria') IN ('aprobado_empresa', 'enviado_automatico')`,
+    )
     .get(companyId, studentId);
 }
 

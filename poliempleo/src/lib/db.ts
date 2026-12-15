@@ -278,11 +278,30 @@ export function getDb(): Db {
   addColumnIfMissing(db, "company_profiles", "logo", "TEXT NOT NULL DEFAULT ''");
   addColumnIfMissing(db, "jobs", "acepta_discapacidad", "INTEGER NOT NULL DEFAULT 0");
   addColumnIfMissing(db, "student_profiles", "foto", "TEXT NOT NULL DEFAULT ''");
+  // Migración: roles separados de secretaría (perfiles vs observatorio) y flujo de pre-selección con SLA de 3 días laborales.
+  addColumnIfMissing(db, "users", "admin_scope", "TEXT NOT NULL DEFAULT 'general'");
+  addColumnIfMissing(db, "applications", "screening_status", "TEXT NOT NULL DEFAULT 'pendiente_secretaria'");
+  addColumnIfMissing(db, "applications", "screening_priority", "TEXT NOT NULL DEFAULT 'Media'");
+  addColumnIfMissing(db, "applications", "screening_note", "TEXT NOT NULL DEFAULT ''");
+  addColumnIfMissing(db, "applications", "screened_by", "INTEGER");
+  addColumnIfMissing(db, "applications", "screened_at", "TEXT NOT NULL DEFAULT ''");
+  // Si hay vacantes activas sin fecha límite, asignar un deadline por defecto (+10 días) para que el SLA de 3 días hábiles aplique siempre.
+  db.exec("UPDATE jobs SET deadline = date('now', '+10 days') WHERE (deadline IS NULL OR TRIM(deadline) = '') AND status = 'active'");
   db.exec("UPDATE student_profiles SET condicion = CASE WHEN origin = 'EPN' THEN (CASE WHEN lower(semester) LIKE '%gradu%' THEN 'Graduado EPN' ELSE 'Estudiante EPN' END) ELSE (CASE WHEN lower(semester) LIKE '%gradu%' THEN 'Graduado externo' ELSE 'Estudiante externo' END) END WHERE condicion = ''");
   const senales = db.prepare("SELECT COUNT(*) AS c FROM senales").get() as { c: number };
   if (Number(senales.c) === 0 && process.env.SEED_DEMO !== "false") seedObservatorio(db);
   const count = db.prepare("SELECT COUNT(*) AS c FROM users").get() as { c: number };
   if (Number(count.c) === 0 && process.env.SEED_DEMO !== "false") seedDatabase(db);
+  // Cuentas dedicadas para los dos roles separados de secretaría (Perfiles vs. Observatorio).
+  if (process.env.SEED_DEMO !== "false") {
+    const demoPass = hashPassword("123456");
+    db.prepare("INSERT OR IGNORE INTO users (email, password_hash, role, name, admin_scope) VALUES (?, ?, 'admin', ?, 'perfiles')")
+      .run("perfiles@epn.edu.ec", demoPass, "Secretaría de Perfiles");
+    db.prepare("UPDATE users SET admin_scope = 'perfiles' WHERE email = 'perfiles@epn.edu.ec'").run();
+    db.prepare("INSERT OR IGNORE INTO users (email, password_hash, role, name, admin_scope) VALUES (?, ?, 'admin', ?, 'observatorio')")
+      .run("observatorio@epn.edu.ec", demoPass, "Secretaría de Observatorio");
+    db.prepare("UPDATE users SET admin_scope = 'observatorio' WHERE email = 'observatorio@epn.edu.ec'").run();
+  }
   // Administrador inicial para instalaciones sin datos de demostración.
   const adminEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
   const adminPass = process.env.ADMIN_PASSWORD || "";

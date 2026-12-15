@@ -8,9 +8,25 @@ export const metadata = {
     "Observatorio integrado de la FIS-EPN que combina indicadores en tiempo real de PoliEmpleo y el Sistema de Prácticas Preprofesionales F_AA_119.",
 };
 
-export default function AdminObservatorioPage() {
+export default function AdminObservatorioPage({
+  searchParams,
+}: {
+  searchParams: { anio?: string; empresa?: string; carrera?: string };
+}) {
   const user = getSession();
-  // Si ya inició sesión como administración, entra directo al espacio unificado con pestañas.
-  if (user?.role === "admin") redirect("/admin");
-  return <ObservatorioIntegradoView />;
+  if (user?.role === "admin") {
+    if (user.admin_scope === "perfiles") redirect("/secretaria-perfiles");
+    if (user.admin_scope === "observatorio") redirect("/observatorio");
+    redirect("/admin");
+  }
+  return (
+    <ObservatorioIntegradoView
+      basePath="/admin-acceso"
+      filters={{
+        anio: searchParams.anio,
+        empresa: searchParams.empresa,
+        carrera: searchParams.carrera,
+      }}
+    />
+  );
 }
