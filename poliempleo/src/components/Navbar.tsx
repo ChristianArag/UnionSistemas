@@ -76,8 +76,7 @@ function menuFor(role: string): { href: string; label: string; icon: IconName }[
   const ajustes = { href: "/notificaciones", label: "Ajustes de notificaciones y alertas", icon: "megaphone" as const };
   if (role === "student") return [inicio, { href: "/estudiante/cv", label: "Mi HV", icon: "doc" }, buscar, ajustes, { href: "/estudiante/perfil", label: "Mi cuenta", icon: "gear" }];
   if (role === "company") return [inicio, { href: "/empresa/vacantes/nueva", label: "Publicar vacante", icon: "doc" }, buscar, ajustes, { href: "/empresa/perfil", label: "Mi cuenta", icon: "gear" }];
-  const adminPages = LINKS.admin.filter((l) => !["/admin", "/empleos"].includes(l.href)).map((l) => ({ href: l.href, label: l.label, icon: "doc" as const }));
-  return [inicio, ...adminPages, buscar, ajustes];
+  return [{ href: "/admin", label: "Centro de Control y Observatorio", icon: "home" as const }, buscar, ajustes];
 }
 
 export function Logo() {
