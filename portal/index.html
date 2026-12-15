@@ -347,7 +347,8 @@
       const baseHost = window.location.protocol + "//" + window.location.hostname;
       const POLIEMPLEO_URL = baseHost + ":3001";
       const PRACTICAS_URL = baseHost + ":3002";
-      const API_BASE = baseHost + ":8000/api/v1";
+      // Usa mismo origen vía proxy Nginx (/api/v1) para evitar CORS en cualquier IP o dominio.
+      const API_BASE = "/api/v1";
 
       const FALLBACK_ACCOUNTS = [
         { email: "estudiante@demo.com", label: "Camila Andrade Rivas", role_group: "Estudiante EPN", role_label: "Estudiante EPN (Demo)", poliempleo: true, practicas: true },
