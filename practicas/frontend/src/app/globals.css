@@ -454,7 +454,21 @@ body {
   gap: 10px;
 }
 
-.brand-icon { font-size: 22px; color: var(--accent); }
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.brand-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
 
 .header-brand h1 {
   font-size: 0.95rem;
@@ -1092,6 +1106,7 @@ body {
   body { overflow: auto; }
 
   .app-header { height: 56px; padding: 0 12px; }
+  .brand-logo-img { height: 32px; }
   .header-brand h1 { font-size: 0.88rem; }
   .header-brand p  { display: none; }
   .user-info { display: none; }

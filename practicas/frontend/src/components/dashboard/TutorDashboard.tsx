@@ -522,12 +522,17 @@ function FormsTable({
                   </td>
                   {showTipoTramite ? (
                     <td className="whitespace-nowrap border border-slate-300 px-3 py-2 text-center font-semibold text-slate-800">
-                      <span className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-[10px] font-semibold ${
+                      <span className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset ${
                         tipoTramiteText.includes("Comunitario")
-                          ? "bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-600/20"
-                          : "bg-blue-50 text-blue-800 ring-1 ring-inset ring-blue-600/20"
+                          ? "bg-[#F0FDFA] text-[#115E59] ring-[#0F766E]/25"
+                          : "bg-[#EEF2F8] text-[#0F2C59] ring-[#0F2C59]/20"
                       }`}>
-                        {tipoTramiteText}
+                        {tipoTramiteText.includes("Comunitario") ? (
+                          <Icon.Handshake size={12} strokeWidth={1.75} />
+                        ) : (
+                          <Icon.Briefcase size={12} strokeWidth={1.75} />
+                        )}
+                        <span>{tipoTramiteText}</span>
                       </span>
                     </td>
                   ) : (

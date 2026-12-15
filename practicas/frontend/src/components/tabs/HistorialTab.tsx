@@ -120,7 +120,20 @@ export function HistorialTab({ isActive, onTabChange }: HistorialTabProps) {
                   <div className="report-details">
                     <div className="report-detail-item">
                       <span className="report-detail-label">Tipo de práctica</span>
-                      <span className="report-detail-value">{tipoPracticaText}</span>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
+                          tipoPracticaText === "Servicio Comunitario"
+                            ? "border-[#0F766E]/25 bg-[#F0FDFA] text-[#115E59]"
+                            : "border-[#0F2C59]/20 bg-[#EEF2F8] text-[#0F2C59]"
+                        }`}
+                      >
+                        {tipoPracticaText === "Servicio Comunitario" ? (
+                          <Icon.Handshake size={12} strokeWidth={1.75} />
+                        ) : (
+                          <Icon.Briefcase size={12} strokeWidth={1.75} />
+                        )}
+                        <span>{tipoPracticaText}</span>
+                      </span>
                     </div>
                     <div className="report-detail-item">
                       <span className="report-detail-label">Horas</span>

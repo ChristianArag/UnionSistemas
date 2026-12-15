@@ -196,23 +196,23 @@ export function EnTramiteTab({
           }}
         >
           {/* TARJETAS DE PROGRESO DE HORAS DE PRÁCTICAS */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
               {/* Card 1: Prácticas Laborales */}
               <div className="flex flex-col justify-between pr-0 md:pr-4">
                 <div className="flex items-center gap-3.5 mb-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0F2C59] text-xl shadow-2xs">
-                    <Icon.Briefcase size={22} />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#0F2C59]/15 bg-[#EEF2F8] text-[#0F2C59]">
+                    <Icon.Briefcase size={20} strokeWidth={1.75} />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-slate-600">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.05em] text-slate-600">
                       Prácticas Laborales
                     </div>
-                    <div className="flex items-baseline gap-1 mt-0.5">
-                      <span className="text-xl font-extrabold text-slate-900">
+                    <div className="flex items-baseline gap-1.5 mt-0.5">
+                      <span className="font-mono text-xl font-bold tabular-nums text-[#0F2C59]">
                         {horasLaborales}
                       </span>
-                      <span className="text-xs font-medium text-slate-400">
+                      <span className="font-mono text-xs font-medium text-slate-500">
                         / 240 hrs
                       </span>
                     </div>
@@ -220,7 +220,7 @@ export function EnTramiteTab({
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-slate-300 transition-all duration-300"
+                    className="h-full rounded-full bg-[#0F2C59] transition-all duration-300"
                     style={{ width: `${percentLaboral}%` }}
                   />
                 </div>
@@ -229,18 +229,18 @@ export function EnTramiteTab({
               {/* Card 2: Servicio Comunitario */}
               <div className="flex flex-col justify-between pt-4 md:pt-0 pl-0 md:pl-6">
                 <div className="flex items-center gap-3.5 mb-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 text-xl shadow-2xs">
-                    <Icon.Handshake size={22} />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#0F766E]/20 bg-[#F0FDFA] text-[#115E59]">
+                    <Icon.Handshake size={20} strokeWidth={1.75} />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-slate-600">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.05em] text-slate-600">
                       Servicio Comunitario
                     </div>
-                    <div className="flex items-baseline gap-1 mt-0.5">
-                      <span className="text-xl font-extrabold text-slate-900">
+                    <div className="flex items-baseline gap-1.5 mt-0.5">
+                      <span className="font-mono text-xl font-bold tabular-nums text-[#115E59]">
                         {horasComunitarias}
                       </span>
-                      <span className="text-xs font-medium text-slate-400">
+                      <span className="font-mono text-xs font-medium text-slate-500">
                         / 96 hrs
                       </span>
                     </div>
@@ -248,7 +248,7 @@ export function EnTramiteTab({
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-slate-300 transition-all duration-300"
+                    className="h-full rounded-full bg-[#0F766E] transition-all duration-300"
                     style={{ width: `${percentComunitario}%` }}
                   />
                 </div>
@@ -420,7 +420,20 @@ function ReportCard({
         <div className="report-details">
           <div className="report-detail-item">
             <span className="report-detail-label">Tipo de práctica</span>
-            <span className="report-detail-value">{tipoPracticaText}</span>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
+                tipoPracticaText === "Servicio Comunitario"
+                  ? "border-[#0F766E]/25 bg-[#F0FDFA] text-[#115E59]"
+                  : "border-[#0F2C59]/20 bg-[#EEF2F8] text-[#0F2C59]"
+              }`}
+            >
+              {tipoPracticaText === "Servicio Comunitario" ? (
+                <Icon.Handshake size={12} strokeWidth={1.75} />
+              ) : (
+                <Icon.Briefcase size={12} strokeWidth={1.75} />
+              )}
+              <span>{tipoPracticaText}</span>
+            </span>
           </div>
           <div className="report-detail-item">
             <span className="report-detail-label">Horas</span>

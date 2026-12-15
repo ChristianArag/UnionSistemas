@@ -197,12 +197,12 @@ export function KpiHoja3Comision({
                 onClick={() => onModalidadChange("laborales")}
                 className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
                   modalidad === "laborales"
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#0F2C59] text-white shadow-xs"
+                    : "text-slate-600 hover:text-[#0F2C59]"
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Icon.Briefcase size={13} />
+                  <Icon.Briefcase size={14} strokeWidth={1.75} />
                   Prácticas Laborales
                 </span>
               </button>
@@ -211,12 +211,12 @@ export function KpiHoja3Comision({
                 onClick={() => onModalidadChange("comunitario")}
                 className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
                   modalidad === "comunitario"
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#0F766E] text-white shadow-xs"
+                    : "text-slate-600 hover:text-[#115E59]"
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Icon.Handshake size={13} />
+                  <Icon.Handshake size={14} strokeWidth={1.75} />
                   Servicio Comunitario
                 </span>
               </button>

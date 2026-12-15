@@ -89,11 +89,12 @@ function roleBadgeInfo(role: string): { label: string; variant: "success" | "inf
 export function Logo() {
   return (
     <Link href="/" className="group flex items-center gap-2.5 text-white">
-      <span className="shrink-0 text-[#DAC0A3] transition-colors group-hover:text-[#C5A880]" aria-hidden>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false">
-          <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6L23 9 12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
-        </svg>
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo-poli.png"
+        alt="Escuela Politécnica Nacional"
+        className="h-8 w-auto shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] transition-transform group-hover:scale-[1.03] md:h-9"
+      />
       <span className="flex flex-col">
         <span className="text-[0.95rem] font-bold uppercase leading-[1.2] tracking-[0.4px] text-white">
           Poli<span className="text-[#DAC0A3]">Empleo</span>

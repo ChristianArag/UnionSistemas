@@ -770,23 +770,37 @@ export function ConsultarEstudiantesTab({ isActive }: ConsultarEstudiantesTabPro
 
         {/* Tarjetas de Horas Separadas (Solo Aprobadas) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 shadow-sm">
-            <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1 flex items-center gap-1.5">
-              <Icon.Handshake size={14} /> Servicio Comunitario (Aprobadas)
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold text-emerald-900">{horasComunitarias}</span>
-              <span className="text-sm font-semibold text-emerald-700">/ 96 hrs</span>
+          <div className="rounded-xl border border-slate-200 border-l-4 border-l-[#0F766E] bg-white p-5 shadow-xs">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#0F766E]/20 bg-[#F0FDFA] text-[#115E59]">
+                <Icon.Handshake size={19} strokeWidth={1.75} />
+              </div>
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.05em] text-slate-600">
+                  Servicio Comunitario (Aprobadas)
+                </div>
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <span className="font-mono text-2xl font-bold tabular-nums text-[#115E59]">{horasComunitarias}</span>
+                  <span className="font-mono text-xs font-semibold text-slate-500">/ 96 hrs</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-5 shadow-sm">
-            <div className="text-xs font-bold uppercase tracking-wider text-blue-800 mb-1 flex items-center gap-1.5">
-              <Icon.Briefcase size={14} /> Prácticas Laborales (Aprobadas)
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold text-blue-900">{horasLaborales}</span>
-              <span className="text-sm font-semibold text-blue-700">/ 240 hrs</span>
+          <div className="rounded-xl border border-slate-200 border-l-4 border-l-[#0F2C59] bg-white p-5 shadow-xs">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#0F2C59]/15 bg-[#EEF2F8] text-[#0F2C59]">
+                <Icon.Briefcase size={19} strokeWidth={1.75} />
+              </div>
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.05em] text-slate-600">
+                  Prácticas Laborales (Aprobadas)
+                </div>
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <span className="font-mono text-2xl font-bold tabular-nums text-[#0F2C59]">{horasLaborales}</span>
+                  <span className="font-mono text-xs font-semibold text-slate-500">/ 240 hrs</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -871,13 +885,17 @@ export function ConsultarEstudiantesTab({ isActive }: ConsultarEstudiantesTabPro
                         {/* Tipo de Práctica */}
                         <td className="whitespace-nowrap border border-slate-300 px-3 py-2">
                           <span
-                            className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                            className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
                               isComunitario
-                                ? "text-emerald-700"
-                                : "text-blue-700"
+                                ? "border-[#0F766E]/25 bg-[#F0FDFA] text-[#115E59]"
+                                : "border-[#0F2C59]/20 bg-[#EEF2F8] text-[#0F2C59]"
                             }`}
                           >
-                            {isComunitario ? <Icon.Handshake size={14} /> : <Icon.Briefcase size={14} />}
+                            {isComunitario ? (
+                              <Icon.Handshake size={13} strokeWidth={1.75} />
+                            ) : (
+                              <Icon.Briefcase size={13} strokeWidth={1.75} />
+                            )}
                             <span>{tipo}</span>
                           </span>
                         </td>

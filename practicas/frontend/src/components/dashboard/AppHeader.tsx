@@ -33,9 +33,14 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
           </button>
         )}
 
-        {/* School icon */}
+        {/* Institutional EPN crest */}
         <span className="brand-icon" aria-hidden="true">
-          <Icon.School size={24} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-poli.png"
+            alt="Escuela Politécnica Nacional"
+            className="brand-logo-img"
+          />
         </span>
 
         <div>

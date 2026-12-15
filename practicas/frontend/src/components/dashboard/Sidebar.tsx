@@ -128,40 +128,43 @@ export function Sidebar({
         <div className="sidebar-stats" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
           {/* Card 1: Prácticas Laborales */}
           <div className="stat-card">
-            <div className="stat-title" style={{ fontSize: "0.7rem", fontWeight: 600, color: "var(--text-muted)", marginBottom: "4px" }}>
-              <span className="inline-flex items-center gap-1">
-                <Icon.Briefcase size={12} />
+            <div className="stat-title" style={{ fontSize: "0.68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--text-muted)", marginBottom: "5px" }}>
+              <span className="inline-flex items-center gap-1.5">
+                <Icon.Briefcase size={13} strokeWidth={1.75} className="text-[#0F2C59]" />
                 Prácticas Laborales
               </span>
             </div>
             <div className="stat-value-container" style={{ marginBottom: "6px" }}>
-              <span className="stat-value" id="laboral-hours" style={{ fontSize: "1.3rem" }}>
+              <span className="stat-value font-mono tabular-nums" id="laboral-hours" style={{ fontSize: "1.3rem", color: "#0F2C59" }}>
                 {horasLaborales}
               </span>
-              <span className="stat-max">/ 240 hrs</span>
+              <span className="stat-max font-mono">/ 240 hrs</span>
             </div>
             <div className="progress-bar-container">
               <div
                 className="progress-bar"
                 id="laboral-progress"
-                style={{ width: `${percentLaboral}%` }}
+                style={{
+                  width: `${percentLaboral}%`,
+                  background: "linear-gradient(90deg, #0F2C59 0%, #1A3E75 100%)",
+                }}
               />
             </div>
           </div>
 
           {/* Card 2: Servicio Comunitario */}
           <div className="stat-card">
-            <div className="stat-title" style={{ fontSize: "0.7rem", fontWeight: 600, color: "var(--text-muted)", marginBottom: "4px" }}>
-              <span className="inline-flex items-center gap-1">
-                <Icon.Handshake size={12} />
+            <div className="stat-title" style={{ fontSize: "0.68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--text-muted)", marginBottom: "5px" }}>
+              <span className="inline-flex items-center gap-1.5">
+                <Icon.Handshake size={13} strokeWidth={1.75} className="text-[#115E59]" />
                 Servicio Comunitario
               </span>
             </div>
             <div className="stat-value-container" style={{ marginBottom: "6px" }}>
-              <span className="stat-value" id="comunitario-hours" style={{ fontSize: "1.3rem", color: "#10B981" }}>
+              <span className="stat-value font-mono tabular-nums" id="comunitario-hours" style={{ fontSize: "1.3rem", color: "#115E59" }}>
                 {horasComunitarias}
               </span>
-              <span className="stat-max">/ 96 hrs</span>
+              <span className="stat-max font-mono">/ 96 hrs</span>
             </div>
             <div className="progress-bar-container">
               <div
@@ -169,7 +172,7 @@ export function Sidebar({
                 id="comunitario-progress"
                 style={{
                   width: `${percentComunitario}%`,
-                  background: "linear-gradient(90deg, #10B981 0%, #34D399 100%)",
+                  background: "linear-gradient(90deg, #0F766E 0%, #115E59 100%)",
                 }}
               />
             </div>

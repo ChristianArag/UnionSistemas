@@ -519,14 +519,22 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                     onClick={() => handleTipoChange("LABORAL")}
                     className={`p-2.5 rounded-xl border text-left flex items-center gap-3 transition cursor-pointer ${
                       selectedTipo === "LABORAL"
-                        ? "border-[#0F2C59] bg-[#0F2C59]/5 ring-2 ring-[#0F2C59]/20 font-bold text-[#0F2C59]"
+                        ? "border-[#0F2C59] bg-[#EEF2F8]/80 ring-2 ring-[#0F2C59]/15 font-bold text-[#0F2C59]"
                         : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
                     }`}
                   >
-                    <Icon.Briefcase size={20} />
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
+                        selectedTipo === "LABORAL"
+                          ? "border-[#0F2C59]/25 bg-white text-[#0F2C59]"
+                          : "border-slate-200 bg-slate-50 text-slate-600"
+                      }`}
+                    >
+                      <Icon.Briefcase size={18} strokeWidth={1.75} />
+                    </span>
                     <div>
                       <div className="text-xs font-bold">Prácticas Laborales</div>
-                      <div className="text-[10px] text-slate-500 font-normal">
+                      <div className="text-[10px] font-mono text-slate-500 font-normal">
                         Meta: 240 horas
                       </div>
                     </div>
@@ -536,14 +544,22 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                     onClick={() => handleTipoChange("SERVICIO_COMUNITARIO")}
                     className={`p-2.5 rounded-xl border text-left flex items-center gap-3 transition cursor-pointer ${
                       selectedTipo === "SERVICIO_COMUNITARIO"
-                        ? "border-emerald-600 bg-emerald-50 ring-2 ring-emerald-600/20 font-bold text-emerald-900"
+                        ? "border-[#0F766E] bg-[#F0FDFA] ring-2 ring-[#0F766E]/15 font-bold text-[#115E59]"
                         : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
                     }`}
                   >
-                    <Icon.Handshake size={20} />
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
+                        selectedTipo === "SERVICIO_COMUNITARIO"
+                          ? "border-[#0F766E]/25 bg-white text-[#115E59]"
+                          : "border-slate-200 bg-slate-50 text-slate-600"
+                      }`}
+                    >
+                      <Icon.Handshake size={18} strokeWidth={1.75} />
+                    </span>
                     <div>
                       <div className="text-xs font-bold">Servicio Comunitario</div>
-                      <div className="text-[10px] text-slate-500 font-normal">
+                      <div className="text-[10px] font-mono text-slate-500 font-normal">
                         Meta: 96 horas
                       </div>
                     </div>

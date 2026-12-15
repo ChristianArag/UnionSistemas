@@ -659,7 +659,26 @@ export function SecretariaDashboard({ isActive = true }: SecretariaDashboardProp
 
                     {/* tipo tramite */}
                     <td className="whitespace-nowrap border border-slate-300 px-3 py-2 text-slate-800">
-                      {extractTipoPractica(form).toLowerCase()}
+                      {(() => {
+                        const tipoLabel = formatTipoTramiteModal(form);
+                        const isCom = tipoLabel === "Servicio Comunitario";
+                        return (
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${
+                              isCom
+                                ? "bg-[#F0FDFA] text-[#115E59] ring-[#0F766E]/25"
+                                : "bg-[#EEF2F8] text-[#0F2C59] ring-[#0F2C59]/20"
+                            }`}
+                          >
+                            {isCom ? (
+                              <Icon.Handshake size={12} strokeWidth={1.75} />
+                            ) : (
+                              <Icon.Briefcase size={12} strokeWidth={1.75} />
+                            )}
+                            <span>{tipoLabel}</span>
+                          </span>
+                        );
+                      })()}
                     </td>
 
                     {/* Horas */}
