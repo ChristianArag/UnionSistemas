@@ -46,6 +46,7 @@ services:
       args:
         NEXT_PUBLIC_API_URL: "http://${SERVER_IP:-localhost}:${PRACTICAS_API_PORT:-8000}/api/v1"
         NEXT_PUBLIC_POLIEMPLEO_URL: "http://${SERVER_IP:-localhost}:${POLIEMPLEO_PORT:-3001}"
+        NEXT_PUBLIC_PORTAL_URL: "http://${SERVER_IP:-localhost}:${PORTAL_PORT:-3000}"
     image: union-practicas-frontend:latest
     container_name: union_practicas_frontend
     restart: unless-stopped

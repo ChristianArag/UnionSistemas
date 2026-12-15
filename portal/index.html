@@ -253,8 +253,9 @@
     }
 
     .system-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
+      /* Los botones muestran solo el nombre del sistema; el JS sigue usando
+         estos nodos para el estado interno sin mostrar texto adicional. */
+      display: none;
     }
 
     .system-link:hover:not(.disabled),
@@ -319,6 +320,7 @@
     <section id="quick-panel" class="quick-panel" aria-label="Acceso rápido por rol">
       <div class="quick-head">
         <label class="quick-label" for="quick-role-select">Acceso rápido</label>
+        <span id="quick-mode-badge" class="quick-badge">Ingreso manual</span>
       </div>
 
       <select id="quick-role-select" class="quick-select">
@@ -334,9 +336,11 @@
     <nav class="systems" aria-label="Sistemas disponibles">
       <a id="link-poliempleo" class="system-link" href="#">
         <span class="system-title">PoliEmpleo</span>
+        <span id="sub-poliempleo" class="system-sub"></span>
       </a>
       <a id="link-practicas" class="system-link" href="#">
         <span class="system-title">Prácticas Preprofesionales</span>
+        <span id="sub-practicas" class="system-sub"></span>
       </a>
     </nav>
   </main>
@@ -370,6 +374,12 @@
       const linkPr = document.getElementById("link-practicas");
       const subPe = document.getElementById("sub-poliempleo");
       const subPr = document.getElementById("sub-practicas");
+
+      // Si falta algún nodo, el SSO no debe fallar en silencio.
+      if (!panel || !selectEl || !badgeEl || !statusEl || !errorEl || !linkPe || !linkPr || !subPe || !subPr) {
+        console.error("Portal: faltan elementos DOM del acceso rápido.");
+        return;
+      }
 
       linkPe.href = POLIEMPLEO_URL;
       linkPr.href = PRACTICAS_URL;
@@ -439,8 +449,8 @@
           linkPr.classList.remove("sso-ready", "disabled");
           linkPe.removeAttribute("aria-disabled");
           linkPr.removeAttribute("aria-disabled");
-          subPe.textContent = "Bolsa de empleo y pasantías";
-          subPr.textContent = "Gestión de informes F_AA_119";
+          subPe.textContent = "";
+          subPr.textContent = "";
           return;
         }
 
@@ -468,24 +478,24 @@
           linkPe.classList.add("sso-ready");
           linkPe.classList.remove("disabled");
           linkPe.removeAttribute("aria-disabled");
-          subPe.textContent = "Entrar directo con SSO →";
+          subPe.textContent = "";
         } else {
           linkPe.classList.remove("sso-ready");
           linkPe.classList.add("disabled");
           linkPe.setAttribute("aria-disabled", "true");
-          subPe.textContent = "No aplica para rol " + acc.role_group;
+          subPe.textContent = "";
         }
 
         if (acc.practicas) {
           linkPr.classList.add("sso-ready");
           linkPr.classList.remove("disabled");
           linkPr.removeAttribute("aria-disabled");
-          subPr.textContent = "Entrar directo con SSO →";
+          subPr.textContent = "";
         } else {
           linkPr.classList.remove("sso-ready");
           linkPr.classList.add("disabled");
           linkPr.setAttribute("aria-disabled", "true");
-          subPr.textContent = "No aplica para rol " + acc.role_group;
+          subPr.textContent = "";
         }
       }
 
@@ -497,7 +507,7 @@
         const prevText = subEl.textContent;
         showError("");
         linkEl.classList.add("busy");
-        subEl.textContent = "Iniciando sesión…";
+        subEl.textContent = "";
 
         try {
           const res = await fetch(API_BASE + "/auth/sso-issue-demo", {
@@ -549,6 +559,23 @@
         e.preventDefault();
         if (linkPr.classList.contains("disabled")) return;
         enterSystem("practicas", linkPr, subPr);
+      });
+
+      // Al volver con el botón "Atrás" del navegador, la página puede restaurarse
+      // desde el BFCache con la clase "busy" todavía aplicada. Se limpia y se
+      // resincroniza el perfil para que los botones nunca queden bloqueados.
+      function restorePortalState() {
+        linkPe.classList.remove("busy");
+        linkPr.classList.remove("busy");
+        if (accountsByEmail.size) syncSelectionUI();
+      }
+
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) restorePortalState();
+      });
+      window.addEventListener("focus", restorePortalState);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) restorePortalState();
       });
 
       // Carga las cuentas activas desde la BD compartida (si SEED_DEMO=false se oculta el panel)
