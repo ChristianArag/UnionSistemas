@@ -1,22 +1,36 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UnionSistemas · FIS - EPN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       /* Paleta institucional EPN (misma que PoliEmpleo y Prácticas) */
-      --primary-dark: #0a1f40;
+      --primary-dark: #0A1F40;
       --primary: #0F2C59;
+      --primary-light: #1A3E75;
       --accent: #DAC0A3;
+      --accent-hover: #C5A880;
       --text-main: #F8FAFC;
-      --text-muted: #E2E8F0;
+      --text-muted: #CBD5E1;
+      --interactive-blue: #2563EB;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html, body { min-height: 100%; }
+    html,
+    body {
+      min-height: 100%;
+    }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -35,6 +49,7 @@
       background-repeat: no-repeat;
       background-attachment: fixed;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Overlay azul institucional: mismo efecto que el login de Prácticas */
@@ -42,25 +57,32 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, rgba(10, 31, 64, 0.68) 0%, rgba(15, 44, 89, 0.82) 100%);
+      background: linear-gradient(180deg, rgba(10, 31, 64, 0.70) 0%, rgba(15, 44, 89, 0.86) 100%);
       z-index: 0;
     }
 
     .portal {
       position: relative;
       z-index: 1;
-      max-width: 640px;
+      max-width: 680px;
       width: 100%;
-      animation: floatIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: floatIn 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes floatIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .brand-logo {
-      max-height: 92px;
+      max-height: 90px;
       width: auto;
       display: block;
       margin: 0 auto;
@@ -72,66 +94,220 @@
       height: 1px;
       border: none;
       background: rgba(218, 192, 163, 0.55);
-      margin: 24px auto 28px;
+      margin: 22px auto 26px;
     }
 
     .kicker {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: 0.7rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 2.4px;
       color: var(--accent);
     }
 
     .question {
-      margin: 0 0 38px;
-      font-size: 1.45rem;
-      font-weight: 400;
-      line-height: 1.4;
-      letter-spacing: 0.3px;
+      margin: 0 0 28px;
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0.2px;
       color: var(--text-main);
     }
 
-    .systems {
+    /* Panel de acceso rápido por rol (SSO) */
+    .quick-panel {
+      margin: 0 auto 30px;
+      max-width: 540px;
+      padding: 18px 20px;
+      background: rgba(10, 31, 64, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      text-align: left;
+    }
+
+    .quick-panel.hidden {
+      display: none;
+    }
+
+    .quick-head {
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quick-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--accent);
+    }
+
+    .quick-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+    }
+
+    .quick-select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #FFFFFF;
+      color: #1F2937;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .quick-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(218, 192, 163, 0.35);
+    }
+
+    .quick-status {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 16px 48px;
+    }
+
+    .quick-status strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .quick-status .mono {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+
+    .quick-error {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.22);
+      border-left: 3px solid #EF4444;
+      font-size: 0.78rem;
+      color: #FEE2E2;
+      display: none;
+    }
+
+    .quick-error.visible {
+      display: block;
+    }
+
+    /* Enlaces de sistemas */
+    .systems {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 540px;
+      margin: 0 auto;
     }
 
     .system-link {
-      display: inline-block;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(218, 192, 163, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--text-main);
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
       text-decoration: none;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .system-link:hover,
-    .system-link:focus-visible {
-      color: var(--accent);
+    .system-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .system-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .system-link:hover:not(.disabled),
+    .system-link:focus-visible:not(.disabled) {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
       border-color: var(--accent);
       outline: none;
     }
 
+    .system-link:hover:not(.disabled) .system-title {
+      color: var(--accent);
+    }
+
+    .system-link.sso-ready {
+      border-color: rgba(218, 192, 163, 0.75);
+      background: rgba(218, 192, 163, 0.16);
+    }
+
+    .system-link.sso-ready .system-sub {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .system-link.disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      pointer-events: none;
+      border-style: dashed;
+    }
+
+    .system-link.busy {
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
     @media (max-width: 600px) {
       .systems {
-        flex-direction: column;
-        gap: 20px;
+        grid-template-columns: 1fr;
       }
 
-      .question { font-size: 1.2rem; margin-bottom: 30px; }
-      .brand-logo { max-height: 76px; }
+      .question {
+        font-size: 1.18rem;
+        margin-bottom: 22px;
+      }
+
+      .brand-logo {
+        max-height: 74px;
+      }
     }
   </style>
 </head>
+
 <body>
   <main class="portal">
     <img src="epn-logo.svg" class="brand-logo" alt="Escuela Politécnica Nacional" />
@@ -140,16 +316,257 @@
     <p class="kicker">Facultad de Ingeniería de Sistemas</p>
     <p class="question">Selecciona el sistema al que deseas ingresar</p>
 
-    <nav class="systems">
-      <a id="link-poliempleo" class="system-link" href="#">PoliEmpleo</a>
-      <a id="link-practicas" class="system-link" href="#">Prácticas Preprofesionales</a>
+    <section id="quick-panel" class="quick-panel" aria-label="Acceso rápido por rol">
+      <div class="quick-head">
+        <label class="quick-label" for="quick-role-select">Acceso rápido</label>
+      </div>
+
+      <select id="quick-role-select" class="quick-select">
+        <option value="">— Selecciona un perfil —</option>
+      </select>
+
+      <div id="quick-status" class="quick-status">
+        <span>Elige un perfil para entrar directamente sin volver a iniciar sesión.</span>
+      </div>
+      <div id="quick-error" class="quick-error" role="alert"></div>
+    </section>
+
+    <nav class="systems" aria-label="Sistemas disponibles">
+      <a id="link-poliempleo" class="system-link" href="#">
+        <span class="system-title">PoliEmpleo</span>
+      </a>
+      <a id="link-practicas" class="system-link" href="#">
+        <span class="system-title">Prácticas Preprofesionales</span>
+      </a>
     </nav>
   </main>
 
   <script>
-    const host = window.location.protocol + "//" + window.location.hostname;
-    document.getElementById("link-poliempleo").href = host + ":3001";
-    document.getElementById("link-practicas").href = host + ":3002";
+    (function () {
+      const STORAGE_KEY = "union_sistemas_quick_email";
+      const baseHost = window.location.protocol + "//" + window.location.hostname;
+      const POLIEMPLEO_URL = baseHost + ":3001";
+      const PRACTICAS_URL = baseHost + ":3002";
+      const API_BASE = baseHost + ":8000/api/v1";
+
+      const FALLBACK_ACCOUNTS = [
+        { email: "estudiante@demo.com", label: "Camila Andrade Rivas", role_group: "Estudiante EPN", role_label: "Estudiante EPN (Demo)", poliempleo: true, practicas: true },
+        { email: "genesis.vasconez@epn.edu.ec", label: "Genesis Daena Vasconez Rios", role_group: "Estudiante EPN", role_label: "Estudiante EPN · Software", poliempleo: true, practicas: true },
+        { email: "miguel.torres@epn.edu.ec", label: "Miguel Angel Torres Salazar", role_group: "Estudiante EPN", role_label: "Estudiante EPN · Software", poliempleo: true, practicas: true },
+        { email: "valeria.mora@epn.edu.ec", label: "Valeria Alejandra Mora Cifuentes", role_group: "Estudiante EPN", role_label: "Estudiante EPN · Computación", poliempleo: true, practicas: true },
+        { email: "diana.mora@epn.edu.ec", label: "Diana Estefanía Mora Cifuentes", role_group: "Estudiante EPN", role_label: "Estudiante EPN · Electricidad", poliempleo: true, practicas: true },
+        { email: "admin@demo.com", label: "Coordinación de Vinculación", role_group: "Administración / Secretaría", role_label: "Admin / Secretaría (Demo)", poliempleo: true, practicas: true },
+        { email: "secretaria@epn.edu.ec", label: "María Elena Salazar Ortiz", role_group: "Administración / Secretaría", role_label: "Secretaría EPN / Admin", poliempleo: true, practicas: true },
+        { email: "empresa@demo.com", label: "Andes Software Lab", role_group: "Empresa", role_label: "Empresa (Demo)", poliempleo: true, practicas: false },
+        { email: "carlos.andrade@epn.edu.ec", label: "Carlos Eduardo Andrade Morales", role_group: "Tutor Académico", role_label: "Tutor Académico EPN", poliempleo: false, practicas: true }
+      ];
+
+      const panel = document.getElementById("quick-panel");
+      const selectEl = document.getElementById("quick-role-select");
+      const badgeEl = document.getElementById("quick-mode-badge");
+      const statusEl = document.getElementById("quick-status");
+      const errorEl = document.getElementById("quick-error");
+      const linkPe = document.getElementById("link-poliempleo");
+      const linkPr = document.getElementById("link-practicas");
+      const subPe = document.getElementById("sub-poliempleo");
+      const subPr = document.getElementById("sub-practicas");
+
+      linkPe.href = POLIEMPLEO_URL;
+      linkPr.href = PRACTICAS_URL;
+
+      let accountsByEmail = new Map();
+
+      function showError(msg) {
+        if (!msg) {
+          errorEl.textContent = "";
+          errorEl.classList.remove("visible");
+          return;
+        }
+        errorEl.textContent = msg;
+        errorEl.classList.add("visible");
+      }
+
+      function populateDropdown(accounts) {
+        accountsByEmail = new Map();
+        while (selectEl.options.length > 1) {
+          selectEl.remove(1);
+        }
+        selectEl.querySelectorAll("optgroup").forEach(function (g) { g.remove(); });
+
+        const groups = new Map();
+        accounts.forEach(function (acc) {
+          accountsByEmail.set(acc.email, acc);
+          if (!groups.has(acc.role_group)) groups.set(acc.role_group, []);
+          groups.get(acc.role_group).push(acc);
+        });
+
+        groups.forEach(function (items, groupName) {
+          const optgroup = document.createElement("optgroup");
+          const scope = items.every(function (x) { return x.poliempleo && x.practicas; })
+            ? "PoliEmpleo + Prácticas"
+            : items.every(function (x) { return x.poliempleo && !x.practicas; })
+              ? "Solo PoliEmpleo"
+              : "Solo Prácticas";
+          optgroup.label = groupName + " (" + scope + ")";
+
+          items.forEach(function (acc) {
+            const opt = document.createElement("option");
+            opt.value = acc.email;
+            opt.textContent = acc.label + " — " + acc.role_label + " (" + acc.email + ")";
+            optgroup.appendChild(opt);
+          });
+          selectEl.appendChild(optgroup);
+        });
+
+        const saved = sessionStorage.getItem(STORAGE_KEY) || "";
+        if (saved && accountsByEmail.has(saved)) {
+          selectEl.value = saved;
+        }
+        syncSelectionUI();
+      }
+
+      function syncSelectionUI() {
+        showError("");
+        const email = selectEl.value;
+        const acc = accountsByEmail.get(email);
+
+        if (!acc) {
+          sessionStorage.removeItem(STORAGE_KEY);
+          badgeEl.textContent = "Ingreso manual";
+          statusEl.innerHTML = "<span>Elige un perfil para entrar directamente sin volver a iniciar sesión.</span>";
+
+          linkPe.classList.remove("sso-ready", "disabled");
+          linkPr.classList.remove("sso-ready", "disabled");
+          linkPe.removeAttribute("aria-disabled");
+          linkPr.removeAttribute("aria-disabled");
+          subPe.textContent = "Bolsa de empleo y pasantías";
+          subPr.textContent = "Gestión de informes F_AA_119";
+          return;
+        }
+
+        sessionStorage.setItem(STORAGE_KEY, acc.email);
+        badgeEl.textContent = acc.role_group;
+
+        const systemsText = acc.poliempleo && acc.practicas
+          ? "PoliEmpleo y Prácticas"
+          : acc.poliempleo
+            ? "Solo PoliEmpleo"
+            : "Solo Prácticas";
+
+        statusEl.textContent = "";
+        const infoSpan = document.createElement("span");
+        infoSpan.append("Sesión rápida: ");
+        const strongName = document.createElement("strong");
+        strongName.textContent = acc.label;
+        infoSpan.append(strongName, " (" + systemsText + ")");
+        const emailSpan = document.createElement("span");
+        emailSpan.className = "mono";
+        emailSpan.textContent = acc.email;
+        statusEl.append(infoSpan, emailSpan);
+
+        if (acc.poliempleo) {
+          linkPe.classList.add("sso-ready");
+          linkPe.classList.remove("disabled");
+          linkPe.removeAttribute("aria-disabled");
+          subPe.textContent = "Entrar directo con SSO →";
+        } else {
+          linkPe.classList.remove("sso-ready");
+          linkPe.classList.add("disabled");
+          linkPe.setAttribute("aria-disabled", "true");
+          subPe.textContent = "No aplica para rol " + acc.role_group;
+        }
+
+        if (acc.practicas) {
+          linkPr.classList.add("sso-ready");
+          linkPr.classList.remove("disabled");
+          linkPr.removeAttribute("aria-disabled");
+          subPr.textContent = "Entrar directo con SSO →";
+        } else {
+          linkPr.classList.remove("sso-ready");
+          linkPr.classList.add("disabled");
+          linkPr.setAttribute("aria-disabled", "true");
+          subPr.textContent = "No aplica para rol " + acc.role_group;
+        }
+      }
+
+      async function enterSystem(target, linkEl, subEl) {
+        const email = selectEl.value;
+        const acc = accountsByEmail.get(email);
+        if (!acc) return; // navegación normal
+
+        const prevText = subEl.textContent;
+        showError("");
+        linkEl.classList.add("busy");
+        subEl.textContent = "Iniciando sesión…";
+
+        try {
+          const res = await fetch(API_BASE + "/auth/sso-issue-demo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: acc.email, target: target })
+          });
+
+          if (!res.ok) {
+            let detail = "No se pudo iniciar el acceso rápido.";
+            try {
+              const errJson = await res.json();
+              if (errJson && errJson.detail) detail = errJson.detail;
+            } catch (_) { }
+            throw new Error(detail);
+          }
+
+          const data = await res.json();
+          if (!data || !data.token) {
+            throw new Error("El servidor no devolvió un token SSO válido.");
+          }
+
+          if (target === "poliempleo") {
+            window.location.href = POLIEMPLEO_URL + "/api/sso?token=" + encodeURIComponent(data.token);
+          } else {
+            window.location.href = PRACTICAS_URL + "/?sso=" + encodeURIComponent(data.token);
+          }
+        } catch (err) {
+          linkEl.classList.remove("busy");
+          subEl.textContent = prevText;
+          showError(
+            (err && err.message ? err.message : "Error de conexión.") +
+            " Puedes continuar con «Ingreso manual»."
+          );
+        }
+      }
+
+      selectEl.addEventListener("change", syncSelectionUI);
+
+      linkPe.addEventListener("click", function (e) {
+        if (!selectEl.value) return;
+        e.preventDefault();
+        if (linkPe.classList.contains("disabled")) return;
+        enterSystem("poliempleo", linkPe, subPe);
+      });
+
+      linkPr.addEventListener("click", function (e) {
+        if (!selectEl.value) return;
+        e.preventDefault();
+        if (linkPr.classList.contains("disabled")) return;
+        enterSystem("practicas", linkPr, subPr);
+      });
+
+      // Carga las cuentas activas desde la BD compartida (si SEED_DEMO=false se oculta el panel)
+      fetch(API_BASE + "/auth/quick-accounts")
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (data) {
+          if (!data || data.enabled === false) {
+            panel.classList.add("hidden");
+            return;
+          }
+          populateDropdown(Array.isArray(data.accounts) && data.accounts.length ? data.accounts : FALLBACK_ACCOUNTS);
+        })
+        .catch(function () {
+          // Si el backend aún está iniciando, muestra el catálogo base para pruebas locales
+          populateDropdown(FALLBACK_ACCOUNTS);
+        });
+    })();
   </script>
 </body>
+
 </html>

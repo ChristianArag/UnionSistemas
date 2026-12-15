@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     # ── SQLite (base compartida UnionSistemas) ───────────────────
     use_sqlite: bool = True
     sqlite_url: str = "sqlite+aiosqlite:///../database/data/union_sistemas.db"
+    seed_demo: bool = True
 
     # ── DGIP (vistas maestras vw*: 'sqlite' compartido o 'sqlserver') ──
     dgip_enabled: bool = True

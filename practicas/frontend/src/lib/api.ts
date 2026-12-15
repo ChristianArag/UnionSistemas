@@ -61,6 +61,39 @@ export async function login(
   return data.user;
 }
 
+export async function exchangeSsoToken(token: string): Promise<Usuario> {
+  const data = await request<{ success: boolean; user?: Usuario; message?: string }>(
+    "/auth/sso-exchange",
+    {
+      method: "POST",
+      body: JSON.stringify({ token }),
+      timeoutMs: 12000,
+    },
+  );
+  if (!data.success || !data.user) {
+    throw new Error(data.message ?? "Token de acceso rápido inválido o expirado");
+  }
+  return data.user;
+}
+
+export async function issueSsoTokenForPoliEmpleo(
+  email: string,
+  uid: string,
+): Promise<string> {
+  const data = await request<{ token: string; email: string; target: string }>(
+    "/auth/sso-issue",
+    {
+      method: "POST",
+      body: JSON.stringify({ email, uid, target: "poliempleo" }),
+      timeoutMs: 8000,
+    },
+  );
+  if (!data.token) {
+    throw new Error("No se pudo generar el token de acceso");
+  }
+  return data.token;
+}
+
 export async function fetchPlantillaActiva(): Promise<ConfigPlantilla> {
   return request<ConfigPlantilla>("/plantillas/activa");
 }

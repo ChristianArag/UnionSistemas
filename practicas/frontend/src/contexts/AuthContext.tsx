@@ -14,6 +14,7 @@ import type { FormularioHistorico } from "@/types/formulario";
 import { esRevisor } from "@/types/user";
 import {
   login as apiLogin,
+  exchangeSsoToken,
   listFormularios,
   saveFormulario,
   deleteFormulario,
@@ -55,39 +56,98 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+// Evita doble intercambio del token SSO de un solo uso bajo React StrictMode.
+let inflightSsoExchange: Promise<Usuario> | null = null;
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<Usuario | null>(null);
   const [activeFormId, setActiveFormId] = useState<string | null>(null);
   const [activeForm, setActiveForm] = useState<FormularioHistorico | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Load session from sessionStorage
+  // Load session: prioritize incoming ?sso=<token> from Portal/PoliEmpleo, fallback to sessionStorage
   useEffect(() => {
-    const storedUser = sessionStorage.getItem("user");
-    if (storedUser) {
+    let cancelled = false;
+
+    const loadStudentForms = async (u: Usuario) => {
+      if (esRevisor(u.rol)) {
+        if (!cancelled) setActiveFormId(null);
+        return;
+      }
+      try {
+        const forms = await listFormularios({ estudianteId: u.uid });
+        if (cancelled) return;
+        if (forms.length > 0) {
+          forms.sort((a, b) => {
+            const tA = a.actualizado_en ? new Date(a.actualizado_en).getTime() : 0;
+            const tB = b.actualizado_en ? new Date(b.actualizado_en).getTime() : 0;
+            return tB - tA;
+          });
+          setActiveFormId(forms[0].id || null);
+        } else {
+          setActiveFormId(null);
+        }
+      } catch (err) {
+        console.error("Error cargando formularios del estudiante:", err);
+      }
+    };
+
+    const restoreFromSessionStorage = () => {
+      const storedUser = sessionStorage.getItem("user");
+      if (!storedUser) return;
       try {
         const parsedUser = JSON.parse(storedUser) as Usuario;
-        setUser(parsedUser);
-
-        if (!esRevisor(parsedUser.rol)) {
-          listFormularios({ estudianteId: parsedUser.uid })
-            .then((forms) => {
-              if (forms.length > 0) {
-                forms.sort((a, b) => {
-                  const tA = a.actualizado_en ? new Date(a.actualizado_en).getTime() : 0;
-                  const tB = b.actualizado_en ? new Date(b.actualizado_en).getTime() : 0;
-                  return tB - tA;
-                });
-                setActiveFormId(forms[0].id || null);
-              }
-            })
-            .catch((err) => console.error("Error cargando formularios del estudiante:", err));
-        }
+        if (!cancelled) setUser(parsedUser);
+        void loadStudentForms(parsedUser);
       } catch (err) {
         console.error("Error al cargar la sesión local:", err);
       }
-    }
-    setLoading(false);
+    };
+
+    const initSession = async () => {
+      const params = new URLSearchParams(window.location.search);
+      const ssoToken = params.get("sso")?.trim() || null;
+
+      if (ssoToken) {
+        // Limpiar ?sso= inmediatamente para evitar reintentos al refrescar
+        params.delete("sso");
+        const nextSearch = params.toString();
+        const cleanUrl =
+          window.location.pathname +
+          (nextSearch ? `?${nextSearch}` : "") +
+          window.location.hash;
+        window.history.replaceState({}, "", cleanUrl);
+        inflightSsoExchange = exchangeSsoToken(ssoToken);
+      }
+
+      if (inflightSsoExchange) {
+        try {
+          const ssoUser = await inflightSsoExchange;
+          inflightSsoExchange = null;
+          if (!cancelled) {
+            sessionStorage.setItem("user", JSON.stringify(ssoUser));
+            setUser(ssoUser);
+            await loadStudentForms(ssoUser);
+          }
+        } catch (err) {
+          inflightSsoExchange = null;
+          console.warn("[AuthContext] Token SSO no válido o expirado:", err);
+          restoreFromSessionStorage();
+        } finally {
+          if (!cancelled) setLoading(false);
+        }
+        return;
+      }
+
+      restoreFromSessionStorage();
+      if (!cancelled) setLoading(false);
+    };
+
+    void initSession();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Sync activeForm details when activeFormId changes

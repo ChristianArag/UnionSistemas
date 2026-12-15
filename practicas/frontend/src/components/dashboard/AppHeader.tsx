@@ -1,11 +1,30 @@
 "use client";
 
+import { useState, type MouseEvent } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { etiquetaRol } from "@/types/user";
 import { Badge } from "@/components/ui/Toast";
 import { Icon } from "@/components/ui/Icons";
+import { issueSsoTokenForPoliEmpleo } from "@/lib/api";
 
 const POLIEMPLEO_URL = process.env.NEXT_PUBLIC_POLIEMPLEO_URL || "http://localhost:3001";
+
+function resolvePoliEmpleoBaseUrl(): string {
+  try {
+    const target = new URL(POLIEMPLEO_URL);
+    if (
+      typeof window !== "undefined" &&
+      (target.hostname === "localhost" || target.hostname === "127.0.0.1") &&
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1"
+    ) {
+      target.hostname = window.location.hostname;
+    }
+    return target.toString().replace(/\/$/, "");
+  } catch {
+    return POLIEMPLEO_URL.replace(/\/$/, "");
+  }
+}
 
 interface AppHeaderProps {
   onToggleSidebar: () => void;
@@ -13,9 +32,39 @@ interface AppHeaderProps {
 
 export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
   const { user, logout } = useAuth();
+  const [openingPe, setOpeningPe] = useState(false);
+
   if (!user) return null;
 
   const displayName = `${user.nombres} ${user.apellidos}`.trim();
+  const canSsoToPoliEmpleo = user.rol === "estudiante" || user.rol === "secretaria";
+
+  async function handleOpenPoliEmpleo(e: MouseEvent<HTMLAnchorElement>) {
+    if (!canSsoToPoliEmpleo || !user || openingPe) return;
+    e.preventDefault();
+    const base = resolvePoliEmpleoBaseUrl();
+    const tab = window.open("", "_blank");
+    if (tab) tab.opener = null;
+
+    setOpeningPe(true);
+    try {
+      const token = await issueSsoTokenForPoliEmpleo(user.email, user.uid);
+      const dest = `${base}/api/sso?token=${encodeURIComponent(token)}`;
+      if (tab) {
+        tab.location.href = dest;
+      } else {
+        window.location.href = dest;
+      }
+    } catch {
+      if (tab) {
+        tab.location.href = base;
+      } else {
+        window.open(base, "_blank", "noopener,noreferrer");
+      }
+    } finally {
+      setOpeningPe(false);
+    }
+  }
 
   return (
     <header className="app-header">
@@ -55,7 +104,12 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
           href={POLIEMPLEO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          title="Abrir Bolsa de Empleo PoliEmpleo"
+          onClick={handleOpenPoliEmpleo}
+          title={
+            canSsoToPoliEmpleo
+              ? "Abrir PoliEmpleo con tu sesión actual"
+              : "Abrir Bolsa de Empleo PoliEmpleo"
+          }
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -69,9 +123,10 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
             fontWeight: 600,
             textDecoration: "none",
             marginRight: "8px",
+            opacity: openingPe ? 0.75 : 1,
           }}
         >
-          PoliEmpleo ↗
+          {openingPe ? "Abriendo…" : "PoliEmpleo ↗"}
         </a>
         <div className="user-info">
           <span className="user-name" id="user-display-name">

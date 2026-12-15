@@ -9,7 +9,7 @@ import { UserMenu } from "./UserMenu";
 import { SearchBar } from "./SearchBar";
 import { Avatar, Badge } from "./ui";
 
-const PRACTICAS_URL = process.env.NEXT_PUBLIC_PRACTICAS_URL || "http://localhost:3002";
+const PRACTICAS_SSO_HREF = "/api/sso/to-practicas";
 
 const LINKS: Record<string, { href: string; label: string }[]> = {
   guest: [{ href: "/empleos", label: "Buscar empleo" }],
@@ -130,7 +130,7 @@ export function Navbar() {
             <Link key={l.href + l.label} href={l.href} className="rounded-[6px] px-2.5 py-1.5 text-[0.85rem] font-medium text-white/85 transition hover:bg-white/12 hover:text-[#DAC0A3]">{l.label}</Link>
           ))}
           <a
-            href={PRACTICAS_URL}
+            href={PRACTICAS_SSO_HREF}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-[8px] border border-white/25 bg-white/12 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20 hover:text-[#DAC0A3]"
@@ -176,7 +176,7 @@ export function Navbar() {
                     {menuFor(user.role).map((m) => <MenuItem key={m.label} {...m} />)}
                     {(user.role === "student" || user.role === "admin") && (
                       <a
-                        href={PRACTICAS_URL}
+                        href={PRACTICAS_SSO_HREF}
                         target="_blank"
                         rel="noopener noreferrer"
                         role="menuitem"

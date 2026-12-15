@@ -30,6 +30,16 @@ CREATE TABLE IF NOT EXISTS sessions (
   expires_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS sso_tokens (
+  token TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  target TEXT NOT NULL DEFAULT 'any',
+  expires_at TEXT NOT NULL,
+  used INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_sso_tokens_expires ON sso_tokens(expires_at);
+
 CREATE TABLE IF NOT EXISTS student_profiles (
   user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   origin TEXT NOT NULL DEFAULT 'EPN' CHECK (origin IN ('EPN','EXTERNO')),

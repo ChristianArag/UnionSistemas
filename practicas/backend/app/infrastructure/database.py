@@ -160,6 +160,19 @@ class ActaDocumentoORM(Base):
     EsEliminado = Column(Integer, nullable=False, default=0)
 
 
+class SsoTokenORM(Base):
+    """Tabla compartida `sso_tokens` — tokens efímeros de un solo uso entre sistemas."""
+
+    __tablename__ = "sso_tokens"
+
+    token = Column(String(128), primary_key=True)
+    email = Column(String(200), nullable=False)
+    target = Column(String(32), nullable=False, default="any")
+    expires_at = Column(String(32), nullable=False, index=True)
+    used = Column(Integer, nullable=False, default=0)
+    created_at = Column(String(32), nullable=False, server_default=func.current_timestamp())
+
+
 # ── Engine singleton ──────────────────────────────────────────────────────────
 
 _engine: AsyncEngine | None = None
