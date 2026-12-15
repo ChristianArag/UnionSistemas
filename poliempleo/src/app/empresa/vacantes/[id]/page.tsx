@@ -44,14 +44,14 @@ export default function Applicants({ params, searchParams }: { params: { id: str
           </div>
         ) : null} />
 
-      <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-muted-foreground">Origen:</span>
+      <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
+        <span className="font-semibold uppercase tracking-[0.04em] text-[#6B7280]">Origen:</span>
         {[["", "Todos"], ["EPN", "Postulantes EPN"], ["EXTERNO", "Postulantes externos"]].map(([v, l]) => (
-          <Link key={v} href={v ? `?origen=${v}` : "?"} className={`rounded-full border px-3 py-1 ${(origin ?? "") === v ? "border-theme bg-theme text-white" : "hover:bg-muted"}`}>
-            {l} ({v ? all.filter((a) => a.student_origin === v).length : all.length})
+          <Link key={v} href={v ? `?origen=${v}` : "?"} className={`rounded-full border px-3 py-1.5 font-semibold transition ${(origin ?? "") === v ? "border-[#0F2C59] bg-[#0F2C59] text-white" : "border-[#CBD5E1] bg-white text-[#475569] hover:border-[#0F2C59] hover:bg-[#EEF2F8] hover:text-[#0F2C59]"}`}>
+            {l} <span className="font-mono tabular-nums">({v ? all.filter((a) => a.student_origin === v).length : all.length})</span>
           </Link>
         ))}
-        <span className="ml-auto text-xs text-muted-foreground">Ordenados por afinidad · etiquetas en verde = coinciden con la vacante</span>
+        <span className="ml-auto text-xs text-[#6B7280]">Ordenados por afinidad · etiquetas en verde = coinciden con la vacante</span>
       </div>
 
       {all.length === 0 ? <Empty title="Aún no hay postulantes">Comparte la vacante; los postulantes aparecerán aquí ordenados por afinidad.</Empty> : (
@@ -59,15 +59,15 @@ export default function Applicants({ params, searchParams }: { params: { id: str
           {APP_STATUSES.map((st) => {
             const col = apps.filter((a) => a.status === st);
             return (
-              <div key={st} className="flex flex-col gap-3 rounded-xl bg-slate-100/80 p-3">
-                <div className="flex items-center justify-between px-1 text-sm font-medium">{st}<span className="rounded-full bg-white px-2 text-xs tabular-nums">{col.length}</span></div>
+              <div key={st} className="flex flex-col gap-3 rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                <div className="flex items-center justify-between border-b border-[#E5E7EB] px-1 pb-2 text-xs font-bold uppercase tracking-[0.04em] text-[#0F2C59]">{st}<span className="rounded-full bg-[#EEF2F8] px-2 py-0.5 font-mono text-xs tabular-nums text-[#0F2C59]">{col.length}</span></div>
                 {col.map((a) => (
-                  <Card key={a.id} className="flex flex-col gap-2.5 p-3.5">
+                  <Card key={a.id} className="flex flex-col gap-2.5 p-3.5 transition-all duration-200 hover:border-[#1A3E75]/50 hover:shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
                     <div className="flex items-start gap-2.5">
                       <Avatar name={a.student_name} size="sm" />
                       <div className="min-w-0 flex-1">
-                        <Link href={`/candidatos/${a.student_id}?app=${a.id}`} className="block truncate font-medium hover:text-theme">{a.student_name}</Link>
-                        <div className="truncate text-xs text-muted-foreground">{a.student_career || a.student_headline}</div>
+                        <Link href={`/candidatos/${a.student_id}?app=${a.id}`} className="block truncate font-semibold text-[#0F2C59] hover:text-[#1A3E75]">{a.student_name}</Link>
+                        <div className="truncate text-xs text-[#6B7280]">{a.student_career || a.student_headline}</div>
                       </div>
                       <ScoreBadge score={a.match_score} />
                     </div>
@@ -76,11 +76,11 @@ export default function Applicants({ params, searchParams }: { params: { id: str
                       <Stars value={a.rating} />
                     </div>
                     <TagList tags={a.student_tags} highlight={job.tags} max={4} />
-                    <div className="flex flex-wrap gap-1.5 border-t pt-2.5">
+                    <div className="flex flex-wrap gap-1.5 border-t border-[#E5E7EB] pt-2.5">
                       {NEXT[st].map((to) => (
                         <form key={to} action={updateApplicationAction}>
                           <input type="hidden" name="application_id" value={a.id} /><input type="hidden" name="status" value={to} /><input type="hidden" name="back" value={here} />
-                          <SubmitButton size="xs" variant={to === "Rechazado" ? "ghost" : "cancel"} className={to === "Rechazado" ? "text-red-600" : ""}>{to === "Rechazado" ? "Rechazar" : `→ ${to}`}</SubmitButton>
+                          <SubmitButton size="xs" variant={to === "Rechazado" ? "ghost" : "cancel"} className={to === "Rechazado" ? "text-[#DC2626] hover:bg-[#FEF2F2] hover:text-[#991B1B]" : ""}>{to === "Rechazado" ? "Rechazar" : `→ ${to}`}</SubmitButton>
                         </form>
                       ))}
                       <LinkButton href={`/candidatos/${a.student_id}?app=${a.id}`} size="xs" variant="ghost">Ver CV</LinkButton>

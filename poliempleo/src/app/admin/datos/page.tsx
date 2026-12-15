@@ -20,9 +20,9 @@ export default function Datos({ searchParams }: { searchParams: { ok?: string } 
       <PageHeader title="Datos del Observatorio y TIC" description="Carga las señales laborales y la capacidad TIC 2026-A desde CSV, o registra señales una a una." />
       <Aviso ok={searchParams.ok} />
       <div className="mb-6 grid grid-cols-3 gap-3 text-sm">
-        <Card><CardBody><b className="text-2xl tabular-nums">{n("SELECT COUNT(*) c FROM senales")}</b><div className="text-muted-foreground">Señales</div></CardBody></Card>
-        <Card><CardBody><b className="text-2xl tabular-nums">{n("SELECT COUNT(*) c FROM tic_proyectos")}</b><div className="text-muted-foreground">Proyectos TIC</div></CardBody></Card>
-        <Card><CardBody><b className="text-2xl tabular-nums">{n("SELECT COUNT(*) c FROM tic_componentes")}</b><div className="text-muted-foreground">Componentes TIC</div></CardBody></Card>
+        <Card className="px-5 py-4"><div className="text-[0.72rem] font-bold uppercase tracking-[0.05em] text-[#6B7280]">Señales</div><b className="mt-1.5 block font-mono text-[1.6rem] font-bold leading-none tabular-nums text-[#0F2C59]">{n("SELECT COUNT(*) c FROM senales")}</b></Card>
+        <Card className="px-5 py-4"><div className="text-[0.72rem] font-bold uppercase tracking-[0.05em] text-[#6B7280]">Proyectos TIC</div><b className="mt-1.5 block font-mono text-[1.6rem] font-bold leading-none tabular-nums text-[#0F2C59]">{n("SELECT COUNT(*) c FROM tic_proyectos")}</b></Card>
+        <Card className="px-5 py-4"><div className="text-[0.72rem] font-bold uppercase tracking-[0.05em] text-[#6B7280]">Componentes TIC</div><b className="mt-1.5 block font-mono text-[1.6rem] font-bold leading-none tabular-nums text-[#0F2C59]">{n("SELECT COUNT(*) c FROM tic_componentes")}</b></Card>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">

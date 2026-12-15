@@ -11,9 +11,9 @@ export function RegisterForm({ careers }: { careers: readonly string[] }) {
   return (
     <form action={registerAction} className="flex flex-col gap-4">
       <input type="hidden" name="role" value={role} />
-      <div className="grid grid-cols-2 gap-2 rounded-lg bg-muted p-1 text-sm">
+      <div className="grid grid-cols-2 gap-1.5 rounded-[8px] border border-[#E5E7EB] bg-[#F1F5F9] p-1 text-sm">
         {(["student", "company"] as const).map((r) => (
-          <button type="button" key={r} onClick={() => setRole(r)} className={`rounded-md py-2 font-medium ${role === r ? "bg-white shadow-xs" : "text-muted-foreground"}`}>
+          <button type="button" key={r} onClick={() => setRole(r)} className={`rounded-[6px] py-2 font-semibold transition ${role === r ? "bg-[#0F2C59] text-white shadow-xs" : "text-[#475569] hover:text-[#0F2C59]"}`}>
             {r === "student" ? "Soy postulante" : "Soy empresa"}
           </button>
         ))}

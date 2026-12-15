@@ -48,7 +48,7 @@ export function FotoEditor({ foto }: { foto: string }) {
           onClick={() => input.current?.click()}
           title="Cambiar foto"
           aria-label="Cambiar foto"
-          className="flex size-11 items-center justify-center rounded-full bg-sky-500 text-white shadow-md transition-colors hover:bg-sky-600 disabled:opacity-50"
+          className="flex size-11 items-center justify-center rounded-full bg-[#0F2C59] text-white shadow-md transition-colors hover:bg-[#1A3E75] disabled:opacity-50"
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M12 20h9" />

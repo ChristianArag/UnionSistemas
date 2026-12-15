@@ -1,0 +1,915 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "name": "EPN · FIS — Sistema de Diseño Visual",
+    "version": "1.0.0",
+    "institution": "Escuela Politécnica Nacional (EPN) — Facultad de Ingeniería de Sistemas",
+    "language": "es",
+    "purpose": "Referencia visual completa (tipografía, paleta de colores, elevaciones, radios, espaciados, iconografía, animaciones y estilos de componentes) para que una IA adapte otros proyectos manteniendo exactamente la misma identidad visual y sensación de pertenecer al mismo sistema.",
+    "themeMode": "light",
+    "visualIdentity": {
+      "aesthetic": "Institucional académico moderno, limpio, de alta densidad informativa y enfoque operativo.",
+      "signatureTraits": [
+        "Barra superior con degradado azul marino institucional (#0F2C59 → #1A3E75) y acento dorado arena (#DAC0A3).",
+        "Lienzo gris azulado claro (#F0F2F5) con tarjetas blancas (#FFFFFF), bordes sutiles (#E5E7EB / #CBD5E1) y sombras ligeras.",
+        "Tipografía principal Inter con suavizado antialiased y fuentes monoespaciadas (Roboto Mono / JetBrains Mono) con tabular-nums para cifras, cédulas, fechas y KPIs.",
+        "Tablas de datos de alta claridad con encabezados fijos en azul marino institucional (#0F2C59) y hover #163B72.",
+        "Barras de desplazamiento personalizadas en azul institucional (#2563EB → #1D4ED8).",
+        "Iconografía lineal estilo Lucide SVG (viewBox 24x24, strokeWidth 2, strokeLinecap/Linejoin round, color heredado vía currentColor).",
+        "Pantalla de autenticación diferenciada con efecto glassmorphism oscuro (backdrop-filter blur 16px), esquinas rectas (0px), botón píldora azul brillante y firma cursiva institucional."
+      ]
+    }
+  },
+  "typography": {
+    "googleFontsImport": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&family=Allura&family=Alex+Brush&family=Great+Vibes&family=Pinyon+Script&display=swap",
+    "rendering": {
+      "smoothing": "antialiased (-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale)",
+      "numericAlignment": "tabular-nums para métricas, porcentajes, horas y columnas numéricas"
+    },
+    "fontFamilies": {
+      "primary": {
+        "stack": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+        "usage": "Tipografía base de toda la interfaz (body, encabezados, menús, tarjetas, botones, tablas, formularios y modales)."
+      },
+      "mono": {
+        "stack": "'Roboto Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+        "usage": "Cédulas, códigos de trámite, fechas, horas acumuladas, porcentajes KPI, indicadores numéricos y barra de fórmulas."
+      },
+      "sheet": {
+        "stack": "'Segoe UI', 'Calibri', 'Candara', system-ui, sans-serif",
+        "usage": "Grillas tipo hoja de cálculo / formularios estructurados y vista previa de documentos DOCX."
+      },
+      "documentFormal": {
+        "stack": "'Times New Roman', Times, serif",
+        "usage": "Vista previa de cartas formales y documentos oficiales imprimibles."
+      },
+      "cursiveBrand": {
+        "stack": "'Allura', 'Great Vibes', 'Alex Brush', 'Pinyon Script', cursive",
+        "usage": "Firma / eslogan institucional decorativo en la pantalla de inicio de sesión."
+      }
+    },
+    "fontWeights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800,
+      "black": 900
+    },
+    "scale": {
+      "brandCursive": {
+        "fontFamily": "cursiveBrand",
+        "fontSize": "4.2rem (67.2px)",
+        "fontWeight": 400,
+        "lineHeight": 0.9,
+        "textShadow": "0 2px 4px rgba(0, 0, 0, 0.3)",
+        "usage": "Logotipo cursivo en Login"
+      },
+      "kpiStatLarge": {
+        "fontFamily": "primary",
+        "fontSize": "1.6rem (25.6px)",
+        "mobileFontSize": "1.2rem (19.2px)",
+        "fontWeight": 700,
+        "lineHeight": 1,
+        "usage": "Contadores principales en tarjetas KPI / estadísticas de resumen"
+      },
+      "sidebarMetric": {
+        "fontFamily": "primary",
+        "fontSize": "1.3rem - 1.5rem (20.8px - 24px)",
+        "fontWeight": 700,
+        "lineHeight": 1.1,
+        "usage": "Valor numérico destacado en widgets laterales (p. ej. horas acumuladas)"
+      },
+      "pageTitle": {
+        "fontFamily": "primary",
+        "fontSize": "1.25rem - 1.35rem (20px - 21.6px)",
+        "mobileFontSize": "1.15rem (18.4px)",
+        "fontWeight": 700,
+        "lineHeight": 1.25,
+        "color": "#0F2C59 o #0F172A",
+        "usage": "Título principal de pestaña o vista (h2)"
+      },
+      "loginTitle": {
+        "fontFamily": "primary",
+        "fontSize": "1.15rem (18.4px)",
+        "fontWeight": 500,
+        "letterSpacing": "1.5px",
+        "textTransform": "uppercase",
+        "usage": "Encabezado principal de la tarjeta de inicio de sesión"
+      },
+      "sectionTitle": {
+        "fontFamily": "primary",
+        "fontSize": "1rem - 1.1rem (16px - 17.6px)",
+        "fontWeight": 700,
+        "lineHeight": 1.3,
+        "usage": "Títulos de modales, drawers, tarjetas de detalle y encabezados de sección"
+      },
+      "headerBrandTitle": {
+        "fontFamily": "primary",
+        "fontSize": "0.95rem (15.2px)",
+        "mobileFontSize": "0.88rem (14px)",
+        "fontWeight": 700,
+        "letterSpacing": "0.4px",
+        "lineHeight": 1.2,
+        "textTransform": "uppercase",
+        "usage": "Nombre institucional en la barra superior"
+      },
+      "headerBrandSubtitle": {
+        "fontFamily": "primary",
+        "fontSize": "0.72rem (11.5px)",
+        "fontWeight": 400,
+        "lineHeight": 1,
+        "color": "rgba(255, 255, 255, 0.75)",
+        "usage": "Subtítulo de facultad/unidad bajo el título del header (oculto en móvil)"
+      },
+      "body": {
+        "fontFamily": "primary",
+        "fontSize": "0.875rem - 0.9rem (14px - 14.4px)",
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "usage": "Texto general, botones estándar e inputs de formulario"
+      },
+      "navItem": {
+        "fontFamily": "primary",
+        "fontSize": "0.85rem (13.6px)",
+        "fontWeight": 500,
+        "activeFontWeight": 600,
+        "usage": "Elementos de navegación del menú lateral y notificaciones toast"
+      },
+      "bodyCompact": {
+        "fontFamily": "primary",
+        "fontSize": "0.75rem - 0.82rem (12px - 13.1px)",
+        "fontWeight": 400,
+        "lineHeight": 1.45,
+        "usage": "Subtítulos de vista, contenido de tablas de datos, controles secundarios, alertas y botones compactos (Tailwind text-xs)"
+      },
+      "tableHeader": {
+        "fontFamily": "primary",
+        "fontSize": "0.75rem - 0.78rem (12px - 12.5px)",
+        "fontWeight": 600,
+        "strongWeight": 700,
+        "letterSpacing": "0.04em - 0.05em",
+        "textTransform": "uppercase (o capitalizado con tracking-wider)",
+        "usage": "Encabezados de tablas de datos"
+      },
+      "sectionOverline": {
+        "fontFamily": "primary",
+        "fontSize": "0.7rem - 0.72rem (11.2px - 11.5px)",
+        "fontWeight": 700,
+        "letterSpacing": "0.05em - 1px",
+        "textTransform": "uppercase",
+        "color": "#6B7280",
+        "usage": "Títulos de sección en sidebar, etiquetas de métricas y encabezados de grupo"
+      },
+      "badge": {
+        "fontFamily": "primary",
+        "fontSize": "0.625rem - 0.72rem (10px - 11.5px)",
+        "fontWeight": 600,
+        "strongWeight": 700,
+        "letterSpacing": "0.02em - 0.03em",
+        "textTransform": "uppercase",
+        "usage": "Insignias de estado, rol y prioridad"
+      },
+      "tooltip": {
+        "fontFamily": "primary",
+        "fontSize": "11px",
+        "fontWeight": 600,
+        "lineHeight": 1.375,
+        "letterSpacing": "0.025em",
+        "usage": "Globos informativos flotantes"
+      },
+      "gridCell": {
+        "fontFamily": "sheet",
+        "fontSize": "10px - 11px",
+        "sectionTitleSize": "11px - 13px",
+        "noticeSize": "9px - 9.5px",
+        "fontWeight": 400,
+        "labelWeight": 600,
+        "headerWeight": 700,
+        "usage": "Celdas de formularios tipo hoja de cálculo y encabezados de matriz"
+      },
+      "microCaption": {
+        "fontFamily": "primary",
+        "fontSize": "0.58rem - 0.65rem (9.3px - 10.4px)",
+        "fontWeight": 500,
+        "letterSpacing": "0.5px - 2.5px",
+        "textTransform": "uppercase",
+        "usage": "Subtítulo bajo firma cursiva, etiquetas de formulario del login y pies de dona/gráfico"
+      }
+    }
+  },
+  "colors": {
+    "cssVariables": {
+      "--primary": "#0F2C59",
+      "--primary-light": "#1A3E75",
+      "--primary-dark": "#0A1F40",
+      "--accent": "#DAC0A3",
+      "--accent-hover": "#C5A880",
+      "--bg-main": "#F0F2F5",
+      "--bg-card": "#FFFFFF",
+      "--bg-sidebar": "#FFFFFF",
+      "--text-main": "#1F2937",
+      "--text-muted": "#6B7280",
+      "--border-color": "#E5E7EB",
+      "--success": "#10B981",
+      "--danger": "#EF4444",
+      "--warning": "#F59E0B",
+      "--excel-header": "#217346",
+      "--excel-grid": "#D0D0D0",
+      "--excel-border": "#D4D4D4",
+      "--excel-header-bg": "#F3F3F3",
+      "--excel-select": "#107C41"
+    },
+    "brand": {
+      "primary": "#0F2C59",
+      "primaryHover": "#163B72",
+      "primaryLight": "#1A3E75",
+      "primaryDark": "#0A1F40",
+      "institutionalNavyAlt": "#003366",
+      "institutionalBlueMid": "#1F4E79",
+      "accentGold": "#DAC0A3",
+      "accentGoldHover": "#C5A880",
+      "interactiveBlue": "#2563EB",
+      "interactiveBlueHover": "#1D4ED8",
+      "interactiveBlueDark": "#1E40AF"
+    },
+    "surfaces": {
+      "canvas": "#F0F2F5",
+      "card": "#FFFFFF",
+      "sidebar": "#FFFFFF",
+      "subtle": "#F8F9FA",
+      "subtleSlate50": "#F8FAFC",
+      "subtleGray50": "#F9FAFB",
+      "mutedSlate100": "#F1F5F9",
+      "mutedGray100": "#F3F4F6",
+      "activeNavItem": "#EEF2F8",
+      "hoverToolbar": "#EEF2F6",
+      "blueTint": "#EFF6FF",
+      "blueSoft": "#E0EAFF",
+      "blueTrack": "#DBEAFE",
+      "viewportBackdrop": "#8A8A8A28",
+      "modalBackdropDark": "rgba(15, 23, 42, 0.50)",
+      "modalBackdropStrong": "rgba(0, 0, 0, 0.60)",
+      "sidebarBackdropMobile": "rgba(15, 23, 42, 0.45)"
+    },
+    "text": {
+      "primary": "#1F2937",
+      "muted": "#6B7280",
+      "slate900": "#0F172A",
+      "slate800": "#1E293B",
+      "slate700": "#334155",
+      "slate600": "#475569",
+      "slate500": "#64748B",
+      "slate400": "#94A3B8",
+      "disabled": "#737373",
+      "onPrimary": "#FFFFFF",
+      "onPrimaryMuted": "rgba(255, 255, 255, 0.85)",
+      "onPrimarySubtle": "rgba(255, 255, 255, 0.75)"
+    },
+    "borders": {
+      "default": "#E5E7EB",
+      "subtle": "#F1F5F9",
+      "card": "#E2E8F0",
+      "input": "#CBD5E1",
+      "tableHeaderOnDark": "rgba(148, 163, 184, 0.30)",
+      "focusPrimary": "#0F2C59",
+      "focusRingPrimary": "rgba(15, 44, 89, 0.10)"
+    },
+    "semantic": {
+      "success": {
+        "base": "#10B981",
+        "hover": "#059669",
+        "dark": "#047857",
+        "softBg": "#ECFDF5",
+        "badgeBg": "#D1FAE5",
+        "softBorder": "#A7F3D0",
+        "text": "#065F46",
+        "gradient": "linear-gradient(135deg, #059669, #10B981)",
+        "gradientHover": "linear-gradient(135deg, #047857, #059669)",
+        "progressGradient": "linear-gradient(90deg, #10B981 0%, #34D399 100%)"
+      },
+      "info": {
+        "base": "#2563EB",
+        "hover": "#1D4ED8",
+        "light": "#3B82F6",
+        "softBg": "#EFF6FF",
+        "badgeBg": "#E0F2FE",
+        "badgeBgAlt": "#DBEAFE",
+        "softBorder": "#93C5FD",
+        "text": "#0369A1",
+        "textAlt": "#1E40AF",
+        "gradient": "linear-gradient(135deg, #2563EB, #3B82F6)"
+      },
+      "warning": {
+        "base": "#F59E0B",
+        "hover": "#D97706",
+        "softBg": "#FFFBEB",
+        "badgeBg": "#FEF3C7",
+        "softBorder": "#FCD34D",
+        "text": "#92400E",
+        "gradient": "linear-gradient(135deg, #D97706, #F59E0B)"
+      },
+      "danger": {
+        "base": "#EF4444",
+        "hover": "#DC2626",
+        "dark": "#B91C1C",
+        "softBg": "#FEF2F2",
+        "badgeBg": "#FEE2E2",
+        "softBorder": "#FECACA",
+        "text": "#991B1B",
+        "gradient": "linear-gradient(135deg, #DC2626, #EF4444)",
+        "gradientHover": "linear-gradient(135deg, #B91C1C, #DC2626)"
+      },
+      "returnActionOrange": {
+        "base": "#EA580C",
+        "hover": "#C2410C",
+        "text": "#FFFFFF",
+        "usage": "Botones de devolución / corrección (diferenciados del rojo de eliminación/rechazo definitivo)"
+      },
+      "aiHighlightIndigoViolet": {
+        "from": "#4F46E5",
+        "to": "#7C3AED",
+        "hoverFrom": "#4338CA",
+        "hoverTo": "#6D28D9",
+        "softBg": "#EEF2FF",
+        "softBorder": "#6366F1",
+        "text": "#4338CA",
+        "usage": "Acciones especiales de generación asistida / análisis avanzado"
+      }
+    },
+    "loginGlassmorphism": {
+      "overlay": "rgba(0, 0, 0, 0.20)",
+      "cardBg": "rgba(30, 30, 30, 0.60)",
+      "cardBlur": "16px",
+      "cardBorder": "rgba(255, 255, 255, 0.12)",
+      "divider": "rgba(255, 255, 255, 0.50)",
+      "inputBg": "#FFFFFF",
+      "inputText": "#1F2937",
+      "inputFocusRing": "rgba(30, 144, 255, 0.60)",
+      "linkText": "rgba(255, 255, 255, 0.85)",
+      "linkHover": "#FFFFFF",
+      "buttonGradient": "linear-gradient(180deg, #1E90FF 0%, #0066CC 100%)",
+      "buttonGradientHover": "linear-gradient(180deg, #3399FF 0%, #0073E6 100%)",
+      "errorBg": "rgba(239, 68, 68, 0.90)",
+      "errorAccent": "#B91C1C",
+      "warningBadgeBg": "rgba(245, 158, 11, 0.90)",
+      "warningBadgeAccent": "#D97706"
+    },
+    "excelAndForms": {
+      "excelHeader": "#217346",
+      "excelHeaderHover": "#1A5C38",
+      "excelSelect": "#107C41",
+      "excelSelectedCellBg": "#E8F5EE",
+      "excelSelectedOverlay": "#21734633",
+      "excelActiveOverlay": "#21734655",
+      "excelSection": "#D9EAD3",
+      "excelGrid": "#D0D0D0",
+      "excelBorder": "#D4D4D4",
+      "excelCellBorder": "#7F7F7F",
+      "excelLabelBg": "#F2F2F2",
+      "excelReadonlyCellBg": "#F2F6FA",
+      "excelRowBg": "#E8E8E8",
+      "excelFormulaBg": "#E6E6E6",
+      "excelSeparatorBg": "#FAFAFA",
+      "formTitleInstitutionBg": "#003366",
+      "formTitleBg": "#1F4E79",
+      "formSectionBg": "#BCD6EE",
+      "formSubtitleBg": "#D6E3F0",
+      "formSectionText": "#1F4E79",
+      "formNoticeBg": "#FFF2CC",
+      "formNoticeText": "#7F6000",
+      "formHelperBarBg": "#E8EFF8",
+      "formHelperBarBorder": "#B0C4DE",
+      "matrixSheetBlueHeader": "#68A6DF",
+      "matrixSheetBlueIndexHeader": "#5293CD",
+      "matrixSheetAmberHeader": "#FCD259",
+      "matrixSheetAmberIndexHeader": "#E9BC38"
+    },
+    "chartsAndDataViz": {
+      "default": ["#2563EB", "#059669", "#D97706", "#DC2626", "#7C3AED", "#0891B2", "#EC4899"],
+      "blueSequential": ["#1E3A8A", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#BFDBFE"],
+      "violetSequential": ["#7C3AED", "#8B5CF6", "#A78BFA", "#C4B5FD", "#DDD6FE"],
+      "tealSequential": ["#0F766E", "#0D9488", "#14B8A6", "#2DD4BF", "#5EEAD4", "#99F6E4"],
+      "categoricalBalanced": ["#0D9488", "#0284C7", "#6366F1", "#F59E0B", "#10B981"],
+      "statusPalette": ["#10B981", "#F59E0B", "#6366F1", "#EF4444"],
+      "binaryPositiveNegative": {
+        "positive": "#059669",
+        "negative": "#DC2626",
+        "neutral": "#94A3B8"
+      },
+      "emptyChartFill": "#E2E8F0",
+      "barTrackBg": "#F1F5F9",
+      "axisBorder": "#CBD5E1"
+    },
+    "gradients": {
+      "appHeader": "linear-gradient(90deg, #0F2C59 0%, #1A3E75 100%)",
+      "splashScreen": "linear-gradient(135deg, #0F2C59, #1A3E75)",
+      "activeStatPrimary": "linear-gradient(135deg, #0F2C59, #1A3E75)",
+      "progressSuccess": "linear-gradient(90deg, #10B981 0%, #34D399 100%)",
+      "scrollbarThumb": "linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%)",
+      "scrollbarThumbHover": "linear-gradient(180deg, #1D4ED8 0%, #1E40AF 100%)",
+      "loginPrimaryButton": "linear-gradient(180deg, #1E90FF 0%, #0066CC 100%)",
+      "aiActionButton": "linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%)",
+      "goldActionButton": "linear-gradient(90deg, #F59E0B 0%, #D97706 50%, #CA8A04 100%)",
+      "bannerLoading": "linear-gradient(90deg, #EFF6FF 0%, #EEF2FF 100%)",
+      "bannerSuccess": "linear-gradient(90deg, #ECFDF5 0%, #F0FDFA 100%)",
+      "bannerError": "linear-gradient(90deg, #FEF2F2 0%, #FFF1F2 100%)",
+      "bannerInfo": "linear-gradient(90deg, #F8FAFC 0%, #EFF6FF 100%)"
+    }
+  },
+  "spacingAndMetrics": {
+    "headerHeight": {
+      "desktop": "64px",
+      "mobile": "56px"
+    },
+    "headerPaddingX": {
+      "desktop": "20px",
+      "mobile": "12px"
+    },
+    "sidebarWidth": {
+      "desktop": "252px",
+      "mobileDrawer": "260px",
+      "collapsed": "0px"
+    },
+    "sidebarPadding": "20px 12px",
+    "mainPanelPadding": {
+      "desktop": "20px 24px",
+      "mobile": "14px 12px"
+    },
+    "toolbarHeight": "42px",
+    "drawerHeaderHeight": "56px",
+    "sideActionPanelWidth": "300px - 340px",
+    "cardPadding": {
+      "compact": "12px 14px",
+      "standard": "18px",
+      "spacious": "20px (p-5)",
+      "modal": "24px (p-6)"
+    },
+    "gaps": {
+      "xs": "4px - 6px",
+      "sm": "8px - 10px",
+      "md": "12px - 16px",
+      "lg": "20px - 24px"
+    },
+    "breakpoints": {
+      "mobile": "768px",
+      "tablet": "900px"
+    }
+  },
+  "bordersAndRadii": {
+    "borderWidths": {
+      "default": "1px",
+      "emphasis": "2px",
+      "toastLeftAccent": "4px",
+      "bannerLeftAccent": "8px",
+      "documentHeaderDivider": "4px"
+    },
+    "radii": {
+      "sharp": "0px (tarjeta de login institucional)",
+      "xs": "4px (inputs de login, badges de hoja, botones de barra de herramientas)",
+      "sm": "6px (botones .btn, inputs estándar, toasts, tooltips, filas internas)",
+      "navItem": "7px (elementos del menú lateral)",
+      "md": "8px (tarjetas de métricas, buscador, botones de panel, wrappers de tabla/editor)",
+      "lg": "10px (tarjetas de reporte, tarjetas de estudiante, contenedores de tabla, tarjetas KPI)",
+      "xl": "12px (tarjetas modernas, botones destacados, alertas, cajas de archivo)",
+      "2xl": "16px (modales, paneles de análisis KPI, banners de estado)",
+      "loginPill": "20px (botón principal de inicio de sesión)",
+      "full": "9999px (badges tipo píldora, barras de progreso, botones de icono circulares, avatares/contadores)"
+    }
+  },
+  "shadowsAndElevation": {
+    "header": "0 2px 8px rgba(0, 0, 0, 0.18)",
+    "sheet": "0 1px 3px rgba(0, 0, 0, 0.12)",
+    "editorWrapper": "0 1px 4px rgba(0, 0, 0, 0.06)",
+    "cardRest": "0 1px 3px rgba(0, 0, 0, 0.05)",
+    "cardHover": "0 6px 16px rgba(0, 0, 0, 0.08)",
+    "statHover": "0 2px 8px rgba(15, 44, 89, 0.10)",
+    "buttonApproveHover": "0 2px 8px rgba(16, 185, 129, 0.30)",
+    "buttonRejectHover": "0 2px 8px rgba(239, 68, 68, 0.30)",
+    "toast": "0 4px 12px rgba(0, 0, 0, 0.12)",
+    "tooltip": "0 10px 15px -3px rgba(0, 0, 0, 0.10), 0 4px 6px -4px rgba(0, 0, 0, 0.10)",
+    "statusBanner": "0 20px 25px -5px rgba(0, 0, 0, 0.10), 0 8px 10px -6px rgba(0, 0, 0, 0.10)",
+    "modal": "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+    "mobileSidebar": "4px 0 20px rgba(0, 0, 0, 0.15)",
+    "loginCard": "0 25px 60px rgba(0, 0, 0, 0.55)",
+    "loginButton": "0 4px 10px rgba(0, 0, 0, 0.25)",
+    "loginButtonHover": "0 6px 14px rgba(30, 144, 255, 0.40)",
+    "focusRingPrimary": "0 0 0 3px rgba(15, 44, 89, 0.10)",
+    "focusRingLogin": "0 0 0 3px rgba(30, 144, 255, 0.60)",
+    "zIndex": {
+      "stickyTableHeader": 10,
+      "mobileBackdrop": 40,
+      "appHeader": 50,
+      "modalOverlay": 50,
+      "mobileSidebar": 100,
+      "reviewDrawer": 200,
+      "tooltip": 300,
+      "toastContainer": 9999
+    }
+  },
+  "motionAndTransitions": {
+    "easings": {
+      "smoothOut": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "standard": "ease"
+    },
+    "durations": {
+      "microInteraction": "0.15s (hover en filas, botones de herramientas, enlaces)",
+      "standardControl": "0.2s (botones, inputs, bordes de foco, tarjetas)",
+      "panelTransition": "0.25s (colapso de sidebar, cambio de pestañas)",
+      "drawerSlide": "0.28s - 0.3s (sidebar móvil, drawer lateral de revisión)",
+      "dataFill": "0.4s - 0.7s (barras de progreso y gráficos KPI)",
+      "entrance": "0.5s (entrada de tarjeta de login)"
+    },
+    "keyframes": {
+      "floatIn": {
+        "from": "opacity: 0; transform: translateY(20px)",
+        "to": "opacity: 1; transform: translateY(0)",
+        "usage": "Tarjeta de inicio de sesión"
+      },
+      "fadeSlideIn": {
+        "from": "opacity: 0; transform: translateY(6px)",
+        "to": "opacity: 1; transform: translateY(0)",
+        "usage": "Transición de entrada de pestañas/paneles"
+      },
+      "slideUp": {
+        "from": "opacity: 0; transform: translateY(12px)",
+        "to": "opacity: 1; transform: translateY(0)",
+        "usage": "Banners de estado de alto impacto"
+      },
+      "toastIn": {
+        "from": "opacity: 0; transform: translateX(110%)",
+        "to": "opacity: 1; transform: translateX(0)",
+        "usage": "Entrada de notificaciones toast desde la derecha"
+      },
+      "spin": {
+        "to": "transform: rotate(360deg)",
+        "duration": "0.7s linear infinite",
+        "usage": "Indicadores circulares de carga"
+      }
+    }
+  },
+  "scrollbars": {
+    "default": {
+      "width": "8px",
+      "height": "8px",
+      "trackBg": "#F1F5F9",
+      "trackRadius": "4px",
+      "thumbBg": "#2563EB",
+      "thumbHoverBg": "#1D4ED8",
+      "thumbRadius": "4px",
+      "firefox": "scrollbar-color: #2563EB #F1F5F9; scrollbar-width: thin;"
+    },
+    "highlighted": {
+      "width": "10px",
+      "height": "10px",
+      "trackBg": "#E0EAFF",
+      "trackRadius": "8px",
+      "thumbBg": "linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%)",
+      "thumbHoverBg": "linear-gradient(180deg, #1D4ED8 0%, #1E40AF 100%)",
+      "thumbBorder": "2px solid #E0EAFF",
+      "thumbShadow": "0 1px 4px rgba(37, 99, 235, 0.35)",
+      "thumbHoverShadow": "0 2px 8px rgba(37, 99, 235, 0.55)",
+      "firefox": "scrollbar-color: #2563EB #E0EAFF; scrollbar-width: thin;"
+    },
+    "gridBlue": {
+      "width": "8px",
+      "height": "8px",
+      "trackBg": "#EFF6FF",
+      "thumbBg": "#2563EB",
+      "thumbBorder": "1px solid #BFDBFE",
+      "thumbRadius": "6px"
+    }
+  },
+  "iconography": {
+    "style": "Lucide-style inline SVG",
+    "defaults": {
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeWidthEmphasis": 2.5,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round"
+    },
+    "sizes": {
+      "sortIndicator": "9px",
+      "badgeInline": "11px - 12px",
+      "inputAndClose": "14px",
+      "standardUi": "16px",
+      "headerControls": "18px",
+      "statusBanner": "22px",
+      "headerBrand": "24px"
+    },
+    "brandIconException": {
+      "name": "School",
+      "fill": "currentColor",
+      "stroke": "none",
+      "color": "#DAC0A3",
+      "size": "24px",
+      "usage": "Ícono académico institucional junto al título en el AppHeader"
+    }
+  },
+  "components": {
+    "appHeader": {
+      "height": "64px (56px en móvil)",
+      "background": "linear-gradient(90deg, #0F2C59 0%, #1A3E75 100%)",
+      "color": "#FFFFFF",
+      "shadow": "0 2px 8px rgba(0, 0, 0, 0.18)",
+      "brandIconColor": "#DAC0A3",
+      "logoutHoverBg": "rgba(255, 255, 255, 0.12)",
+      "logoutHoverColor": "#DAC0A3",
+      "roleBadgeMapping": {
+        "adminOrStaff": "warning (#FEF3C7 / #92400E)",
+        "reviewerOrTutor": "info (#E0F2FE / #0369A1)",
+        "primaryUserOrStudent": "success (#D1FAE5 / #065F46)"
+      }
+    },
+    "sidebar": {
+      "width": "252px",
+      "background": "#FFFFFF",
+      "borderRight": "1px solid #E5E7EB",
+      "sectionTitle": {
+        "fontSize": "0.7rem",
+        "fontWeight": 700,
+        "textTransform": "uppercase",
+        "letterSpacing": "1px",
+        "color": "#6B7280"
+      },
+      "item": {
+        "padding": "9px 12px",
+        "borderRadius": "7px",
+        "fontSize": "0.85rem",
+        "fontWeight": 500,
+        "color": "#6B7280",
+        "hoverBg": "#F3F4F6",
+        "hoverColor": "#1F2937",
+        "activeBg": "#EEF2F8",
+        "activeColor": "#0F2C59",
+        "activeFontWeight": 600
+      }
+    },
+    "buttons": {
+      "base": {
+        "padding": "8px 16px (compacto: 6px 12px o 8px 14px)",
+        "borderRadius": "6px - 8px (moderno: 12px)",
+        "fontSize": "0.875rem (compacto: 0.75rem - 0.82rem)",
+        "fontWeight": "500 - 600",
+        "gap": "6px - 7px",
+        "disabledOpacity": "0.5 - 0.55"
+      },
+      "primary": {
+        "background": "#0F2C59",
+        "hoverBackground": "#1A3E75",
+        "color": "#FFFFFF"
+      },
+      "secondary": {
+        "background": "#FFFFFF",
+        "hoverBackground": "#F3F4F6",
+        "color": "#1F2937",
+        "border": "1px solid #E5E7EB"
+      },
+      "success": {
+        "background": "#10B981 (o degradado #059669 → #10B981)",
+        "hoverBackground": "#059669 (o degradado #047857 → #059669)",
+        "color": "#FFFFFF"
+      },
+      "danger": {
+        "background": "#EF4444 (o degradado #DC2626 → #EF4444)",
+        "hoverBackground": "#DC2626 (o degradado #B91C1C → #DC2626)",
+        "color": "#FFFFFF"
+      },
+      "returnWarning": {
+        "background": "#EA580C",
+        "hoverBackground": "#C2410C",
+        "color": "#FFFFFF"
+      },
+      "specialAi": {
+        "background": "linear-gradient(90deg, #4F46E5, #7C3AED)",
+        "hoverBackground": "linear-gradient(90deg, #4338CA, #6D28D9)",
+        "color": "#FFFFFF",
+        "borderRadius": "12px"
+      },
+      "iconButton": {
+        "padding": "8px",
+        "borderRadius": "9999px",
+        "background": "transparent",
+        "hoverBgOnDark": "rgba(255, 255, 255, 0.15)",
+        "hoverColorOnDark": "#DAC0A3"
+      },
+      "toolbarButton": {
+        "background": "#FFFFFF",
+        "border": "1px solid #CBD5E1",
+        "borderRadius": "4px",
+        "padding": "4px 10px",
+        "fontSize": "0.78rem",
+        "color": "#475569",
+        "hoverBg": "#EEF2F6",
+        "activeBg": "#0F2C59",
+        "activeColor": "#FFFFFF"
+      }
+    },
+    "badges": {
+      "pill": {
+        "padding": "3px 8px (o 3px 10px)",
+        "borderRadius": "9999px (o 12px)",
+        "fontSize": "0.72rem (compacto: 10px)",
+        "fontWeight": 600,
+        "textTransform": "uppercase",
+        "letterSpacing": "0.03em"
+      },
+      "variants": {
+        "info": { "background": "#E0F2FE", "color": "#0369A1" },
+        "infoAlt": { "background": "#DBEAFE", "color": "#1E40AF" },
+        "success": { "background": "#D1FAE5", "color": "#065F46" },
+        "warning": { "background": "#FEF3C7", "color": "#92400E" },
+        "danger": { "background": "#FEE2E2", "color": "#991B1B" },
+        "priorityAmber": { "background": "#FFFBEB", "color": "#92400E", "border": "1px solid #FCD34D" }
+      }
+    },
+    "inputs": {
+      "label": {
+        "fontSize": "0.8rem",
+        "fontWeight": 600,
+        "color": "#1F2937",
+        "marginBottom": "6px"
+      },
+      "field": {
+        "background": "#FFFFFF",
+        "border": "1px solid #E5E7EB (o #CBD5E1)",
+        "borderRadius": "6px - 8px",
+        "padding": "10px 12px (compacto: 6px 12px)",
+        "fontSize": "0.9rem (compacto: 0.75rem - 0.82rem)",
+        "color": "#1F2937",
+        "focusBorder": "#0F2C59",
+        "focusShadow": "0 0 0 3px rgba(15, 44, 89, 0.10)",
+        "disabledBg": "#F9FAFB",
+        "disabledColor": "#6B7280"
+      },
+      "searchBar": {
+        "background": "#FFFFFF",
+        "border": "1px solid #E5E7EB (o #CBD5E1)",
+        "borderRadius": "8px",
+        "iconColor": "#6B7280 / #94A3B8",
+        "focusBorder": "#0F2C59",
+        "focusShadow": "0 0 0 3px rgba(15, 44, 89, 0.10)"
+      }
+    },
+    "cards": {
+      "standard": {
+        "background": "#FFFFFF",
+        "border": "1px solid #E5E7EB (o #E2E8F0)",
+        "borderRadius": "10px - 16px",
+        "padding": "18px - 20px",
+        "shadow": "0 1px 3px rgba(0, 0, 0, 0.05)",
+        "hoverTransform": "translateY(-2px)",
+        "hoverShadow": "0 6px 16px rgba(0, 0, 0, 0.08)"
+      },
+      "kpiStatInteractive": {
+        "background": "#FFFFFF",
+        "border": "2px solid #E5E7EB",
+        "borderRadius": "10px",
+        "padding": "12px 8px",
+        "hoverBorder": "#1A3E75",
+        "activeBgPrimary": "linear-gradient(135deg, #0F2C59, #1A3E75)",
+        "activeText": "#FFFFFF"
+      },
+      "calloutWarningNote": {
+        "background": "#FFFBEB",
+        "borderLeft": "3px solid #F59E0B",
+        "borderRadius": "0 6px 6px 0",
+        "padding": "7px 10px",
+        "fontSize": "0.78rem",
+        "fontStyle": "italic",
+        "color": "#92400E"
+      }
+    },
+    "tables": {
+      "container": {
+        "background": "#FFFFFF",
+        "border": "1px solid #CBD5E1 (o #E5E7EB)",
+        "borderRadius": "8px - 10px",
+        "shadow": "0 1px 2px rgba(0, 0, 0, 0.05)"
+      },
+      "primaryHeader": {
+        "background": "#0F2C59",
+        "hoverSortableBg": "#163B72",
+        "color": "#FFFFFF",
+        "borderCell": "1px solid rgba(148, 163, 184, 0.30)",
+        "padding": "10px 12px - 14px",
+        "fontSize": "0.75rem - 0.78rem",
+        "fontWeight": 700,
+        "stickyTop": true
+      },
+      "secondaryAnalyticsHeader": {
+        "background": "#1E293B",
+        "color": "#FFFFFF"
+      },
+      "bodyRow": {
+        "evenBg": "#FFFFFF",
+        "oddBg": "#F8FAFC",
+        "hoverBg": "#F8FAFC (o rgba(239, 246, 255, 0.60))",
+        "borderBottom": "1px solid #E5E7EB",
+        "padding": "10px 14px",
+        "fontSize": "0.75rem - 0.85rem"
+      }
+    },
+    "modalsAndDrawers": {
+      "standardModal": {
+        "overlayBg": "rgba(15, 23, 42, 0.50)",
+        "overlayBlur": "blur(4px)",
+        "surfaceBg": "#FFFFFF",
+        "border": "1px solid #E2E8F0",
+        "borderRadius": "16px",
+        "padding": "24px",
+        "shadow": "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+        "headerDivider": "1px solid #F1F5F9"
+      },
+      "institutionalHeaderModal": {
+        "headerBg": "#0F2C59",
+        "headerColor": "#FFFFFF",
+        "headerSubtitleColor": "#CBD5E1",
+        "bodyCanvasBg": "#F1F5F9"
+      },
+      "fullReviewDrawer": {
+        "background": "#FFFFFF",
+        "headerHeight": "56px",
+        "headerBg": "#0F2C59",
+        "headerColor": "#FFFFFF",
+        "sidePanelBg": "#F8F9FA",
+        "sidePanelBorder": "1px solid #E5E7EB",
+        "sidePanelRadius": "8px",
+        "transition": "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)"
+      }
+    },
+    "toastsAndBanners": {
+      "floatingToast": {
+        "position": "fixed bottom-6 right-6",
+        "background": "#FFFFFF",
+        "borderLeft": "4px solid #0F2C59",
+        "borderRadius": "6px",
+        "padding": "12px 18px",
+        "minWidth": "260px",
+        "maxWidth": "360px",
+        "shadow": "0 4px 12px rgba(0, 0, 0, 0.12)",
+        "fontSize": "0.85rem",
+        "fontWeight": 500,
+        "typeBorderColors": {
+          "info": "#0F2C59",
+          "success": "#10B981",
+          "warning": "#F59E0B",
+          "danger": "#EF4444"
+        }
+      },
+      "statusBanner": {
+        "borderRadius": "16px",
+        "border": "2px solid + border-left 8px",
+        "padding": "14px 16px",
+        "shadow": "shadow-xl",
+        "iconBox": "40px x 40px, rounded-xl, bg-white/80, shadow-sm",
+        "animation": "slideUp 0.35s ease-out"
+      }
+    },
+    "tooltip": {
+      "background": "#0F2C59",
+      "color": "#FFFFFF",
+      "borderRadius": "6px",
+      "padding": "6px 10px",
+      "fontSize": "11px",
+      "fontWeight": 600,
+      "shadow": "shadow-lg",
+      "arrow": "8px x 8px rotated 45deg in #0F2C59",
+      "showDelayMs": 160
+    },
+    "loadersAndEmptyStates": {
+      "fullscreenSplash": {
+        "background": "linear-gradient(135deg, #0F2C59, #1A3E75)",
+        "color": "#FFFFFF",
+        "spinner": "20px, border 3px solid rgba(255,255,255,0.3), border-top 3px solid #FFFFFF"
+      },
+      "inlineSpinner": {
+        "size": "18px - 32px",
+        "trackColor": "#E5E7EB / #E2E8F0",
+        "indicatorColor": "#0F2C59",
+        "animation": "spin 0.7s linear infinite"
+      },
+      "emptyState": {
+        "padding": "60px 24px",
+        "color": "#6B7280",
+        "fontSize": "0.9rem",
+        "iconSize": "2.5rem",
+        "iconOpacity": 0.5
+      }
+    }
+  },
+  "aiAdaptationGuidelines": [
+    "Mantener siempre la triada visual principal: azul marino institucional (#0F2C59 / #1A3E75), lienzo gris claro (#F0F2F5) y tarjetas blancas (#FFFFFF) con bordes #E5E7EB/#E2E8F0.",
+    "Usar el dorado arena (#DAC0A3) exclusivamente como acento institucional sobre fondos azul marino (ícono de marca y hover de íconos en el header).",
+    "Aplicar Inter como fuente global (antialiased) y Roboto Mono / JetBrains Mono (tabular-nums) para cualquier dato numérico, identificador, fecha o KPI.",
+    "Estilizar todos los encabezados de tablas operativas principales con fondo #0F2C59, texto blanco en negrita y hover #163B72 en columnas ordenables.",
+    "Conservar los badges en formato píldora en mayúsculas con fondos pastel semánticos (#E0F2FE/#0369A1, #D1FAE5/#065F46, #FEF3C7/#92400E, #FEE2E2/#991B1B).",
+    "Usar anillos de foco suaves en azul marino (0 0 0 3px rgba(15, 44, 89, 0.10)) en todos los inputs y buscadores.",
+    "Aplicar scrollbars personalizadas azules (#2563EB / #1D4ED8) y tooltips en azul marino (#0F2C59) para cohesión total entre módulos.",
+    "Usar iconografía SVG lineal estilo Lucide (strokeWidth 2, extremos redondeados) sin mezclar estilos de íconos sólidos salvo el ícono institucional del header."
+  ]
+}

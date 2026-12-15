@@ -74,7 +74,7 @@ function Ed({
 function AddBtn({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick}
-      className="no-print rounded-md border border-theme bg-theme/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold normal-case text-theme shadow-xs transition-colors hover:bg-theme hover:text-white">
+      className="no-print rounded-[6px] border border-[#0F2C59]/30 bg-[#EEF2F8] px-2.5 py-0.5 font-sans text-[11px] font-semibold normal-case text-[#0F2C59] shadow-xs transition-colors hover:bg-[#0F2C59] hover:text-white">
       + {label}
     </button>
   );

@@ -17,7 +17,7 @@ export function ChoiceChips({ name, options, initial }: { name: string; options:
             role="radio"
             aria-checked={on}
             onClick={() => setValue(o)}
-            className={`h-8 rounded-full border px-3.5 text-sm font-medium transition-colors ${on ? "border-theme bg-theme text-white" : "border-border text-foreground hover:bg-muted"}`}
+            className={`h-8 rounded-full border px-3.5 text-xs font-semibold transition-colors ${on ? "border-[#0F2C59] bg-[#0F2C59] text-white" : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0F2C59] hover:bg-[#EEF2F8] hover:text-[#0F2C59]"}`}
           >
             {o}
           </button>

@@ -20,9 +20,9 @@ export default function Postulaciones({ searchParams }: { searchParams: { ok?: s
           <thead><tr><th className={TH}>Postulante</th><th className={TH}>Vacante</th><th className={TH}>Estado</th><th className={TH}>Vinculación</th></tr></thead>
           <tbody>{rows.length ? rows.map((r) => (
             <tr key={r.id}>
-              <td className={TD}><b>{r.postulante}</b><div className="text-xs text-muted-foreground">{r.condicion}{r.carrera ? ` · ${r.carrera}` : ""}</div></td>
-              <td className={TD}>{r.vacante}<div className="text-xs text-muted-foreground">{r.empresa}</div></td>
-              <td className={TD}><Badge variant="secondary">{r.estado}</Badge><div className="text-xs text-muted-foreground">{r.fecha.slice(0, 10)}</div></td>
+              <td className={TD}><b className="text-[#0F2C59]">{r.postulante}</b><div className="text-xs text-[#6B7280]">{r.condicion}{r.carrera ? ` · ${r.carrera}` : ""}</div></td>
+              <td className={TD}>{r.vacante}<div className="text-xs text-[#6B7280]">{r.empresa}</div></td>
+              <td className={TD}><Badge variant="secondary" className="uppercase tracking-[0.03em]">{r.estado}</Badge><div className="mt-1 font-mono text-xs text-[#6B7280]">{r.fecha.slice(0, 10)}</div></td>
               <td className={TD}>
                 <form action={updateVinculacionAction} className="grid grid-cols-2 gap-2 md:grid-cols-[1.3fr_1fr_0.5fr_1.1fr_auto] md:items-center">
                   <input type="hidden" name="id" value={r.id} />

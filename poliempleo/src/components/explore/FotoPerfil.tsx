@@ -6,9 +6,9 @@ import { useState } from "react";
 export function SiluetaPredeterminada({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 160" className={className} role="img" aria-label="Foto predeterminada">
-      <rect width="160" height="160" fill="#e6f0f1" />
-      <circle cx="80" cy="62" r="28" fill="#145962" opacity="0.85" />
-      <path d="M28 150c4-33 24-52 52-52s48 19 52 52z" fill="#145962" opacity="0.85" />
+      <rect width="160" height="160" fill="#EEF2F8" />
+      <circle cx="80" cy="62" r="28" fill="#0F2C59" opacity="0.88" />
+      <path d="M28 150c4-33 24-52 52-52s48 19 52 52z" fill="#0F2C59" opacity="0.88" />
     </svg>
   );
 }

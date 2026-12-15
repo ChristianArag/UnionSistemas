@@ -22,21 +22,21 @@ export default function AdminHome() {
         <Stat label="Empresas" value={kpis.companies} hint={`${kpis.pendingCompanies} por verificar`} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card><CardHeader title="Postulaciones por estado" /><CardBody><BarList data={byStatus} /></CardBody></Card>
-        <Card><CardHeader title="Postulaciones por carrera" /><CardBody><BarList data={byCareer} color="bg-brand" /></CardBody></Card>
+        <Card><CardHeader title="Postulaciones por estado" /><CardBody><BarList data={byStatus} color="bg-[#2563EB]" /></CardBody></Card>
+        <Card><CardHeader title="Postulaciones por carrera" /><CardBody><BarList data={byCareer} color="bg-[#0F2C59]" /></CardBody></Card>
         <Card>
           <CardHeader title="Habilidades más demandadas" description="Vacantes activas que la piden vs. estudiantes que la tienen. Una brecha grande indica dónde capacitar." />
           <CardBody>
-            <div className="mb-3 flex gap-4 text-xs text-muted-foreground"><span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-theme" />Vacantes</span><span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-chart-2" />Estudiantes</span></div>
+            <div className="mb-3 flex gap-4 text-xs font-medium text-[#6B7280]"><span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[#2563EB]" />Vacantes</span><span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[#059669]" />Estudiantes</span></div>
             <ul className="flex flex-col gap-2.5">
               {topTags.map((t) => {
                 const max = Math.max(1, ...topTags.flatMap((x) => [x.offers, x.students]));
                 return (
-                  <li key={t.tag} className="grid grid-cols-[8rem_1fr] items-center gap-3 text-sm">
-                    <span className="truncate text-muted-foreground">{t.tag}</span>
+                  <li key={t.tag} className="grid grid-cols-[8rem_1fr] items-center gap-3 text-[0.82rem]">
+                    <span className="truncate font-medium text-[#475569]">{t.tag}</span>
                     <span className="flex flex-col gap-1">
-                      <span className="flex items-center gap-2"><span className="h-2 rounded-full bg-theme" style={{ width: `${(t.offers / max) * 100}%`, minWidth: t.offers ? 4 : 0 }} /><span className="text-xs tabular-nums">{t.offers}</span></span>
-                      <span className="flex items-center gap-2"><span className="h-2 rounded-full bg-chart-2" style={{ width: `${(t.students / max) * 100}%`, minWidth: t.students ? 4 : 0 }} /><span className="text-xs tabular-nums">{t.students}</span></span>
+                      <span className="flex items-center gap-2"><span className="h-2 rounded-full bg-[#2563EB] transition-[width] duration-500" style={{ width: `${(t.offers / max) * 100}%`, minWidth: t.offers ? 4 : 0 }} /><span className="font-mono text-xs font-semibold tabular-nums text-[#0F2C59]">{t.offers}</span></span>
+                      <span className="flex items-center gap-2"><span className="h-2 rounded-full bg-[#059669] transition-[width] duration-500" style={{ width: `${(t.students / max) * 100}%`, minWidth: t.students ? 4 : 0 }} /><span className="font-mono text-xs font-semibold tabular-nums text-[#065F46]">{t.students}</span></span>
                     </span>
                   </li>
                 );
@@ -48,11 +48,11 @@ export default function AdminHome() {
           <Card>
             <CardHeader title="Origen de los postulantes" />
             <CardBody>
-              <div className="flex h-3 overflow-hidden rounded-full bg-muted"><span className="bg-theme" style={{ width: `${pct}%` }} /><span className="bg-chart-2" style={{ width: `${100 - pct}%` }} /></div>
-              <div className="mt-3 flex justify-between text-sm"><span><b>{pct}%</b> EPN ({kpis.epn})</span><span><b>{100 - pct}%</b> externos ({kpis.external})</span></div>
+              <div className="flex h-3 overflow-hidden rounded-full bg-[#F1F5F9]"><span className="bg-[#0F2C59]" style={{ width: `${pct}%` }} /><span className="bg-[#059669]" style={{ width: `${100 - pct}%` }} /></div>
+              <div className="mt-3 flex justify-between text-sm text-[#475569]"><span><b className="font-mono text-[#0F2C59]">{pct}%</b> EPN (<span className="font-mono tabular-nums">{kpis.epn}</span>)</span><span><b className="font-mono text-[#059669]">{100 - pct}%</b> externos (<span className="font-mono tabular-nums">{kpis.external}</span>)</span></div>
             </CardBody>
           </Card>
-          <Card><CardHeader title="Vacantes activas por modalidad" /><CardBody><BarList data={byModality} color="bg-chart-4" /></CardBody></Card>
+          <Card><CardHeader title="Vacantes activas por modalidad" /><CardBody><BarList data={byModality} color="bg-[#7C3AED]" /></CardBody></Card>
         </div>
       </div>
     </>

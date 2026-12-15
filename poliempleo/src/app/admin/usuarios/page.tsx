@@ -23,29 +23,29 @@ export default function AdminUsers({ searchParams }: { searchParams: { rol?: str
   return (
     <>
       <PageHeader title="Usuarios" description={`${rows.length} cuenta${rows.length === 1 ? "" : "s"}`} />
-      <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+      <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
         {[["", "Todos"], ["student", "Postulantes"], ["company", "Empresas"], ["admin", "Administración"]].map(([v, l]) => (
-          <Link key={v} href={v ? `?rol=${v}` : "?"} className={`rounded-full border px-3 py-1 ${rol === v ? "border-theme bg-theme text-white" : "hover:bg-muted"}`}>{l}</Link>
+          <Link key={v} href={v ? `?rol=${v}` : "?"} className={`rounded-full border px-3 py-1.5 font-semibold transition ${rol === v ? "border-[#0F2C59] bg-[#0F2C59] text-white" : "border-[#CBD5E1] bg-white text-[#475569] hover:border-[#0F2C59] hover:bg-[#EEF2F8] hover:text-[#0F2C59]"}`}>{l}</Link>
         ))}
         <form className="ml-auto flex gap-2"><input type="hidden" name="rol" value={rol} />
-          <input name="q" defaultValue={q} placeholder="Nombre o correo" className="h-8 rounded-md border border-input px-2.5 text-sm" /></form>
+          <input name="q" defaultValue={q} placeholder="Nombre o correo" className="h-8 rounded-[8px] border border-[#CBD5E1] bg-white px-3 text-sm text-[#1F2937] placeholder:text-[#94A3B8] outline-none transition focus:border-[#0F2C59] focus:shadow-[0_0_0_3px_rgba(15,44,89,0.10)]" /></form>
       </div>
-      <Card className="overflow-x-auto">
-        <table className="w-full text-[15px]">
-          <thead><tr className="border-b text-left text-sm text-muted-foreground"><th className="px-5 py-3 font-medium">Usuario</th><th className="px-3 font-medium">Rol</th><th className="px-3 font-medium">Detalle</th><th className="px-3 font-medium">Alta</th><th className="px-5 text-right font-medium">Acciones</th></tr></thead>
+      <Card className="custom-scrollbar overflow-x-auto border-[#CBD5E1]">
+        <table className="w-full border-collapse text-[0.85rem]">
+          <thead><tr className="bg-[#0F2C59] text-left text-[0.75rem] uppercase tracking-[0.04em] text-white"><th className="px-4 py-3 font-bold">Usuario</th><th className="px-3 py-3 font-bold">Rol</th><th className="px-3 py-3 font-bold">Detalle</th><th className="px-3 py-3 font-bold">Alta</th><th className="px-4 py-3 text-right font-bold">Acciones</th></tr></thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={String(r.id)} className={`border-b last:border-0 ${Number(r.active) ? "" : "opacity-60"}`}>
-                <td className="px-5 py-3"><div className="flex items-center gap-2.5"><Avatar name={String(r.name)} size="sm" />
-                  <div><div className="font-medium">{r.role === "company" ? <Link className="hover:text-theme" href={`/empresas/${r.id}`}>{String(r.name)}</Link> : r.role === "student" ? <Link className="hover:text-theme" href={`/candidatos/${r.id}`}>{String(r.name)}</Link> : String(r.name)}</div>
-                  <div className="text-xs text-muted-foreground">{String(r.email)}</div></div></div></td>
-                <td className="px-3"><Badge variant="outline">{label[String(r.role)]}</Badge> {!Number(r.active) ? <Badge variant="destructive">Inactiva</Badge> : null}</td>
-                <td className="px-3 text-sm text-muted-foreground">
-                  {r.role === "student" ? <>{String(r.condicion || "Postulante")} · {String(r.career || "—")} · {Number(r.apps)} postulaciones</> : null}
-                  {r.role === "company" ? <>{Number(r.verified) ? <Badge variant="success">Verificada</Badge> : <Badge variant="warning">Pendiente</Badge>} RUC {String(r.ruc || "—")} · {Number(r.jobs)} vacantes</> : null}
+              <tr key={String(r.id)} className={`border-b border-[#E5E7EB] transition-colors duration-150 last:border-0 even:bg-[#F8FAFC] hover:bg-[#EFF6FF]/60 ${Number(r.active) ? "" : "opacity-60"}`}>
+                <td className="px-4 py-3"><div className="flex items-center gap-2.5"><Avatar name={String(r.name)} size="sm" />
+                  <div><div className="font-semibold text-[#1F2937]">{r.role === "company" ? <Link className="text-[#0F2C59] hover:text-[#1A3E75] hover:underline" href={`/empresas/${r.id}`}>{String(r.name)}</Link> : r.role === "student" ? <Link className="text-[#0F2C59] hover:text-[#1A3E75] hover:underline" href={`/candidatos/${r.id}`}>{String(r.name)}</Link> : String(r.name)}</div>
+                  <div className="text-xs text-[#6B7280]">{String(r.email)}</div></div></div></td>
+                <td className="px-3"><Badge variant={r.role === "admin" ? "warning" : r.role === "company" ? "theme" : "success"} className="uppercase tracking-[0.03em]">{label[String(r.role)]}</Badge> {!Number(r.active) ? <Badge variant="destructive" className="uppercase tracking-[0.03em]">Inactiva</Badge> : null}</td>
+                <td className="px-3 text-xs text-[#6B7280]">
+                  {r.role === "student" ? <>{String(r.condicion || "Postulante")} · {String(r.career || "—")} · <span className="font-mono font-semibold text-[#0F2C59]">{Number(r.apps)}</span> postulaciones</> : null}
+                  {r.role === "company" ? <>{Number(r.verified) ? <Badge variant="success">Verificada</Badge> : <Badge variant="warning">Pendiente</Badge>} RUC <span className="font-mono">{String(r.ruc || "—")}</span> · <span className="font-mono font-semibold text-[#0F2C59]">{Number(r.jobs)}</span> vacantes</> : null}
                 </td>
-                <td className="px-3 text-sm text-muted-foreground">{fmtDate(String(r.created_at))}</td>
-                <td className="px-5"><div className="flex justify-end gap-1.5">
+                <td className="px-3 font-mono text-xs text-[#6B7280] whitespace-nowrap">{fmtDate(String(r.created_at))}</td>
+                <td className="px-4"><div className="flex justify-end gap-1.5">
                   {r.role === "company" ? (
                     <form action={toggleVerifyAction}><input type="hidden" name="id" value={String(r.id)} />
                       <SubmitButton size="sm" variant={Number(r.verified) ? "ghost" : "default"}>{Number(r.verified) ? "Quitar verificación" : "Verificar"}</SubmitButton></form>

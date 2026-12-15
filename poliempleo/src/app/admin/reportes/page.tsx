@@ -22,9 +22,9 @@ export default function Reportes() {
         title="Reportes del Observatorio y Consultorio"
         description="Indicadores construidos con los registros de la plataforma. Cada tabla se descarga en CSV (Excel en español)."
       />
-      <div className="mb-6 flex flex-wrap gap-2 text-sm">
+      <div className="mb-6 flex flex-wrap gap-2 text-xs">
         {Object.entries(REPORTES).map(([k, r]) => (
-          <a key={k} href={`/admin/reportes/exportar?tipo=${k}`} className="rounded-full border px-3 py-1 hover:bg-muted">↓ {r.titulo}</a>
+          <a key={k} href={`/admin/reportes/exportar?tipo=${k}`} className="inline-flex items-center gap-1 rounded-[6px] border border-[#CBD5E1] bg-white px-3 py-1.5 font-semibold text-[#0F2C59] shadow-xs transition hover:border-[#0F2C59] hover:bg-[#EEF2F8]">↓ {r.titulo}</a>
         ))}
       </div>
 
@@ -39,7 +39,7 @@ export default function Reportes() {
             <Tabla>
               <thead><tr><th className={TH}>Dimensión</th><th className={TH}>KPI</th><th className={TH}>Valor</th><th className={TH}>Meta</th></tr></thead>
               <tbody>{kpis.map((k) => (
-                <tr key={k.kpi}><td className={TD}>{k.dimension}</td><td className={TD}>{k.kpi}</td><td className={`${TD} font-semibold tabular-nums`}>{k.valor}{k.kpi.includes("%") ? "%" : ""}</td><td className={`${TD} text-muted-foreground`}>{k.meta}</td></tr>
+                <tr key={k.kpi}><td className={TD}>{k.dimension}</td><td className={TD}>{k.kpi}</td><td className={`${TD} font-mono font-bold tabular-nums text-[#0F2C59]`}>{k.valor}{k.kpi.includes("%") ? "%" : ""}</td><td className={`${TD} text-[#6B7280]`}>{k.meta}</td></tr>
               ))}</tbody>
             </Tabla>
           </CardBody>
@@ -52,10 +52,10 @@ export default function Reportes() {
               <thead><tr><th className={TH}>Línea técnica</th><th className={TH}>Señales</th><th className={TH}>Alta prioridad</th><th className={TH}>Vacantes activas</th><th className={TH}>Postulaciones</th><th className={TH}>Retos</th><th className={TH}>Proyectos TIC</th><th className={TH}>Componentes TIC</th><th className={TH}>Estudiantes TIC</th><th className={TH}>Atenciones</th><th className={TH}>Brecha</th></tr></thead>
               <tbody>{pert.map((r) => (
                 <tr key={r.linea}>
-                  <td className={`${TD} font-medium`}>{r.linea}</td><td className={TD}>{r.senales}</td><td className={TD}>{r.senales_alta}</td><td className={TD}>{r.vacantes_activas}</td>
-                  <td className={TD}>{r.postulaciones}</td><td className={TD}>{r.retos}</td><td className={TD}>{r.tic_proyectos}</td><td className={TD}>{r.tic_componentes}</td>
-                  <td className={TD}>{r.tic_estudiantes}</td><td className={TD}>{r.atenciones}</td>
-                  <td className={`${TD} ${r.brecha > 0 ? "text-amber-700" : ""}`}>{r.brecha}</td>
+                  <td className={`${TD} font-semibold text-[#0F2C59]`}>{r.linea}</td><td className={`${TD} font-mono tabular-nums`}>{r.senales}</td><td className={`${TD} font-mono tabular-nums`}>{r.senales_alta}</td><td className={`${TD} font-mono tabular-nums`}>{r.vacantes_activas}</td>
+                  <td className={`${TD} font-mono tabular-nums`}>{r.postulaciones}</td><td className={`${TD} font-mono tabular-nums`}>{r.retos}</td><td className={`${TD} font-mono tabular-nums`}>{r.tic_proyectos}</td><td className={`${TD} font-mono tabular-nums`}>{r.tic_componentes}</td>
+                  <td className={`${TD} font-mono tabular-nums`}>{r.tic_estudiantes}</td><td className={`${TD} font-mono tabular-nums`}>{r.atenciones}</td>
+                  <td className={`${TD} font-mono font-semibold tabular-nums ${r.brecha > 0 ? "text-[#92400E]" : "text-[#065F46]"}`}>{r.brecha}</td>
                 </tr>
               ))}</tbody>
             </Tabla>
@@ -73,7 +73,7 @@ export default function Reportes() {
                   <tr key={e.estado}><td className={TD}>{e.estado}</td><td className={TD}>{e.casos}</td><td className={TD}>{e.estudiantes}</td><td className={TD}>{e.horas}</td></tr>
                 ))}</tbody>
               </Tabla>
-              <h3 className="mb-2 mt-5 text-sm font-semibold">Por línea técnica</h3>
+              <h3 className="mb-2 mt-5 text-xs font-bold uppercase tracking-[0.04em] text-[#0F2C59]">Por línea técnica</h3>
               <Tabla>
                 <thead><tr><th className={TH}>Línea</th><th className={TH}>Casos</th><th className={TH}>Horas</th><th className={TH}>Escalables</th></tr></thead>
                 <tbody>{flujo.porLinea.length ? flujo.porLinea.map((l) => (
@@ -97,7 +97,7 @@ export default function Reportes() {
         </div>
 
         <Card>
-          <CardHeader title="Matriz de aliados y convenios" description="Empresas registradas y aliados prospectados, por tipo de actor." action={<Link href="/admin/aliados" className="text-sm text-theme hover:underline">Gestionar →</Link>} />
+          <CardHeader title="Matriz de aliados y convenios" description="Empresas registradas y aliados prospectados, por tipo de actor." action={<Link href="/admin/aliados" className="text-sm font-semibold text-[#0F2C59] hover:text-[#1A3E75] hover:underline">Gestionar →</Link>} />
           <CardBody>
             <Tabla>
               <thead><tr><th className={TH}>Tipo de actor</th><th className={TH}>Empresas</th><th className={TH}>Aliados prospectados</th><th className={TH}>En proceso</th><th className={TH}>Convenios firmados</th></tr></thead>

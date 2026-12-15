@@ -31,15 +31,15 @@ export default function CandidatePage({ params, searchParams }: { params: { id: 
         <Avatar name={s.name} size="lg" />
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold">{s.name}</h1>
+            <h1 className="text-[1.35rem] font-bold text-[#0F2C59]">{s.name}</h1>
             <Badge variant={s.origin === "EPN" ? "theme" : "secondary"}>{s.condicion || "Postulante"}</Badge>
           </div>
-          <div className="mt-1 text-sm text-muted-foreground">{[s.headline, s.career, s.semester, s.institution].filter(Boolean).join(" · ")}</div>
-          {s.bio ? <p className="mt-3 max-w-3xl text-[15px] text-slate-700">{s.bio}</p> : null}
+          <div className="mt-1 text-sm text-[#6B7280]">{[s.headline, s.career, s.semester, s.institution].filter(Boolean).join(" · ")}</div>
+          {s.bio ? <p className="mt-3 max-w-3xl text-[0.9rem] leading-relaxed text-[#334155]">{s.bio}</p> : null}
           <div className="mt-3"><TagList tags={s.tags} highlight={job?.tags} /></div>
           {fullAccess ? (
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-              <span>{s.email}</span>{s.phone ? <span>{s.phone}</span> : null}<span>Modalidad: {s.modality_pref}</span>{s.gpa ? <span>Promedio: {s.gpa}</span> : null}
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#6B7280]">
+              <span>{s.email}</span>{s.phone ? <span className="font-mono">{s.phone}</span> : null}<span>Modalidad: {s.modality_pref}</span>{s.gpa ? <span>Promedio: <span className="font-mono font-semibold text-[#0F2C59]">{s.gpa}</span></span> : null}
             </div>
           ) : null}
         </div>
@@ -50,14 +50,14 @@ export default function CandidatePage({ params, searchParams }: { params: { id: 
           {fullAccess ? (
             <>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold">CV · formato Harvard</h2>
+                <h2 className="text-[1.1rem] font-bold text-[#0F2C59]">CV · formato Harvard</h2>
                 <div className="flex gap-2">
                   {s.cv_file ? <LinkButton href={`/api/files/${s.cv_file}`} variant="cancel" size="sm">PDF original</LinkButton> : null}
                   <LinkButton href={`/api/cv/docx?student=${s.id}`} variant="cancel" size="sm">Descargar Word</LinkButton>
                 </div>
               </div>
               <HarvardSheet cv={s.cv} />
-              <p className="mt-2 text-xs text-muted-foreground">CV actualizado {fmtDate(s.cv_updated_at)}</p>
+              <p className="mt-2 font-mono text-xs text-[#6B7280]">CV actualizado {fmtDate(s.cv_updated_at)}</p>
             </>
           ) : (
             <Card className="p-6 text-sm text-muted-foreground">El CV completo y los datos de contacto se muestran cuando el candidato se postula a una de tus vacantes.</Card>
@@ -71,7 +71,7 @@ export default function CandidatePage({ params, searchParams }: { params: { id: 
               <CardBody className="flex flex-col gap-4">
                 <Stepper status={validApp.status} />
                 {match ? <div className="text-xs text-muted-foreground">Coinciden {match.matched.length} de {job!.tags.length} etiquetas{match.missing.length ? ` · faltan: ${match.missing.join(", ")}` : ""}.</div> : null}
-                {validApp.message ? <blockquote className="border-l-2 border-theme pl-3 text-sm italic text-slate-600">“{validApp.message}”</blockquote> : null}
+                {validApp.message ? <blockquote className="rounded-r-[6px] border-l-[3px] border-[#F59E0B] bg-[#FFFBEB] px-3 py-2 text-xs italic text-[#92400E]">“{validApp.message}”</blockquote> : null}
                 <form action={updateApplicationAction} className="flex flex-col gap-3">
                   <input type="hidden" name="application_id" value={validApp.id} />
                   <input type="hidden" name="back" value={`/candidatos/${s.id}?app=${validApp.id}`} />

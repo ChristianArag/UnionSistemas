@@ -152,7 +152,7 @@ export function Categorias() {
   }
 
   return (
-    <ol className="divide-y divide-slate-200 border-y border-slate-200">
+    <ol className="divide-y divide-[#E5E7EB] rounded-[12px] border border-[#E5E7EB] bg-white px-6 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
       {CATEGORIAS.map((c) => {
         const abierta = abiertas.has(c.id);
         const oculta = armado && !visibles.has(c.id);
@@ -172,11 +172,11 @@ export function Categorias() {
               onClick={() => alternar(c.id)}
               className="group grid w-full cursor-pointer grid-cols-[40px_1fr_24px] items-center gap-4 py-6 text-left md:grid-cols-[56px_1fr_24px]"
             >
-              <span className="text-sm tabular-nums text-slate-400">{c.num}</span>
-              <span className="text-xl font-semibold text-slate-900 transition-colors group-hover:text-theme md:text-2xl">
+              <span className="font-mono text-sm font-semibold tabular-nums text-[#64748B]">{c.num}</span>
+              <span className="text-lg font-bold text-[#0F2C59] transition-colors group-hover:text-[#1A3E75] md:text-xl">
                 {c.titulo}
               </span>
-              <span aria-hidden="true" className="relative h-[22px] w-[22px] justify-self-end">
+              <span aria-hidden="true" className="relative h-[20px] w-[20px] justify-self-end text-[#0F2C59]">
                 <span className="absolute left-0 right-0 top-1/2 h-[1.5px] bg-current" />
                 <span
                   className={`absolute left-0 right-0 top-1/2 h-[1.5px] bg-current transition-transform duration-500 ${abierta ? "rotate-0" : "rotate-90"}`}
@@ -190,14 +190,14 @@ export function Categorias() {
             >
               <div className="overflow-hidden">
                 <div className="pb-6 pl-[64px] md:pl-[80px]">
-                  <p className="max-w-prose text-slate-600">{c.descripcion}</p>
+                  <p className="max-w-prose text-[0.9rem] leading-relaxed text-[#475569]">{c.descripcion}</p>
                   {c.enlaces.length > 0 && (
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {c.enlaces.map((e) => (
                         <li key={e.href + e.label}>
                           <Link
                             href={e.href}
-                            className="inline-flex rounded-full border border-slate-300 px-4 py-1.5 text-sm transition-colors hover:border-theme hover:text-theme"
+                            className="inline-flex rounded-[6px] border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-medium text-[#0F2C59] transition-colors hover:border-[#0F2C59] hover:bg-[#EEF2F8]"
                           >
                             {e.label}
                           </Link>

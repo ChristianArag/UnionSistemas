@@ -55,7 +55,7 @@ export function VerticalCarousel({ children, speed = 24 }: { children: ReactNode
       data-carousel
       onMouseEnter={() => { hovering.current = true; }}
       onMouseLeave={() => { hovering.current = false; }}
-      className="h-[640px] overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent]"
+      className="custom-scrollbar h-[640px] overflow-y-auto overscroll-contain"
     >
       <div>{children}</div>
       <div aria-hidden>{children}</div>

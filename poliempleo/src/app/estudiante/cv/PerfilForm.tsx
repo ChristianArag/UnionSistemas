@@ -24,7 +24,7 @@ export function PerfilForm({ s }: { s: Student }) {
       <Card>
         <CardHeader title="Datos del perfil" description="No aparecen en el CV. Sirven para tu afinidad con las vacantes." />
         <CardBody className="flex flex-col gap-4">
-          <div role="tablist" className="flex gap-1 rounded-lg bg-slate-100 p-1">
+          <div role="tablist" className="flex gap-1 rounded-[8px] border border-[#E5E7EB] bg-[#F1F5F9] p-1">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -32,8 +32,8 @@ export function PerfilForm({ s }: { s: Student }) {
                 role="tab"
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
-                className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition ${
-                  tab === t.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"
+                className={`flex-1 rounded-[6px] px-3 py-1.5 text-xs font-semibold transition ${
+                  tab === t.id ? "bg-[#0F2C59] text-white shadow-xs" : "text-[#475569] hover:text-[#0F2C59]"
                 }`}
               >
                 {t.label}

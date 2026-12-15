@@ -39,9 +39,9 @@ export default function Retos({ searchParams }: { searchParams: { ok?: string } 
           <thead><tr><th className={TH}>Reto</th><th className={TH}>Línea</th><th className={TH}>Entregable</th><th className={TH}>Prioridad</th><th className={TH}>Docente focal</th><th className={TH}>Estado</th><th className={TH}></th></tr></thead>
           <tbody>{retos.map((r) => (
             <tr key={r.id}>
-              <td className={TD}><b>{r.titulo}</b><div className="text-xs text-muted-foreground">{r.origen}</div></td>
+              <td className={TD}><b className="text-[#0F2C59]">{r.titulo}</b><div className="text-xs text-[#6B7280]">{r.origen}</div></td>
               <td className={TD}>{r.linea}</td>
-              <td className={TD}>{r.entregable}<div className="text-xs text-muted-foreground">{r.tiempo} · complejidad {r.complejidad} · impacto {r.impacto}</div></td>
+              <td className={TD}>{r.entregable}<div className="text-xs text-[#6B7280]">{r.tiempo} · complejidad {r.complejidad} · impacto {r.impacto}</div></td>
               <td colSpan={4} className={TD}>
                 <form action={updateRetoAction} className="grid grid-cols-[1fr_1fr_1.2fr_auto] items-center gap-2">
                   <input type="hidden" name="id" value={r.id} />

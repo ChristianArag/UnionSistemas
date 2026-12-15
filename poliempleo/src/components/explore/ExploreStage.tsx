@@ -14,12 +14,12 @@ import { VerticalCarousel } from "./VerticalCarousel";
 interface Viewer { name: string; role: string }
 interface Perfil { foto: string; headline: string; bio: string }
 interface Props { jobs: Job[]; viewer: Viewer | null; cvPercent: number; cvMissing: string[]; perfil?: Perfil | null }
-const BTN_ICONO = "grid size-8 place-items-center text-[#1f2a5c] transition-colors hover:text-theme";
-const BTN_NAVY = "grid size-8 place-items-center rounded-full bg-[#1f2a5c] text-white shadow-md ring-2 ring-white transition-colors hover:bg-[#2c3b7d]";
+const BTN_ICONO = "grid size-8 place-items-center text-[#0F2C59] transition-colors hover:text-[#2563EB]";
+const BTN_NAVY = "grid size-8 place-items-center rounded-full bg-[#0F2C59] text-white shadow-md ring-2 ring-white transition-colors hover:bg-[#1A3E75]";
 interface Line { id: string; d: string; on: boolean }
 
 const QUICK = QUICK_OPTIONS.map((o) => o.label);
-const KIND_DOT: Record<string, string> = { Tipo: "bg-theme", Modalidad: "bg-sky-500", Carrera: "bg-violet-500", Habilidad: "bg-amber-500" };
+const KIND_DOT: Record<string, string> = { Tipo: "bg-[#0F2C59]", Modalidad: "bg-[#2563EB]", Carrera: "bg-[#7C3AED]", Habilidad: "bg-[#D97706]" };
 // Términos de la nube: los disponibles son más grandes y los seleccionados más pequeños.
 const CHIP_OFF = "max-w-[9rem] px-2.5 py-1 text-xs";
 const CHIP_ON = "max-w-[8rem] px-2 py-px text-[10px]";
@@ -154,13 +154,13 @@ export function ExploreStage({ jobs, viewer, cvPercent, cvMissing, perfil = null
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="relative overflow-hidden py-2 text-slate-900 md:py-4"
+      className="relative overflow-hidden py-2 text-[#1F2937] md:py-4"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(20,89,98,0.07),transparent_60%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(15,44,89,0.06),transparent_60%)]" />
 
       <div className="relative mb-6 flex flex-wrap items-center justify-end gap-3">
         {selected.length ? (
-          <button onClick={() => setSelected([])} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200">
+          <button onClick={() => setSelected([])} className="rounded-full border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F2C59] shadow-xs transition hover:bg-[#EEF2F8]">
             Quitar filtros ({selected.length})
           </button>
         ) : null}
@@ -173,7 +173,7 @@ export function ExploreStage({ jobs, viewer, cvPercent, cvMissing, perfil = null
               key={l.id}
               d={l.d}
               fill="none"
-              stroke={l.on ? "#145962" : "#cbd5e1"}
+              stroke={l.on ? "#0F2C59" : "#CBD5E1"}
               strokeWidth={l.on ? 2 : 1}
               className={l.on ? "flow-line" : undefined}
             />
@@ -183,7 +183,7 @@ export function ExploreStage({ jobs, viewer, cvPercent, cvMissing, perfil = null
               key={j.id}
               ref={(el) => { if (el) appliedEls.current.set(j.id, el); else appliedEls.current.delete(j.id); }}
               fill="none"
-              stroke="#145962"
+              stroke="#2563EB"
               strokeWidth={2}
               strokeLinecap="round"
               pathLength={1}
@@ -197,7 +197,7 @@ export function ExploreStage({ jobs, viewer, cvPercent, cvMissing, perfil = null
         <div className="relative z-10 flex flex-col items-start gap-3 pl-1">
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-theme px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-theme-hover"
+            className="inline-flex items-center gap-2 rounded-[8px] bg-[#0F2C59] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1A3E75]"
         >
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M4 6h16M7 12h10M10 18h4" />
@@ -219,14 +219,14 @@ export function ExploreStage({ jobs, viewer, cvPercent, cvMissing, perfil = null
                   onClick={() => toggle(label)}
                   aria-pressed={on}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-full transition-all ${on ? CHIP_ON : CHIP_OFF} ${
-                    on ? "bg-theme font-semibold text-white shadow-md" : "bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"
+                    on ? "bg-[#0F2C59] font-semibold text-white shadow-sm" : "bg-white text-[#334155] ring-1 ring-[#CBD5E1] hover:bg-[#EEF2F8] hover:text-[#0F2C59]"
                   }`}
                 >
-                  <span className={`size-1.5 shrink-0 rounded-full ${KIND_DOT[kind]}`} />
+                  <span className={`size-1.5 shrink-0 rounded-full ${on ? "bg-[#DAC0A3]" : KIND_DOT[kind]}`} />
                   <span className="truncate" title={label}>{label}</span>
                 </button>
                 {custom ? (
-                  <button onClick={() => removeNode(label)} aria-label={`Quitar ${label}`} className="text-xs text-slate-400 hover:text-slate-700">×</button>
+                  <button onClick={() => removeNode(label)} aria-label={`Quitar ${label}`} className="text-xs text-[#64748B] hover:text-[#0F2C59]">×</button>
                 ) : null}
               </span>
             );
@@ -243,18 +243,18 @@ export function ExploreStage({ jobs, viewer, cvPercent, cvMissing, perfil = null
             transition={{ type: "spring", stiffness: 120, damping: 14 }}
             className="relative grid size-56 place-items-center"
           >
-            <span aria-hidden className="ring-pulse absolute inset-6 rounded-full border border-theme/40" />
-            <span aria-hidden className="ring-pulse absolute inset-6 rounded-full border border-theme/25 [animation-delay:1.2s]" />
+            <span aria-hidden className="ring-pulse absolute inset-6 rounded-full border border-[#0F2C59]/30" />
+            <span aria-hidden className="ring-pulse absolute inset-6 rounded-full border border-[#2563EB]/25 [animation-delay:1.2s]" />
             <svg viewBox="0 0 160 160" className="absolute inset-0 -rotate-90" aria-hidden>
-              <circle cx="80" cy="80" r="72" fill="none" stroke="#e2e8f0" strokeWidth="8" />
+              <circle cx="80" cy="80" r="72" fill="none" stroke="#E2E8F0" strokeWidth="8" />
               <motion.circle
-                cx="80" cy="80" r="72" fill="none" stroke="#145962" strokeWidth="8" strokeLinecap="round"
+                cx="80" cy="80" r="72" fill="none" stroke="#0F2C59" strokeWidth="8" strokeLinecap="round"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: cvPercent / 100 }}
                 transition={{ duration: 1.2, ease: "easeOut" }}
               />
             </svg>
-            <div className="relative grid size-40 place-items-center rounded-full bg-white shadow-[0_0_50px_rgba(20,89,98,0.18)] ring-1 ring-slate-200">
+            <div className="relative grid size-40 place-items-center rounded-full bg-white shadow-[0_0_40px_rgba(15,44,89,0.16)] ring-1 ring-[#E2E8F0]">
               <FotoPerfil key={fotoActual} foto={fotoActual} alt={`Foto de ${primerNombre}`} className="size-36 rounded-full object-cover" />
               {esEstudiante ? (
                 <>
@@ -288,26 +288,26 @@ export function ExploreStage({ jobs, viewer, cvPercent, cvMissing, perfil = null
 
           {!viewer ? (
             <div className="flex flex-col items-center gap-3 text-center">
-              <p className="text-sm font-medium text-slate-800">Visitante</p>
-              <Link href="/login" className="rounded-full bg-theme px-6 py-2 text-sm font-semibold text-white hover:bg-theme-hover">Ingresar</Link>
+              <p className="text-sm font-semibold text-[#0F2C59]">Visitante</p>
+              <Link href="/login" className="rounded-full bg-[#0F2C59] px-6 py-2 text-sm font-semibold text-white transition hover:bg-[#1A3E75]">Ingresar</Link>
             </div>
           ) : esEstudiante ? (
             <div className="flex flex-col items-center gap-0 text-center">
-              <p className="text-sm font-semibold text-black">{viewer.name}</p>
-              {perfil?.headline ? <p className="max-w-60 text-sm text-slate-500">{perfil.headline}</p> : null}
-              <Link href="/estudiante/cv" className="mt-3 inline-flex items-center gap-2 rounded-full bg-theme px-5 py-2 text-sm font-semibold text-white hover:bg-theme-hover">
-                CV <span>{cvPercent} %</span>
+              <p className="text-sm font-bold text-[#0F2C59]">{viewer.name}</p>
+              {perfil?.headline ? <p className="max-w-60 text-xs text-[#6B7280]">{perfil.headline}</p> : null}
+              <Link href="/estudiante/cv" className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#0F2C59] px-5 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1A3E75]">
+                CV <span className="font-mono tabular-nums">{cvPercent} %</span>
               </Link>
             </div>
           ) : (
-            <div className="text-sm font-medium">{viewer.name}</div>
+            <div className="text-sm font-semibold text-[#0F2C59]">{viewer.name}</div>
           )}
         </div>
 
         {/* Derecha: vacantes en carrusel; las postuladas se unen al centro con una línea */}
         <div className="relative z-10 flex flex-col gap-3">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>{ranked.length} vacante{ranked.length === 1 ? "" : "s"}</span>
+          <div className="flex items-center justify-between text-xs text-[#6B7280]">
+            <span className="font-mono font-semibold tabular-nums text-[#0F2C59]">{ranked.length} vacante{ranked.length === 1 ? "" : "s"}</span>
             <span>Ordenadas por {sortLabel}</span>
           </div>
           <div className="relative overflow-hidden rounded-2xl [mask-image:linear-gradient(to_bottom,transparent,black_6%,black_94%,transparent)]">

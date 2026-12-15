@@ -28,10 +28,10 @@ export function HorizontalCarousel({ children }: { children: ReactNode }) {
   return (
     <div>
       <div className="mb-3 flex justify-end gap-2">
-        <button onClick={() => step(-1)} aria-label="Anterior" className="grid size-8 place-items-center rounded-full bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">‹</button>
-        <button onClick={() => step(1)} aria-label="Siguiente" className="grid size-8 place-items-center rounded-full bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">›</button>
+        <button onClick={() => step(-1)} aria-label="Anterior" className="grid size-8 place-items-center rounded-full border border-[#CBD5E1] bg-white text-[#0F2C59] transition hover:border-[#0F2C59] hover:bg-[#EEF2F8]">‹</button>
+        <button onClick={() => step(1)} aria-label="Siguiente" className="grid size-8 place-items-center rounded-full border border-[#CBD5E1] bg-white text-[#0F2C59] transition hover:border-[#0F2C59] hover:bg-[#EEF2F8]">›</button>
       </div>
-      <div ref={ref} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:thin]">
+      <div ref={ref} className="custom-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
         {Children.map(children, (child) => (
           <div className="w-[290px] shrink-0 snap-start md:w-[320px]">{child}</div>
         ))}

@@ -134,14 +134,14 @@ export function CvEditor({ initial, headline: headlineInicial, origin, careers, 
     save(pickTags, next);
   }
 
-  const btn = "inline-flex h-[34px] items-center rounded-md border border-slate-300 px-3 text-sm font-medium hover:bg-slate-50 disabled:opacity-50";
+  const btn = "inline-flex h-8 items-center rounded-[6px] border border-[#CBD5E1] bg-white px-3 text-[0.82rem] font-medium text-[#475569] transition hover:bg-[#EEF2F6] hover:text-[#0F2C59] disabled:opacity-50";
 
   return (
     <div className="flex flex-col gap-4">
       {/* Barra de acciones */}
-      <div className="sticky top-[60px] z-30 flex flex-wrap items-center gap-2 rounded-xl border bg-white/95 p-3 backdrop-blur">
+      <div className="sticky top-[68px] z-30 flex flex-wrap items-center gap-2 rounded-[10px] border border-[#E5E7EB] bg-white/95 p-3 shadow-[0_1px_4px_rgba(0,0,0,0.06)] backdrop-blur">
         <button type="button" onClick={() => save()} disabled={pending || !dirty}
-          className="inline-flex h-[34px] items-center rounded-md bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover disabled:opacity-50">
+          className="inline-flex h-8 items-center rounded-[6px] bg-[#0F2C59] px-4 text-[0.82rem] font-semibold text-white transition hover:bg-[#1A3E75] disabled:opacity-50">
           {pending ? "Guardando…" : dirty ? "Guardar cambios" : "Guardado"}
         </button>
         <input ref={fileRef} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => e.target.files?.[0] && onUpload(e.target.files[0])} />
@@ -150,28 +150,28 @@ export function CvEditor({ initial, headline: headlineInicial, origin, careers, 
         </button>
         <a href={`/api/cv/docx?student=${studentId}`} className={btn}>Word</a>
         <button type="button" onClick={() => window.print()} className={btn}>PDF</button>
-        <span className="ml-auto text-xs text-muted-foreground">{saved ? `Último guardado: ${new Date(saved.includes("T") ? saved : saved.replace(" ", "T") + "Z").toLocaleString("es-EC")}` : "Sin guardar"}</span>
+        <span className="ml-auto font-mono text-xs text-[#6B7280]">{saved ? `Último guardado: ${new Date(saved.includes("T") ? saved : saved.replace(" ", "T") + "Z").toLocaleString("es-EC")}` : "Sin guardar"}</span>
       </div>
 
-      {error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div> : null}
+      {error ? <div className="rounded-[8px] border border-[#FECACA] border-l-4 border-l-[#EF4444] bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]">{error}</div> : null}
 
       {parsed ? (
-        <div className="rounded-xl border border-theme/40 bg-theme/5 p-4 text-sm">
-          <div className="font-medium">Tu CV fue procesado {parsed.method === "ia" ? "con IA" : "con el lector local"}</div>
-          <p className="mt-1 text-muted-foreground">
+        <div className="rounded-[10px] border border-[#93C5FD] border-l-4 border-l-[#0F2C59] bg-[#EFF6FF] p-4 text-sm">
+          <div className="font-semibold text-[#0F2C59]">Tu CV fue procesado {parsed.method === "ia" ? "con IA" : "con el lector local"}</div>
+          <p className="mt-1 text-[#1E3A8A]/90">
             Detectamos {parsed.fields} dato{parsed.fields === 1 ? "" : "s"}. Al aplicar, solo se completan los campos vacíos de tu CV; nada de lo que ya escribiste se reemplaza.
             {parsed.warning ? ` ${parsed.warning}` : ""}
           </p>
           {parsed.tags.length ? (
             <div className="mt-3">
-              <div className="mb-1.5 text-xs font-medium text-muted-foreground">Etiquetas sugeridas para tu perfil</div>
+              <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.04em] text-[#475569]">Etiquetas sugeridas para tu perfil</div>
               <div className="flex flex-wrap gap-1.5">
                 {parsed.tags.map((t) => {
                   const has = userTags.includes(t);
                   const on = has || pickTags.includes(t);
                   return (
                     <button key={t} type="button" disabled={has} onClick={() => setPickTags((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]))}
-                      className={`h-6 rounded-full border px-2.5 text-xs font-medium ${on ? "border-theme bg-theme text-white" : "border-border bg-white"} ${has ? "opacity-60" : ""}`}>
+                      className={`h-6 rounded-full border px-2.5 text-xs font-semibold transition ${on ? "border-[#0F2C59] bg-[#0F2C59] text-white" : "border-[#CBD5E1] bg-white text-[#334155]"} ${has ? "opacity-60" : ""}`}>
                       {t}{has ? " ✓" : ""}
                     </button>
                   );
@@ -180,8 +180,8 @@ export function CvEditor({ initial, headline: headlineInicial, origin, careers, 
             </div>
           ) : null}
           <div className="mt-4 flex gap-2">
-            <button type="button" onClick={applyParsed} className="h-8 rounded-md bg-theme px-3 text-sm font-semibold text-white hover:bg-theme-hover">Aplicar al CV y guardar</button>
-            <button type="button" onClick={() => setParsed(null)} className="h-8 rounded-md px-3 text-sm font-medium hover:bg-muted">Descartar</button>
+            <button type="button" onClick={applyParsed} className="h-8 rounded-[6px] bg-[#0F2C59] px-3 text-sm font-semibold text-white transition hover:bg-[#1A3E75]">Aplicar al CV y guardar</button>
+            <button type="button" onClick={() => setParsed(null)} className="h-8 rounded-[6px] px-3 text-sm font-medium text-[#475569] transition hover:bg-white">Descartar</button>
           </div>
         </div>
       ) : null}

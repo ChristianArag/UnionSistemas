@@ -45,12 +45,12 @@ export default function StudentHome({ searchParams }: { searchParams: { estado?:
 
       <section className="mb-10">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-lg font-semibold">Mis postulaciones</h2>
-          <div className="flex flex-wrap gap-1.5 text-sm">
+          <h2 className="text-[1.1rem] font-bold text-[#0F2C59]">Mis postulaciones</h2>
+          <div className="flex flex-wrap gap-1.5 text-xs">
             {["", ...APP_STATUSES].map((s) => (
               <Link key={s || "todas"} href={s ? `/estudiante?estado=${encodeURIComponent(s)}` : "/estudiante"}
-                className={`rounded-full border px-3 py-1 ${(estado ?? "") === s ? "border-theme bg-theme text-white" : "hover:bg-muted"}`}>
-                {s || "Todas"} ({s ? count(s) : all.length})
+                className={`rounded-full border px-3 py-1.5 font-semibold transition ${(estado ?? "") === s ? "border-[#0F2C59] bg-[#0F2C59] text-white" : "border-[#CBD5E1] bg-white text-[#475569] hover:border-[#0F2C59] hover:bg-[#EEF2F8] hover:text-[#0F2C59]"}`}>
+                {s || "Todas"} <span className="font-mono tabular-nums">({s ? count(s) : all.length})</span>
               </Link>
             ))}
           </div>
@@ -65,10 +65,10 @@ export default function StudentHome({ searchParams }: { searchParams: { estado?:
         )}
       </section>
 
-      <section className="min-w-0 rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+      <section className="min-w-0 rounded-[12px] border border-[#E5E7EB] bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
         <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-lg font-semibold">Recomendadas para ti</h2>
-          <span className="text-xs text-muted-foreground">{jobs.length} vacante{jobs.length === 1 ? "" : "s"} · desliza para ver más</span>
+          <h2 className="text-[1.1rem] font-bold text-[#0F2C59]">Recomendadas para ti</h2>
+          <span className="text-xs text-[#6B7280]"><span className="font-mono font-semibold tabular-nums text-[#0F2C59]">{jobs.length}</span> vacante{jobs.length === 1 ? "" : "s"} · desliza para ver más</span>
         </div>
         {jobs.length ? (
           <HorizontalCarousel>

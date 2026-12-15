@@ -7,7 +7,7 @@ import { logoutAction } from "@/app/actions";
 import { FotoPerfil } from "@/components/explore/FotoPerfil";
 import { UserMenu } from "./UserMenu";
 import { SearchBar } from "./SearchBar";
-import { Avatar, LinkButton } from "./ui";
+import { Avatar, Badge } from "./ui";
 
 const PRACTICAS_URL = process.env.NEXT_PUBLIC_PRACTICAS_URL || "http://localhost:3002";
 
@@ -38,13 +38,13 @@ const LINKS: Record<string, { href: string; label: string }[]> = {
 
 type IconName = "home" | "doc" | "check" | "megaphone" | "gear" | "logout" | "mail" | "bell";
 
-function Icon({ name, className = "size-5" }: { name: IconName; className?: string }) {
-  const base = { viewBox: "0 0 24 24", className, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+function Icon({ name, className = "size-[18px]" }: { name: IconName; className?: string }) {
+  const base = { viewBox: "0 0 24 24", className, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
   switch (name) {
     case "home":
       return <svg {...base}><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /></svg>;
     case "doc":
-      return <svg {...base}><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M9.5 13h5M9.5 17h5" /></svg>;
+      return <svg {...base}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>;
     case "check":
       return <svg {...base}><circle cx="12" cy="12" r="9" /><path d="M8.5 12.5l2.5 2.5 4.5-5" /></svg>;
     case "megaphone":
@@ -52,9 +52,9 @@ function Icon({ name, className = "size-5" }: { name: IconName; className?: stri
     case "gear":
       return <svg {...base}><circle cx="12" cy="12" r="3" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" /></svg>;
     case "logout":
-      return <svg {...base}><path d="M15 4h4v16h-4" /><path d="M10 8l-4 4 4 4M6 12h10" /></svg>;
+      return <svg {...base}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>;
     case "mail":
-      return <svg {...base}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>;
+      return <svg {...base}><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>;
     case "bell":
       return <svg {...base}><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
   }
@@ -62,8 +62,8 @@ function Icon({ name, className = "size-5" }: { name: IconName; className?: stri
 
 function MenuItem({ href, label, icon }: { href: string; label: string; icon: IconName }) {
   return (
-    <Link href={href} role="menuitem" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-      <Icon name={icon} className="size-5 text-slate-500" />
+    <Link href={href} role="menuitem" className="flex items-center gap-2.5 rounded-[7px] px-3 py-2 text-[0.85rem] font-medium text-[#6B7280] transition-colors duration-150 hover:bg-[#F3F4F6] hover:text-[#1F2937]">
+      <Icon name={icon} className="size-4 text-[#6B7280]" />
       {label}
     </Link>
   );
@@ -80,16 +80,28 @@ function menuFor(role: string): { href: string; label: string; icon: IconName }[
   return [inicio, ...adminPages, buscar, ajustes];
 }
 
+function roleBadgeInfo(role: string): { label: string; variant: "success" | "info" | "warning" } {
+  if (role === "admin") return { label: "Administración", variant: "warning" };
+  if (role === "company") return { label: "Empresa", variant: "info" };
+  return { label: "Postulante", variant: "success" };
+}
+
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight text-white">
-      <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-teal-400 to-teal-700 shadow-[0_0_18px_rgba(45,212,191,0.45)]" aria-hidden>
-        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round">
-          <circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="12" cy="18" r="2.5" />
-          <path d="M8 7.5l3 8.5M16 7.5l-3 8.5M8.5 6h7" />
+    <Link href="/" className="group flex items-center gap-2.5 text-white">
+      <span className="shrink-0 text-[#DAC0A3] transition-colors group-hover:text-[#C5A880]" aria-hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+          <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6L23 9 12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
         </svg>
       </span>
-      <span className="text-[18px]">poli<span className="text-teal-300">Empleo</span></span>
+      <span className="flex flex-col">
+        <span className="text-[0.95rem] font-bold uppercase leading-[1.2] tracking-[0.4px] text-white">
+          Poli<span className="text-[#DAC0A3]">Empleo</span>
+        </span>
+        <span className="hidden text-[0.72rem] font-normal leading-none text-white/75 sm:block">
+          EPN · Facultad de Ingeniería en Sistemas
+        </span>
+      </span>
     </Link>
   );
 }
@@ -106,52 +118,60 @@ export function Navbar() {
   const trigger: ReactNode = user?.role === "student"
     ? <FotoPerfil foto={foto} alt={user.name} className="size-9 rounded-full object-cover" />
     : <Avatar name={user?.name ?? ""} />;
+  const roleInfo = user ? roleBadgeInfo(user.role) : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0a1a26]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+    <header className="epn-header sticky top-0 z-50 text-white">
+      <div className="mx-auto flex min-h-[56px] max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2 md:min-h-[64px]">
         <Logo />
-        <nav className="flex flex-wrap items-center gap-1 text-sm">
+        <nav className="flex flex-wrap items-center gap-1.5 text-sm">
           {!user && links.map((l) => (
-            <Link key={l.href + l.label} href={l.href} className="rounded-md px-2.5 py-1.5 font-medium text-slate-300 hover:bg-white/10 hover:text-white">{l.label}</Link>
+            <Link key={l.href + l.label} href={l.href} className="rounded-[6px] px-2.5 py-1.5 text-[0.85rem] font-medium text-white/85 transition hover:bg-white/12 hover:text-[#DAC0A3]">{l.label}</Link>
           ))}
           <a
             href={PRACTICAS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-teal-400/30 bg-teal-500/10 px-2.5 py-1.5 font-medium text-teal-200 transition hover:bg-teal-500/20 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border border-white/25 bg-white/12 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20 hover:text-[#DAC0A3]"
           >
             Prácticas F_AA_119 ↗
           </a>
         </nav>
-        <div className="ml-auto flex flex-1 items-center justify-end gap-3">
+        <div className="ml-auto flex flex-1 items-center justify-end gap-2.5">
           <Suspense fallback={null}>
             <SearchBar tags={allTagNames()} careers={CAREERS} modalities={MODALITIES} canSeeStudents={user?.role === "company" || user?.role === "admin"} />
           </Suspense>
           {user ? (
             <div className="flex items-center gap-1">
               {/* Mensajes: aún no existe la función; el icono queda visible como lugar reservado. */}
-              <span title="Mensajes (próximamente)" aria-label="Mensajes (próximamente)" className="inline-flex size-9 items-center justify-center rounded-md text-slate-300">
+              <span title="Mensajes (próximamente)" aria-label="Mensajes (próximamente)" className="inline-flex size-9 items-center justify-center rounded-full text-white/80">
                 <Icon name="mail" />
               </span>
-              <Link href="/notificaciones" className="relative inline-flex size-9 items-center justify-center rounded-md text-slate-300 hover:bg-white/10" aria-label={`Notificaciones (${unread} sin leer)`}>
+              <Link href="/notificaciones" className="relative inline-flex size-9 items-center justify-center rounded-full text-white/85 transition hover:bg-white/15 hover:text-[#DAC0A3]" aria-label={`Notificaciones (${unread} sin leer)`}>
                 <Icon name="bell" />
-                {unread ? <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-red-600 px-1 text-center text-[10px] font-semibold leading-4 text-white">{unread}</span> : null}
+                {unread ? <span className="absolute right-0.5 top-0.5 min-w-4 rounded-full bg-[#EF4444] px-1 text-center font-mono text-[10px] font-bold leading-4 text-white">{unread}</span> : null}
               </Link>
-              <div className="ml-2">
+              <div className="ml-1.5">
                 <UserMenu trigger={trigger}>
-                  <div className="flex items-center gap-4 pr-6">
+                  <div className="flex items-center gap-3.5 pr-6">
                     {user.role === "student" ? (
-                      <FotoPerfil foto={foto} alt={user.name} className="size-14 shrink-0 rounded-full object-cover" />
+                      <FotoPerfil foto={foto} alt={user.name} className="size-13 shrink-0 rounded-full object-cover ring-1 ring-[#E2E8F0]" />
                     ) : (
-                      <span className="grid size-14 shrink-0 place-items-center rounded-full bg-theme/10 text-lg font-semibold text-theme">{iniciales(user.name)}</span>
+                      <span className="grid size-13 shrink-0 place-items-center rounded-full bg-[#EEF2F8] text-base font-bold text-[#0F2C59] ring-1 ring-[#0F2C59]/15">{iniciales(user.name)}</span>
                     )}
                     <div className="min-w-0">
-                      <div className="truncate font-semibold text-slate-900">{user.name}</div>
-                      <div className="truncate text-sm text-slate-500" title={user.email}>{user.email}</div>
+                      <div className="truncate text-sm font-bold text-[#0F2C59]">{user.name}</div>
+                      <div className="truncate text-xs text-[#6B7280]" title={user.email}>{user.email}</div>
+                      {roleInfo ? (
+                        <div className="mt-1">
+                          <Badge variant={roleInfo.variant === "info" ? "theme" : roleInfo.variant} className="uppercase tracking-[0.03em]">
+                            {roleInfo.label}
+                          </Badge>
+                        </div>
+                      ) : null}
                     </div>
                   </div>
-                  <nav className="mt-5 flex flex-col gap-0.5" role="none">
+                  <nav className="mt-4 flex flex-col gap-0.5 border-t border-[#F1F5F9] pt-3" role="none">
                     {menuFor(user.role).map((m) => <MenuItem key={m.label} {...m} />)}
                     {(user.role === "student" || user.role === "admin") && (
                       <a
@@ -159,16 +179,16 @@ export function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         role="menuitem"
-                        className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-teal-700 transition hover:bg-teal-50 hover:text-teal-900"
+                        className="mt-1 flex items-center gap-2.5 rounded-[7px] bg-[#EEF2F8] px-3 py-2 text-[0.85rem] font-semibold text-[#0F2C59] transition hover:bg-[#E0EAFF]"
                       >
-                        <Icon name="doc" className="size-5 text-teal-600" />
+                        <Icon name="doc" className="size-4 text-[#0F2C59]" />
                         Prácticas F_AA_119 ↗
                       </a>
                     )}
                   </nav>
-                  <form action={logoutAction} className="mt-2 border-t pt-2">
-                    <button role="menuitem" className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-                      <Icon name="logout" className="size-5 text-slate-500" />
+                  <form action={logoutAction} className="mt-2 border-t border-[#E5E7EB] pt-2">
+                    <button role="menuitem" className="flex w-full items-center gap-2.5 rounded-[7px] px-3 py-2 text-left text-[0.85rem] font-medium text-[#6B7280] transition hover:bg-[#FEF2F2] hover:text-[#991B1B]">
+                      <Icon name="logout" className="size-4" />
                       Cerrar Sesión
                     </button>
                   </form>
@@ -176,9 +196,13 @@ export function Navbar() {
               </div>
             </div>
           ) : (
-            <div className="flex gap-2">
-              <LinkButton href="/login" variant="cancel" size="sm">Ingresar</LinkButton>
-              <LinkButton href="/registro" size="sm">Crear cuenta</LinkButton>
+            <div className="flex items-center gap-2">
+              <Link href="/login" className="inline-flex h-8 items-center justify-center rounded-[6px] border border-white/30 bg-white/12 px-3 text-[0.82rem] font-semibold text-white transition hover:bg-white/20 hover:text-[#DAC0A3]">
+                Ingresar
+              </Link>
+              <Link href="/registro" className="inline-flex h-8 items-center justify-center rounded-[6px] bg-white px-3 text-[0.82rem] font-semibold text-[#0F2C59] shadow-xs transition hover:bg-[#EEF2F8]">
+                Crear cuenta
+              </Link>
             </div>
           )}
         </div>

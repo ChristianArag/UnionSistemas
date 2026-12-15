@@ -132,7 +132,8 @@ export function DialHero() {
     "--dial": "min(56vmin, 520px)",
     "--pad": "min(140px, 22vmin)",
     "--rd": "calc(var(--dial) * 0.5 + 8px)",
-    "--dial-accent": "#ff5a36",
+    "--dial-accent": "#0F2C59",
+    "--dial-pointer": "#2563EB",
   } as CSSProperties;
 
   return (
@@ -168,7 +169,7 @@ export function DialHero() {
                 x2={50}
                 y2={t.mayor ? 6.5 : 5.6}
                 transform={`rotate(${t.deg} 50 50)`}
-                stroke={t.mayor ? "#64748b" : "#cbd5e1"}
+                stroke={t.mayor ? "#0F2C59" : "#CBD5E1"}
                 strokeWidth={t.mayor ? 0.5 : 0.35}
               />
             ))}
@@ -178,7 +179,7 @@ export function DialHero() {
             <span
               key={`punto-${o.text}`}
               aria-hidden="true"
-              className="absolute left-1/2 top-1/2 h-2.5 w-2.5 rounded-full bg-slate-800"
+              className="absolute left-1/2 top-1/2 h-2.5 w-2.5 rounded-full bg-[#0F2C59]"
               style={{ transform: `translate(-50%,-50%) rotate(${o.angulo}deg) translateY(calc(var(--rd) * -1))` }}
             />
           ))}
@@ -195,7 +196,7 @@ export function DialHero() {
               top: `calc(50% - var(--rd) * ${cy.toFixed(4)})`,
               transform: `translate(calc(${(-50 + 50 * f).toFixed(2)}% + ${(18 * f).toFixed(2)}px), calc(${(-50 - 50 * cy * vf).toFixed(2)}% - ${(18 * cy * vf).toFixed(2)}px))`,
             } as CSSProperties;
-            const clase = `${CLASE_ETIQUETA} ${i === activo ? "rounded-full bg-white/90 px-4 py-1.5 text-[var(--dial-accent)] shadow-sm" : "p-0 text-slate-400 hover:text-slate-900"} ${o.negrita ? "font-semibold" : ""}`;
+            const clase = `${CLASE_ETIQUETA} ${i === activo ? "rounded-full bg-white px-4 py-1.5 font-semibold text-[#0F2C59] shadow-sm ring-1 ring-[#0F2C59]/20" : "p-0 text-[#64748B] hover:text-[#0F2C59]"} ${o.negrita ? "font-bold" : ""}`;
             if (o.href && !o.href.startsWith("#")) {
               return (
                 <Link key={o.text} href={o.href} className={clase} style={estilo} onClick={(e) => e.stopPropagation()}>
@@ -236,7 +237,7 @@ export function DialHero() {
             className="absolute h-[19.2px] w-[28.8px] -translate-x-1/2 -translate-y-1/2 overflow-visible"
             style={{ left: "50%", top: "calc(var(--dial) * 0.06)" }}
           >
-            <path d="M0,0 C4,0 30,40 49,100 L51,100 C70,40 96,0 100,0 Z" style={{ fill: "var(--dial-accent)" }} />
+            <path d="M0,0 C4,0 30,40 49,100 L51,100 C70,40 96,0 100,0 Z" style={{ fill: "var(--dial-pointer)" }} />
           </svg>
         </div>
 
@@ -263,7 +264,7 @@ export function DialHero() {
         type="button"
         aria-pressed={girando}
         onClick={alternarMovimiento}
-        className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-1.5 text-sm text-slate-600 transition-colors hover:border-slate-900 hover:text-slate-900"
+        className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-medium text-[#475569] transition-colors hover:border-[#0F2C59] hover:text-[#0F2C59]"
       >
         {girando ? "Movimiento activado" : "Movimiento desactivado"}
       </button>

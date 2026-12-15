@@ -23,32 +23,32 @@ export default function SearchPage({ searchParams: sp }: { searchParams: SP }) {
       {total === 0 ? <Empty title="Sin coincidencias">Prueba con otra palabra o ajusta las etiquetas desde «Filtros» en la página de empleos.</Empty> : null}
 
       {r.jobs.length ? (
-        <section className="mb-8"><h2 className="mb-3 text-lg font-semibold">Vacantes ({r.jobs.length})</h2>
+        <section className="mb-8"><h2 className="mb-3 text-[1.1rem] font-bold text-[#0F2C59]">Vacantes <span className="font-mono tabular-nums">({r.jobs.length})</span></h2>
           <div className="grid gap-4 md:grid-cols-2">{r.jobs.map((j) => <JobCard key={j.id} job={j} showMatch={user?.role === "student"} />)}</div></section>
       ) : null}
 
       {r.companies.length ? (
-        <section className="mb-8"><h2 className="mb-3 text-lg font-semibold">Empresas ({r.companies.length})</h2>
+        <section className="mb-8"><h2 className="mb-3 text-[1.1rem] font-bold text-[#0F2C59]">Empresas <span className="font-mono tabular-nums">({r.companies.length})</span></h2>
           <div className="grid gap-4 md:grid-cols-2">{r.companies.map((c) => (
-            <Card key={c.id} className="flex gap-4 p-5">
+            <Card key={c.id} className="flex gap-4 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1A3E75]/50 hover:shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
               <Avatar name={c.name} />
               <div className="min-w-0 flex-1">
-                <Link href={`/empresas/${c.id}`} className="font-medium hover:text-theme">{c.name}</Link> {c.verified ? <span className="text-theme">✓</span> : null}
-                <div className="text-sm text-muted-foreground">{c.sector} · {c.city}</div>
+                <Link href={`/empresas/${c.id}`} className="font-bold text-[#0F2C59] hover:text-[#1A3E75]">{c.name}</Link> {c.verified ? <span className="font-bold text-[#0F2C59]">✓</span> : null}
+                <div className="text-sm text-[#6B7280]">{c.sector} · {c.city}</div>
                 <div className="mt-2"><TagList tags={c.tags} highlight={tags} max={6} /></div>
               </div>
             </Card>))}</div></section>
       ) : null}
 
       {r.students.length ? (
-        <section><h2 className="mb-3 text-lg font-semibold">Postulantes ({r.students.length})</h2>
+        <section><h2 className="mb-3 text-[1.1rem] font-bold text-[#0F2C59]">Postulantes <span className="font-mono tabular-nums">({r.students.length})</span></h2>
           <div className="grid gap-4 md:grid-cols-2">{r.students.map((s) => (
-            <Card key={s.id} className="flex gap-4 p-5">
+            <Card key={s.id} className="flex gap-4 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1A3E75]/50 hover:shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
               <Avatar name={s.name} />
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2"><Link href={`/candidatos/${s.id}`} className="font-medium hover:text-theme">{s.name}</Link>
+                <div className="flex flex-wrap items-center gap-2"><Link href={`/candidatos/${s.id}`} className="font-bold text-[#0F2C59] hover:text-[#1A3E75]">{s.name}</Link>
                   <Badge variant={s.origin === "EPN" ? "theme" : "secondary"}>{s.origin === "EPN" ? "EPN" : "Externo"}</Badge></div>
-                <div className="text-sm text-muted-foreground">{s.headline || s.career} · {s.modality_pref}</div>
+                <div className="text-sm text-[#6B7280]">{s.headline || s.career} · {s.modality_pref}</div>
                 <div className="mt-2"><TagList tags={s.tags} highlight={tags} max={6} /></div>
               </div>
             </Card>))}</div></section>

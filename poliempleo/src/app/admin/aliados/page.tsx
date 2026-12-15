@@ -52,7 +52,7 @@ export default function Aliados({ searchParams }: { searchParams: { ok?: string 
           <thead><tr><th className={TH}>Aliado</th><th className={TH}>Tipo</th><th className={TH}>Línea</th><th className={TH}>Prioridad</th><th className={TH}>Estado y próximo paso</th></tr></thead>
           <tbody>{prospectos.length ? prospectos.map((a) => (
             <tr key={a.id}>
-              <td className={TD}><b>{a.nombre}</b>{a.fuente_url ? <div className="text-xs"><a href={a.fuente_url} className="text-theme hover:underline" target="_blank" rel="noreferrer">Fuente</a></div> : null}</td>
+              <td className={TD}><b className="text-[#0F2C59]">{a.nombre}</b>{a.fuente_url ? <div className="text-xs"><a href={a.fuente_url} className="font-medium text-[#2563EB] hover:underline" target="_blank" rel="noreferrer">Fuente</a></div> : null}</td>
               <td className={TD}>{a.tipo_actor}</td>
               <td className={TD}>{a.linea || "—"}</td>
               <td className={TD}>{a.prioridad}</td>
@@ -76,8 +76,8 @@ export default function Aliados({ searchParams }: { searchParams: { ok?: string 
           <thead><tr><th className={TH}>Empresa</th><th className={TH}>Verificación</th><th className={TH}>Registro</th></tr></thead>
           <tbody>{empresas.length ? empresas.map((e) => (
             <tr key={e.id}>
-              <td className={`${TD} font-medium`}>{e.nombre}</td>
-              <td className={TD}>{e.origen === "Empresa verificada" ? "✓ Verificada" : "Por verificar"}</td>
+              <td className={`${TD} font-semibold text-[#0F2C59]`}>{e.nombre}</td>
+              <td className={TD}>{e.origen === "Empresa verificada" ? <span className="inline-flex rounded-full bg-[#D1FAE5] px-2.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.03em] text-[#065F46]">✓ Verificada</span> : <span className="inline-flex rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.03em] text-[#92400E]">Por verificar</span>}</td>
               <td className={TD}>
                 <form action={updateEmpresaVinculoAction} className="grid gap-2 md:grid-cols-[1fr_1fr_auto] md:items-start">
                   <input type="hidden" name="user_id" value={e.id} />
@@ -88,7 +88,7 @@ export default function Aliados({ searchParams }: { searchParams: { ok?: string 
                   <div className="col-span-full flex flex-wrap gap-x-3 gap-y-1 text-xs">
                     {LINEAS.map((l) => (
                       <label key={l} className="flex items-center gap-1">
-                        <input type="checkbox" name="lineas" value={l} defaultChecked={e.linea.split("; ").includes(l)} />{l}
+                        <input type="checkbox" name="lineas" value={l} defaultChecked={e.linea.split("; ").includes(l)} className="accent-[#0F2C59]" />{l}
                       </label>
                     ))}
                   </div>

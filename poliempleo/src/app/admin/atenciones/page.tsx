@@ -28,7 +28,7 @@ export default function Atenciones({ searchParams }: { searchParams: { ok?: stri
             <Field label="Estudiantes"><Input name="estudiantes" type="number" min={0} defaultValue={0} /></Field>
             <Field label="Horas"><Input name="horas" type="number" min={0} defaultValue={0} /></Field>
             <Field label="Resultado"><Input name="resultado" /></Field>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="escalable" /> Caso escalable (proyecto, práctica o convenio)</label>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="escalable" className="size-4 accent-[#0F2C59]" /> Caso escalable (proyecto, práctica o convenio)</label>
             <div className="md:col-span-4"><Button type="submit">Registrar caso</Button></div>
           </form>
         </CardBody>
@@ -40,9 +40,9 @@ export default function Atenciones({ searchParams }: { searchParams: { ok?: stri
           <thead><tr><th className={TH}>Solicitante</th><th className={TH}>Línea y reto</th><th className={TH}>Recepción</th><th className={TH}>Seguimiento</th></tr></thead>
           <tbody>{flujo.casos.length ? flujo.casos.map((c) => (
             <tr key={c.id}>
-              <td className={`${TD} font-medium`}>{c.solicitante}<div className="text-xs font-normal text-muted-foreground">{c.tipo}{c.escalable ? " · escalable" : ""}</div></td>
-              <td className={TD}>{c.linea || "—"}<div className="text-xs text-muted-foreground">{c.reto || "Sin reto asociado"}</div></td>
-              <td className={`${TD} text-xs`}>{c.fecha_recepcion}{c.fecha_cierre ? <div>Cierre {c.fecha_cierre}</div> : null}</td>
+              <td className={`${TD} font-semibold text-[#0F2C59]`}>{c.solicitante}<div className="text-xs font-normal text-[#6B7280]">{c.tipo}{c.escalable ? " · escalable" : ""}</div></td>
+              <td className={TD}>{c.linea || "—"}<div className="text-xs text-[#6B7280]">{c.reto || "Sin reto asociado"}</div></td>
+              <td className={`${TD} font-mono text-xs text-[#6B7280]`}>{c.fecha_recepcion}{c.fecha_cierre ? <div>Cierre {c.fecha_cierre}</div> : null}</td>
               <td className={TD}>
                 <form action={updateAtencionAction} className="grid grid-cols-2 gap-2 md:grid-cols-[1.1fr_0.7fr_0.6fr_1.4fr_auto] md:items-center">
                   <input type="hidden" name="id" value={c.id} />
@@ -52,7 +52,7 @@ export default function Atenciones({ searchParams }: { searchParams: { ok?: stri
                   <Input name="evidencia_url" defaultValue={c.evidencia_url} placeholder="Enlace de evidencia" className="h-8 text-xs" />
                   <SubmitButton size="sm" variant="ghost">Guardar</SubmitButton>
                   <Input name="resultado" defaultValue={c.resultado} placeholder="Resultado o recomendación" className="col-span-2 h-8 text-xs md:col-span-4" />
-                  <label className="col-span-2 flex items-center gap-1 text-xs"><input type="checkbox" name="escalable" defaultChecked={c.escalable} /> Escalable</label>
+                  <label className="col-span-2 flex items-center gap-1 text-xs"><input type="checkbox" name="escalable" defaultChecked={c.escalable} className="accent-[#0F2C59]" /> Escalable</label>
                 </form>
               </td>
             </tr>
