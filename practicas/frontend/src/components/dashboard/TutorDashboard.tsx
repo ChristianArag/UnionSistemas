@@ -145,7 +145,7 @@ function LoadingState() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-3 py-20 text-slate-500">
       <span
-        className="inline-block h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#0F2C59]"
+        className="inline-block h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#145962]"
         aria-hidden
       />
       <p className="text-sm font-medium">Cargando informes…</p>
@@ -373,7 +373,7 @@ function FormsTable({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por cédula, nombre, carrera..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-1 pl-7 pr-2.5 text-xs text-slate-800 shadow-xs focus:border-[#0F2C59] focus:outline-none focus:ring-1 focus:ring-[#0F2C59]"
+            className="w-full rounded-lg border border-slate-300 bg-white py-1 pl-7 pr-2.5 text-xs text-slate-800 shadow-xs focus:border-[#145962] focus:outline-none focus:ring-1 focus:ring-[#145962]"
           />
           <Icon.Search
             size={14}
@@ -386,7 +386,7 @@ function FormsTable({
       <div className="max-h-[360px] overflow-y-auto overflow-x-auto custom-scrollbar">
         <table className="w-full border-collapse text-left text-xs font-sans">
           <thead>
-            <tr className="bg-[#0F2C59] text-white sticky top-0 z-10 shadow-sm">
+            <tr className="bg-[#145962] text-white sticky top-0 z-10 shadow-sm">
               <th
                 onClick={() => handleSort("cedula")}
                 className="cursor-pointer select-none border border-slate-400/30 px-3 py-2.5 font-bold tracking-wider hover:bg-[#163B72]"
@@ -572,7 +572,7 @@ function FormsTable({
                       <button
                         type="button"
                         onClick={(e) => { e.stopPropagation(); onSelect(form); }}
-                        className="rounded-lg bg-[#0F2C59] px-3 py-1.5 text-[10px] font-semibold text-white shadow-xs transition hover:bg-[#1A3E75] focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/40 cursor-pointer"
+                        className="rounded-lg bg-[#145962] px-3 py-1.5 text-[10px] font-semibold text-white shadow-xs transition hover:bg-[#1B727E] focus:outline-none focus:ring-2 focus:ring-[#145962]/40 cursor-pointer"
                       >
                         Ver Informe
                       </button>
@@ -761,7 +761,7 @@ export function FormEvaluateView({
             type="button"
             disabled={saveBusy}
             onClick={handleSave}
-            className="rounded-lg border border-[#0F2C59] bg-[#0F2C59] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#1A3E75] disabled:opacity-50"
+            className="rounded-lg border border-[#145962] bg-[#145962] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#1B727E] disabled:opacity-50"
             title="Guardar los cambios en la nube — el estudiante podrá verlos al abrir su formulario"
           >
             {saveBusy ? (

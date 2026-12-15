@@ -135,7 +135,7 @@ export function FormPreviewView({
           <div className="absolute inset-0 flex min-h-0 flex-col">
             {loading ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-3 py-20 text-slate-500">
-                <span className="inline-block h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#0F2C59]" />
+                <span className="inline-block h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#145962]" />
                 <p className="text-sm font-medium">Cargando visualizador…</p>
               </div>
             ) : error || !config ? (

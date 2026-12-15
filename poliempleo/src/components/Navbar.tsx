@@ -7,7 +7,7 @@ import { logoutAction } from "@/app/actions";
 import { FotoPerfil } from "@/components/explore/FotoPerfil";
 import { UserMenu } from "./UserMenu";
 import { SearchBar } from "./SearchBar";
-import { Avatar, LinkButton } from "./ui";
+import { LinkButton } from "./ui";
 
 const PRACTICAS_URL = process.env.NEXT_PUBLIC_PRACTICAS_URL || "http://localhost:3002";
 
@@ -89,7 +89,7 @@ export function Logo() {
           <path d="M8 7.5l3 8.5M16 7.5l-3 8.5M8.5 6h7" />
         </svg>
       </span>
-      <span className="text-[18px]">poli<span className="text-teal-300">Empleo</span></span>
+      <span className="text-[0.98rem] font-bold tracking-[0.4px]">poli<span className="text-teal-200">Empleo</span></span>
     </Link>
   );
 }
@@ -105,16 +105,22 @@ export function Navbar() {
   const foto = user?.role === "student" ? getStudent(user.id)?.foto ?? "" : "";
   const trigger: ReactNode = user?.role === "student"
     ? <FotoPerfil foto={foto} alt={user.name} className="size-9 rounded-full object-cover" />
-    : <Avatar name={user?.name ?? ""} />;
+    : <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-teal-500/20 text-xs font-semibold text-teal-200 ring-1 ring-teal-400/30">{iniciales(user?.name ?? "")}</span>;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0a1a26]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0a1a26]/95 shadow-[0_2px_8px_rgba(0,0,0,0.22)] backdrop-blur">
+      <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5">
         <Logo />
-        <nav className="flex flex-wrap items-center gap-1 text-sm">
+        <nav className="flex flex-wrap items-center gap-1 text-[0.85rem]">
           {!user && links.map((l) => (
             <Link key={l.href + l.label} href={l.href} className="rounded-md px-2.5 py-1.5 font-medium text-slate-300 hover:bg-white/10 hover:text-white">{l.label}</Link>
           ))}
+          <Link
+            href="/admin-acceso"
+            className="rounded-md px-2.5 py-1.5 font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+          >
+            Observatorio
+          </Link>
           <a
             href={PRACTICAS_URL}
             target="_blank"

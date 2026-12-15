@@ -325,7 +325,7 @@ export function DiasFestivosTab({ isActive }: DiasFestivosTabProps) {
           {/* Controles de Selección de Fecha (Mes y Año) ubicados DIRECTAMENTE encima del calendario */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-3">
             <div className="flex items-center gap-2">
-              <span className="text-base font-extrabold text-[#0F2C59]">
+              <span className="text-base font-extrabold text-[#145962]">
                 {MONTH_NAMES[month]} {year}
               </span>
             </div>
@@ -347,7 +347,7 @@ export function DiasFestivosTab({ isActive }: DiasFestivosTabProps) {
                 >
                   <Icon.ChevronLeft size={13} />
                 </button>
-                <span className="px-3 py-1.5 text-xs font-bold text-[#0F2C59] bg-slate-50 min-w-[100px] text-center">
+                <span className="px-3 py-1.5 text-xs font-bold text-[#145962] bg-slate-50 min-w-[100px] text-center">
                   {MONTH_NAMES[month]}
                 </span>
                 <button
@@ -364,7 +364,7 @@ export function DiasFestivosTab({ isActive }: DiasFestivosTabProps) {
               <select
                 value={year}
                 onChange={(e) => setCurrentDate(new Date(parseInt(e.target.value), month, 1))}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-[#0F2C59] outline-none cursor-pointer shadow-xs"
+                className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-[#145962] outline-none cursor-pointer shadow-xs"
               >
                 {Array.from({ length: 7 }, (_, i) => 2024 + i).map((y) => (
                   <option key={y} value={y}>
@@ -390,7 +390,7 @@ export function DiasFestivosTab({ isActive }: DiasFestivosTabProps) {
           {/* Celdas del Calendario */}
           {loading ? (
             <div className="p-16 text-center text-xs text-slate-500 font-medium flex flex-col items-center gap-2">
-              <span className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-slate-200 border-t-[#0F2C59]" />
+              <span className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-slate-200 border-t-[#145962]" />
               <span>Cargando calendario...</span>
             </div>
           ) : (
@@ -411,7 +411,7 @@ export function DiasFestivosTab({ isActive }: DiasFestivosTabProps) {
                         ? "border-amber-300 bg-amber-50/80 hover:bg-amber-100/90 shadow-sm"
                         : isToday
                         ? "border-blue-400 bg-blue-50/70 hover:bg-blue-100/80"
-                        : "border-slate-200 bg-white hover:border-[#0F2C59] hover:bg-sky-50/50"
+                        : "border-slate-200 bg-white hover:border-[#145962] hover:bg-sky-50/50"
                     }`}
                   >
                     {/* Encabezado Celda (Número de Día) */}
@@ -419,7 +419,7 @@ export function DiasFestivosTab({ isActive }: DiasFestivosTabProps) {
                       <span
                         className={`text-xs font-bold ${
                           isToday
-                            ? "flex h-5 w-5 items-center justify-center rounded-full bg-[#0F2C59] text-white"
+                            ? "flex h-5 w-5 items-center justify-center rounded-full bg-[#145962] text-white"
                             : isHoliday
                             ? "text-amber-900"
                             : "text-slate-700"
@@ -572,7 +572,7 @@ export function DiasFestivosTab({ isActive }: DiasFestivosTabProps) {
                     value={modalTitle}
                     onChange={(e) => setModalTitle(e.target.value)}
                     placeholder="Ej. Año Nuevo, Viernes Santo, Fundación de Quito..."
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-900 shadow-sm focus:border-[#0F2C59] focus:outline-none focus:ring-1 focus:ring-[#0F2C59]"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-900 shadow-sm focus:border-[#145962] focus:outline-none focus:ring-1 focus:ring-[#145962]"
                   />
                 </div>
               )}
@@ -601,7 +601,7 @@ export function DiasFestivosTab({ isActive }: DiasFestivosTabProps) {
                 type="button"
                 onClick={handleSaveHoliday}
                 disabled={saving}
-                className="px-4 py-2 rounded-xl bg-[#0F2C59] hover:bg-[#1A3E75] text-white text-xs font-semibold transition shadow-sm cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#145962] hover:bg-[#1B727E] text-white text-xs font-semibold transition shadow-sm cursor-pointer"
               >
                 {saving ? "Guardando..." : "Guardar"}
               </button>

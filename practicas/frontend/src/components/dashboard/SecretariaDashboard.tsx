@@ -488,7 +488,7 @@ export function SecretariaDashboard({ isActive = true }: SecretariaDashboardProp
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por cédula, nombre, carrera..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-800 shadow-sm focus:border-[#0F2C59] focus:outline-none focus:ring-1 focus:ring-[#0F2C59]"
+            className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-800 shadow-sm focus:border-[#145962] focus:outline-none focus:ring-1 focus:ring-[#145962]"
           />
           <Icon.Search
             size={14}
@@ -505,7 +505,7 @@ export function SecretariaDashboard({ isActive = true }: SecretariaDashboardProp
 
       {isLoading ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-3 py-20 text-slate-500">
-          <span className="inline-block h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#0F2C59]" />
+          <span className="inline-block h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#145962]" />
           <p className="text-sm font-medium">Cargando trámites en la grilla…</p>
         </div>
       ) : isError ? (
@@ -522,7 +522,7 @@ export function SecretariaDashboard({ isActive = true }: SecretariaDashboardProp
         <div className="max-h-[calc(100vh-230px)] min-h-[350px] overflow-y-auto overflow-x-auto rounded-lg border border-slate-300 shadow-sm custom-scrollbar">
           <table className="w-full border-collapse text-left text-xs font-sans">
             <thead>
-              <tr className="bg-[#0F2C59] text-white sticky top-0 z-10 shadow-sm">
+              <tr className="bg-[#145962] text-white sticky top-0 z-10 shadow-sm">
                 <th className="border border-slate-400/30 px-3 py-2.5 font-bold tracking-wider text-center">
                   <ColumnLabel name="Acciones" />
                 </th>

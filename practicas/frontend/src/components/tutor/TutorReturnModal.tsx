@@ -97,7 +97,7 @@ export function TutorReturnModal({
           disabled={busy}
           onChange={(e) => setComentario(e.target.value)}
           placeholder="Ej.: Complete el horario semanal y verifique el total de horas…"
-          className="mt-1.5 w-full resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#0F2C59] focus:ring-2 focus:ring-[#0F2C59]/20 disabled:opacity-60"
+          className="mt-1.5 w-full resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#145962] focus:ring-2 focus:ring-[#145962]/20 disabled:opacity-60"
         />
         {error && (
           <p className="mt-2 text-xs font-medium text-red-600">{error}</p>

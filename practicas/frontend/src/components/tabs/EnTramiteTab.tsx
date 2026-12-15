@@ -161,7 +161,7 @@ export function EnTramiteTab({
             fontSize: "0.85rem",
             padding: "8px 16px",
             borderRadius: "10px",
-            background: "linear-gradient(135deg, #0F2C59, #1A3E75)",
+            background: "linear-gradient(135deg, #145962, #1B727E)",
             color: "white",
             border: "none",
             cursor: "pointer",
@@ -201,7 +201,7 @@ export function EnTramiteTab({
               {/* Card 1: Prácticas Laborales */}
               <div className="flex flex-col justify-between pr-0 md:pr-4">
                 <div className="flex items-center gap-3.5 mb-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0F2C59] text-xl shadow-2xs">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#145962] text-xl shadow-2xs">
                     <Icon.Briefcase size={22} />
                   </div>
                   <div>

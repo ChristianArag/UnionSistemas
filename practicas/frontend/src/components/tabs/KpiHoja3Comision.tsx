@@ -79,7 +79,7 @@ interface KpiHoja3ComisionProps {
   onExportMatrix: () => void;
 }
 
-const DONUT_COLORS = ["#1D4ED8", "#94A3B8"];
+const DONUT_COLORS = ["#0E434B", "#94A3B8"];
 
 function SkeletonRow() {
   return (

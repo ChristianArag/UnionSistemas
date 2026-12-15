@@ -110,7 +110,7 @@ export default function HomePage() {
           alignItems: "center",
           justifyContent: "center",
           height: "100vh",
-          background: "linear-gradient(135deg, #0F2C59, #1A3E75)",
+          background: "linear-gradient(135deg, #145962, #1B727E)",
           color: "white",
           fontFamily: "Inter, sans-serif",
           gap: 12,

@@ -6,10 +6,12 @@
    ------------------------------------------------------------------ */
 :root {
   --theme-color: #145962;
-  --theme-color-hover: rgba(20, 89, 98, 0.9);
-  --brand: #355872;
+  --theme-color-light: #1B727E;
+  --theme-color-dark: #0E434B;
+  --theme-color-hover: #1B727E;
+  --brand: #145962;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #1F2937;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -34,8 +36,8 @@
 }
 
 @theme inline {
-  --font-sans: "Google Sans", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
   --font-serif: "Times New Roman", Times, serif;
   --font-garamond: "EB Garamond", Garamond, "Times New Roman", serif;
   --color-background: var(--background);
@@ -72,11 +74,17 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  * { border-color: var(--color-border); scrollbar-color: #145962 #f1f5f9; scrollbar-width: thin; }
+  body { background: #F0F2F5; color: #1F2937; font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
   button, [role="button"] { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 }
+
+/* Scrollbar estandarizado — Azul Petróleo */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #145962; border-radius: 4px; transition: background 0.2s; }
+::-webkit-scrollbar-thumb:hover { background: #0E434B; }
 
 /* Harvard CV sheet (preview, print and public view) */
 .harvard { font-family: var(--font-garamond); color: #111; font-size: 14px; line-height: 1.3; }

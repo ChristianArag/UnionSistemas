@@ -757,7 +757,7 @@ export function ConsultarEstudiantesTab({ isActive }: ConsultarEstudiantesTabPro
             <button
               type="button"
               onClick={() => setSelectedStudentId(null)}
-              className="text-xs font-semibold text-[#0F2C59] hover:underline mb-1 inline-flex items-center gap-1.5 cursor-pointer"
+              className="text-xs font-semibold text-[#145962] hover:underline mb-1 inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Icon.ArrowLeft size={13} /> Volver al Listado
             </button>
@@ -808,7 +808,7 @@ export function ConsultarEstudiantesTab({ isActive }: ConsultarEstudiantesTabPro
             <div className="overflow-x-auto rounded-lg border border-slate-300 shadow-sm custom-scrollbar">
               <table className="w-full border-collapse text-left text-xs font-sans">
                 <thead>
-                  <tr className="bg-[#0F2C59] text-white">
+                  <tr className="bg-[#145962] text-white">
                     <th className="border border-slate-400/30 px-3 py-2.5 font-bold tracking-wider text-center">
                       <ColumnLabel name="N°" fullName="Número" />
                     </th>
@@ -1081,7 +1081,7 @@ export function ConsultarEstudiantesTab({ isActive }: ConsultarEstudiantesTabPro
           placeholder="Buscar por cédula, nombre, carrera..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-800 shadow-sm focus:border-[#0F2C59] focus:outline-none focus:ring-1 focus:ring-[#0F2C59]"
+          className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-800 shadow-sm focus:border-[#145962] focus:outline-none focus:ring-1 focus:ring-[#145962]"
         />
         <Icon.Search
           size={14}
@@ -1140,7 +1140,7 @@ export function ConsultarEstudiantesTab({ isActive }: ConsultarEstudiantesTabPro
           <div className="max-h-[calc(100vh-250px)] min-h-[350px] overflow-y-auto overflow-x-auto rounded-lg border border-slate-300 shadow-sm custom-scrollbar" id="students-consult-list">
             <table className="w-full border-collapse text-left text-xs font-sans">
               <thead>
-                <tr className="bg-[#0F2C59] text-white sticky top-0 z-10 shadow-sm">
+                <tr className="bg-[#145962] text-white sticky top-0 z-10 shadow-sm">
                   <th className="border border-slate-400/30 px-3 py-2.5 font-bold tracking-wider text-center">
                     <ColumnLabel name="Acciones" />
                   </th>

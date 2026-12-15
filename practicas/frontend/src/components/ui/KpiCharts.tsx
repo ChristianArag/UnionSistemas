@@ -9,25 +9,25 @@ export interface ChartDataItem {
 }
 
 const COLOR_PALETTES: Record<string, string[]> = {
-  listEmpresas: ["#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#BFDBFE"],
+  listEmpresas: ["#145962", "#1B727E", "#2B909D", "#5BB3BE", "#B5D8DC"],
   listTutores: ["#7C3AED", "#8B5CF6", "#A78BFA", "#C4B5FD", "#DDD6FE"],
-  listTipos: ["#059669", "#2563EB", "#D97706", "#DC2626"],
+  listTipos: ["#059669", "#145962", "#D97706", "#DC2626"],
   listGestion: ["#D97706", "#EC4899", "#8B5CF6"],
   listCarrera: ["#0D9488", "#0284C7", "#6366F1", "#F59E0B", "#10B981"],
   listPagadas: ["#E11D48", "#10B981", "#64748B"],
   listConval: ["#0891B2", "#64748B", "#F59E0B"],
   listEstado: ["#10B981", "#F59E0B", "#6366F1", "#EF4444"],
   listTipoConval: ["#0284C7", "#0D9488", "#8B5CF6", "#D97706"],
-  listConvenio: ["#2563EB", "#059669", "#D97706", "#DC2626", "#7C3AED"],
+  listConvenio: ["#145962", "#059669", "#D97706", "#DC2626", "#7C3AED"],
   listOrigen: ["#4F46E5", "#0891B2", "#059669"],
-  listFormalizacion: ["#1D4ED8", "#94A3B8"],
-  listCobertura: ["#2563EB", "#F59E0B"],
+  listFormalizacion: ["#0E434B", "#94A3B8"],
+  listCobertura: ["#145962", "#F59E0B"],
   listSostenibilidad: ["#4F46E5", "#CBD5E1"],
   listTechStack: ["#0D9488", "#14B8A6", "#2DD4BF", "#5EEAD4", "#99F6E4"],
   listEficacia: ["#059669", "#94A3B8"],
   listEficiencia: ["#D97706", "#FDE68A"],
-  listPartners: ["#1E3A8A", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD"],
-  default: ["#2563EB", "#059669", "#D97706", "#DC2626", "#7C3AED", "#0891B2", "#EC4899"],
+  listPartners: ["#0E434B", "#145962", "#1B727E", "#2B909D", "#5BB3BE"],
+  default: ["#145962", "#059669", "#D97706", "#DC2626", "#7C3AED", "#0891B2", "#EC4899"],
 };
 
 // ─── Componente de Gráfico de Pastel / Dona (Pie Chart SVG interactivo) ──────
@@ -83,7 +83,7 @@ export function PieChart({ data }: { data: { label: string; value: number; color
 // ─── Componente de Gráfico de Barras Verticales ──────────────────────────────
 function VerticalBarChart({
   data,
-  barColor = "#2563EB",
+  barColor = "#145962",
 }: {
   data: { label: string; value: number; pct: number }[];
   barColor?: string;
@@ -210,7 +210,7 @@ export function KpiChartVisual({
     pct: item.pct,
   }));
 
-  const mainBarColor = palette[0] || "#2563EB";
+  const mainBarColor = palette[0] || "#145962";
 
   return (
     <div className="p-3 bg-slate-50/70 border border-slate-200 rounded-xl my-2">

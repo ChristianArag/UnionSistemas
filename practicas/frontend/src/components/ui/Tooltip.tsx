@@ -21,12 +21,12 @@ function TooltipBubble({
       id={id}
       role="tooltip"
       style={{ top, left }}
-      className="pointer-events-none fixed z-[300] max-w-[min(90vw,22rem)] -translate-x-1/2 rounded-md bg-[#0F2C59] px-2.5 py-1.5 text-center text-[11px] font-semibold leading-snug tracking-wide text-white shadow-lg"
+      className="pointer-events-none fixed z-[300] max-w-[min(90vw,22rem)] -translate-x-1/2 rounded-md bg-[#145962] px-2.5 py-1.5 text-center text-[11px] font-semibold leading-snug tracking-wide text-white shadow-lg"
     >
       {content}
       <span
         aria-hidden
-        className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#0F2C59]"
+        className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#145962]"
       />
     </div>
   );

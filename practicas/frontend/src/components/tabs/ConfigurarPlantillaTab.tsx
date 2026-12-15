@@ -345,7 +345,7 @@ export function ConfigurarPlantillaTab({ isActive }: ConfigurarPlantillaTabProps
                     padding: "8px 10px",
                     borderRadius: 6,
                     border: "none",
-                    backgroundColor: config.activa ? "#E2E8F0" : "#0F2C59",
+                    backgroundColor: config.activa ? "#E2E8F0" : "#145962",
                     color: config.activa ? "#94A3B8" : "white",
                     fontSize: "0.8rem",
                     fontWeight: 600,

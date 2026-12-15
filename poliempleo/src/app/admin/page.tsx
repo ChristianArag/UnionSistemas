@@ -10,7 +10,11 @@ export default function AdminHome() {
   const pct = kpis.students ? Math.round((kpis.epn / kpis.students) * 100) : 0;
   return (
     <>
-      <PageHeader title="Panel de administración" description="Indicadores de la bolsa de empleo y demanda de habilidades." />
+      <PageHeader
+        title="Panel de administración"
+        description="Indicadores de la bolsa de empleo y demanda de habilidades."
+        action={<LinkButton href="/admin-acceso" size="sm">Ver Observatorio Integrado →</LinkButton>}
+      />
       {kpis.pendingCompanies ? (
         <div className="mb-6"><Alert variant="theme" title={`${kpis.pendingCompanies} empresa${kpis.pendingCompanies > 1 ? "s" : ""} pendiente${kpis.pendingCompanies > 1 ? "s" : ""} de verificación`}
           action={<LinkButton href="/admin/usuarios?rol=company" size="sm">Revisar</LinkButton>}>Verifica el RUC antes de mostrar el sello en sus vacantes.</Alert></div>

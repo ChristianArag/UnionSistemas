@@ -370,7 +370,7 @@ export function KpiTab({ isActive = true }: KpiTabProps) {
                 placeholder="Buscar por cédula, nombre, carrera..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-800 shadow-sm focus:border-[#0F2C59] focus:outline-none focus:ring-1 focus:ring-[#0F2C59]"
+                className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-800 shadow-sm focus:border-[#145962] focus:outline-none focus:ring-1 focus:ring-[#145962]"
               />
               <Icon.Search
                 className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400"

@@ -12,10 +12,11 @@
    DESIGN TOKENS — EPN Informes Laborales
    ========================================================= */
 :root {
-  /* App shell palette */
-  --primary:         #0F2C59;
-  --primary-light:   #1A3E75;
-  --primary-dark:    #0a1f40;
+  /* App shell palette — Azul Petróleo estandarizado (UnionSistemas) */
+  --primary:         #145962;
+  --primary-light:   #1B727E;
+  --primary-dark:    #0a1a26;
+  --header-bg:       #0a1a26;
   --accent:          #DAC0A3;
   --accent-hover:    #C5A880;
 
@@ -60,46 +61,46 @@ body {
   overflow: hidden;
 }
 
-/* Custom scrollbar — Azul Institucional EPN */
+/* Custom scrollbar — Azul Petróleo estandarizado */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
-::-webkit-scrollbar-thumb { background: #2563eb; border-radius: 4px; transition: background 0.2s; }
-::-webkit-scrollbar-thumb:hover { background: #1d4ed8; }
+::-webkit-scrollbar-thumb { background: #145962; border-radius: 4px; transition: background 0.2s; }
+::-webkit-scrollbar-thumb:hover { background: #0E434B; }
 /* Firefox */
-* { scrollbar-color: #2563eb #f1f5f9; scrollbar-width: thin; }
+* { scrollbar-color: #145962 #f1f5f9; scrollbar-width: thin; }
 
 /* Clase específica para la grilla del formulario */
 .scrollbar-blue::-webkit-scrollbar { width: 8px; height: 8px; }
-.scrollbar-blue::-webkit-scrollbar-track { background: #eff6ff; border-radius: 4px; }
-.scrollbar-blue::-webkit-scrollbar-thumb { background: #2563eb; border-radius: 6px; border: 1px solid #bfdbfe; }
-.scrollbar-blue::-webkit-scrollbar-thumb:hover { background: #1d4ed8; }
+.scrollbar-blue::-webkit-scrollbar-track { background: #E6F2F3; border-radius: 4px; }
+.scrollbar-blue::-webkit-scrollbar-thumb { background: #145962; border-radius: 6px; border: 1px solid #B5D8DC; }
+.scrollbar-blue::-webkit-scrollbar-thumb:hover { background: #0E434B; }
 
-/* ── Scrollbar azul institucional destacado — Dashboard Tutor ── */
+/* ── Scrollbar azul petróleo destacado — Dashboard Tutor ── */
 .custom-scrollbar::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #e0eaff;
+  background: #E6F2F3;
   border-radius: 8px;
   margin: 2px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(180deg, #1B727E 0%, #145962 100%);
   border-radius: 8px;
-  border: 2px solid #e0eaff;
-  box-shadow: 0 1px 4px rgba(37,99,235,0.35);
+  border: 2px solid #E6F2F3;
+  box-shadow: 0 1px 4px rgba(20, 89, 98, 0.35);
   transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
-  box-shadow: 0 2px 8px rgba(37,99,235,0.55);
+  background: linear-gradient(180deg, #145962 0%, #0E434B 100%);
+  box-shadow: 0 2px 8px rgba(20, 89, 98, 0.55);
 }
 .custom-scrollbar::-webkit-scrollbar-corner {
-  background: #e0eaff;
+  background: #E6F2F3;
 }
 /* Firefox */
-.custom-scrollbar { scrollbar-color: #2563eb #e0eaff; scrollbar-width: thin; }
+.custom-scrollbar { scrollbar-color: #145962 #E6F2F3; scrollbar-width: thin; }
 
 /* =========================================================
    UTILITY HELPERS
@@ -118,7 +119,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
-.badge-info    { background: #E0F2FE; color: #0369A1; }
+.badge-info    { background: #E6F2F3; color: #0E434B; }
 .badge-success { background: #D1FAE5; color: #065F46; }
 .badge-warning { background: #FEF3C7; color: #92400E; }
 .badge-danger  { background: #FEE2E2; color: #991B1B; }
@@ -207,7 +208,7 @@ body {
 .input-group textarea:focus,
 .input-group select:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(15,44,89,0.1);
+  box-shadow: 0 0 0 3px rgba(20, 89, 98, 0.14);
 }
 
 .input-group textarea { min-height: 80px; resize: vertical; }
@@ -332,7 +333,7 @@ body {
 
 .login-form-input:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(20, 89, 98, 0.55);
 }
 
 .login-forgot-link {
@@ -358,7 +359,7 @@ body {
 }
 
 .login-btn-blue {
-  background: linear-gradient(180deg, #1e90ff 0%, #0066cc 100%);
+  background: linear-gradient(180deg, #1B727E 0%, #145962 100%);
   color: white;
   border: none;
   border-radius: 20px; /* Pill shape */
@@ -377,8 +378,8 @@ body {
 
 .login-btn-blue:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(30, 144, 255, 0.4);
-  background: linear-gradient(180deg, #3399ff 0%, #0073e6 100%);
+  box-shadow: 0 6px 14px rgba(20, 89, 98, 0.45);
+  background: linear-gradient(180deg, #218694 0%, #145962 100%);
 }
 
 .login-btn-blue:active:not(:disabled) {
@@ -436,7 +437,7 @@ body {
    APP SHELL — HEADER
    ========================================================= */
 .app-header {
-  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+  background: linear-gradient(90deg, #0a1a26 0%, #0f2533 100%);
   color: white;
   height: 64px;
   display: flex;
@@ -558,7 +559,7 @@ body {
 .menu-item:hover { background: #F3F4F6; color: var(--text-main); }
 
 .menu-item.active {
-  background: #EEF2F8;
+  background: #E6F2F3;
   color: var(--primary);
   font-weight: 600;
 }
@@ -648,29 +649,29 @@ body {
   padding-bottom: 12px;
 }
 
-/* Vista de lista del tutor: habilita scroll vertical con scrollbar azul institucional */
+/* Vista de lista del tutor: habilita scroll vertical con scrollbar azul petróleo */
 .tab-panel.tutor-list-panel.active {
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: #2563eb #dbeafe;
+  scrollbar-color: #145962 #E6F2F3;
 }
 .tab-panel.tutor-list-panel.active::-webkit-scrollbar {
   width: 10px;
 }
 .tab-panel.tutor-list-panel.active::-webkit-scrollbar-track {
-  background: #dbeafe;
+  background: #E6F2F3;
   border-radius: 8px;
 }
 .tab-panel.tutor-list-panel.active::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(180deg, #1B727E 0%, #145962 100%);
   border-radius: 8px;
-  border: 2px solid #dbeafe;
-  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.4);
+  border: 2px solid #E6F2F3;
+  box-shadow: 0 1px 4px rgba(20, 89, 98, 0.4);
 }
 .tab-panel.tutor-list-panel.active::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.6);
+  background: linear-gradient(180deg, #145962 0%, #0E434B 100%);
+  box-shadow: 0 2px 8px rgba(20, 89, 98, 0.6);
 }
 
 @keyframes fadeSlideIn {
@@ -945,7 +946,7 @@ body {
 }
 
 .search-bar:focus-within {
-  box-shadow: 0 0 0 3px rgba(15,44,89,0.1);
+  box-shadow: 0 0 0 3px rgba(20, 89, 98, 0.14);
   border-color: var(--primary);
 }
 
@@ -1158,7 +1159,7 @@ body {
 
 .tutor-stat-card:hover {
   border-color: var(--primary-light);
-  box-shadow: 0 2px 8px rgba(15, 44, 89, 0.1);
+  box-shadow: 0 2px 8px rgba(20, 89, 98, 0.14);
 }
 
 .tutor-stat-card.active {
@@ -1170,7 +1171,7 @@ body {
 .tutor-stat-card.active .tutor-stat-number,
 .tutor-stat-card.active .tutor-stat-label { color: white; }
 
-.tutor-stat-card.stat-pending.active { background: linear-gradient(135deg, #2563EB, #3B82F6); border-color: #2563EB; }
+.tutor-stat-card.stat-pending.active { background: linear-gradient(135deg, #145962, #1B727E); border-color: #145962; }
 .tutor-stat-card.stat-approved.active { background: linear-gradient(135deg, #059669, #10B981); border-color: #059669; }
 .tutor-stat-card.stat-draft.active { background: linear-gradient(135deg, #D97706, #F59E0B); border-color: #D97706; }
 .tutor-stat-card.stat-rejected.active { background: linear-gradient(135deg, #DC2626, #EF4444); border-color: #DC2626; }
@@ -1274,7 +1275,7 @@ body {
 }
 
 .tutor-status-warning  { background: #FEF3C7; color: #92400E; }
-.tutor-status-info     { background: #DBEAFE; color: #1E40AF; }
+.tutor-status-info     { background: #E6F2F3; color: #0E434B; }
 .tutor-status-success  { background: #D1FAE5; color: #065F46; }
 .tutor-status-danger   { background: #FEE2E2; color: #991B1B; }
 
@@ -1464,7 +1465,7 @@ body {
 
 .tutor-comment-textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(15, 44, 89, 0.1);
+  box-shadow: 0 0 0 3px rgba(20, 89, 98, 0.14);
 }
 
 .tutor-comment-textarea:disabled {

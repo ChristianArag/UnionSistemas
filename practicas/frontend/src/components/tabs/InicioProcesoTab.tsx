@@ -76,7 +76,7 @@ function CartaFormalModal({
     >
       <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
         {/* Barra superior del modal */}
-        <div className="bg-[#0F2C59] px-6 py-3 flex items-center justify-between shrink-0">
+        <div className="bg-[#145962] px-6 py-3 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <Icon.FileText size={18} className="text-white" />
             <div>
@@ -106,7 +106,7 @@ function CartaFormalModal({
             style={{ maxWidth: "720px", fontFamily: "'Times New Roman', Times, serif" }}
           >
             {/* Encabezado con logo y datos institucionales */}
-            <div className="border-b-4 border-[#0F2C59] px-10 pt-8 pb-5">
+            <div className="border-b-4 border-[#145962] px-10 pt-8 pb-5">
               <div className="flex items-center gap-5">
                 <div className="shrink-0">
                   <Image
@@ -121,7 +121,7 @@ function CartaFormalModal({
                   <p className="text-[10px] text-slate-500 uppercase tracking-widest font-sans">
                     República del Ecuador
                   </p>
-                  <h1 className="text-[15px] font-bold text-[#0F2C59] leading-tight">
+                  <h1 className="text-[15px] font-bold text-[#145962] leading-tight">
                     ESCUELA POLITÉCNICA NACIONAL
                   </h1>
                   <p className="text-[11px] text-slate-600 font-sans">
@@ -195,8 +195,8 @@ function CartaFormalModal({
               </div>
 
               {/* Datos del Estudiante */}
-              <div className="rounded-lg border border-[#0F2C59]/20 overflow-hidden">
-                <div className="bg-[#0F2C59] px-4 py-2">
+              <div className="rounded-lg border border-[#145962]/20 overflow-hidden">
+                <div className="bg-[#145962] px-4 py-2">
                   <p className="text-white text-[11px] font-bold tracking-wider uppercase">
                     Datos del Estudiante
                   </p>
@@ -269,7 +269,7 @@ function CartaFormalModal({
             </div>
 
             {/* Pie de página */}
-            <div className="border-t-2 border-[#0F2C59]/20 bg-slate-50 px-10 py-3 text-center">
+            <div className="border-t-2 border-[#145962]/20 bg-slate-50 px-10 py-3 text-center">
               <p className="text-[9px] text-slate-400 font-sans tracking-wide">
                 ESCUELA POLITÉCNICA NACIONAL · Ladrón de Guevara E11-253 · Quito,
                 Ecuador · Tel: (02) 297-6300 · www.epn.edu.ec
@@ -452,7 +452,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
           {/* Recuadro flotante de correo con alto máximo restringido para que encaje en pantalla */}
           <div className="w-full max-w-4xl rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden flex flex-col max-h-[calc(100vh-6rem)]">
             {/* Encabezado del mensaje (Fijo) */}
-            <div className="bg-[#0F2C59] px-6 py-3.5 text-white flex items-center justify-between shrink-0">
+            <div className="bg-[#145962] px-6 py-3.5 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <Icon.Mail size={20} className="text-white" />
                 <div>
@@ -494,7 +494,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-16 font-bold text-slate-500 text-right shrink-0">Para:</span>
-                  <span className="font-semibold text-[#0F2C59] truncate">
+                  <span className="font-semibold text-[#145962] truncate">
                     {tutorEmail}, practicasfis@epn.edu.ec
                   </span>
                 </div>
@@ -519,7 +519,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                     onClick={() => handleTipoChange("LABORAL")}
                     className={`p-2.5 rounded-xl border text-left flex items-center gap-3 transition cursor-pointer ${
                       selectedTipo === "LABORAL"
-                        ? "border-[#0F2C59] bg-[#0F2C59]/5 ring-2 ring-[#0F2C59]/20 font-bold text-[#0F2C59]"
+                        ? "border-[#145962] bg-[#145962]/5 ring-2 ring-[#145962]/20 font-bold text-[#145962]"
                         : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
                     }`}
                   >
@@ -571,7 +571,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                       value={semestre}
                       onChange={(e) => setSemestre(e.target.value)}
                       placeholder="Ej: Octavo"
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59] transition"
+                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#145962]/30 focus:border-[#145962] transition"
                     />
                   </div>
                   <div className="flex flex-col gap-0.5">
@@ -583,7 +583,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                       value={celular}
                       onChange={(e) => setCelular(e.target.value)}
                       placeholder="0999 999 999"
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59] transition"
+                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#145962]/30 focus:border-[#145962] transition"
                     />
                   </div>
                   <div className="flex flex-col gap-0.5">
@@ -595,7 +595,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                       value={emailPersonal}
                       onChange={(e) => setEmailPersonal(e.target.value)}
                       placeholder="correo@gmail.com"
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59] transition"
+                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#145962]/30 focus:border-[#145962] transition"
                     />
                   </div>
                   <div className="flex flex-col gap-0.5">
@@ -617,7 +617,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                       type="date"
                       value={fechaInicio}
                       onChange={(e) => setFechaInicio(e.target.value)}
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59] transition"
+                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#145962]/30 focus:border-[#145962] transition"
                     />
                   </div>
                   <div className="flex flex-col gap-0.5">
@@ -628,7 +628,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                       type="date"
                       value={fechaFin}
                       onChange={(e) => setFechaFin(e.target.value)}
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/30 focus:border-[#0F2C59] transition"
+                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#145962]/30 focus:border-[#145962] transition"
                     />
                   </div>
                 </div>
@@ -648,7 +648,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                 {/* Barra de progreso minimalista */}
                 <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
                   <div 
-                    className="bg-[#0F2C59] h-full transition-all duration-300 ease-out" 
+                    className="bg-[#145962] h-full transition-all duration-300 ease-out" 
                     style={{ width: `${((empresaStep + 1) / empresaFields.length) * 100}%` }}
                   />
                 </div>
@@ -662,7 +662,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                     type={empresaFields[empresaStep].type} 
                     value={empresaFields[empresaStep].value} 
                     onChange={(e) => empresaFields[empresaStep].setter(e.target.value)} 
-                    className="w-full rounded-lg border-b-2 border-transparent bg-slate-50/50 px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#0F2C59] focus:bg-white transition-colors" 
+                    className="w-full rounded-lg border-b-2 border-transparent bg-slate-50/50 px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#145962] focus:bg-white transition-colors" 
                     placeholder={empresaFields[empresaStep].placeholder}
                   />
                 </div>
@@ -682,7 +682,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                     <button 
                       type="button" 
                       onClick={() => setEmpresaStep(Math.min(empresaFields.length - 1, empresaStep + 1))}
-                      className="text-xs px-4 py-1.5 rounded-lg bg-slate-100 text-[#0F2C59] font-bold hover:bg-[#0F2C59]/10 transition flex items-center gap-1.5"
+                      className="text-xs px-4 py-1.5 rounded-lg bg-slate-100 text-[#145962] font-bold hover:bg-[#145962]/10 transition flex items-center gap-1.5"
                     >
                       Siguiente <Icon.ChevronRight size={14} />
                     </button>
@@ -720,7 +720,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                     <button
                       type="button"
                       onClick={handleOpenCarta}
-                      className="rounded-xl border border-[#0F2C59] bg-white px-4 py-2.5 text-xs font-bold text-[#0F2C59] shadow-sm hover:bg-[#0F2C59]/5 transition flex items-center gap-2 cursor-pointer shrink-0"
+                      className="rounded-xl border border-[#145962] bg-white px-4 py-2.5 text-xs font-bold text-[#145962] shadow-sm hover:bg-[#145962]/5 transition flex items-center gap-2 cursor-pointer shrink-0"
                     >
                       <Icon.FileText size={14} /> Carta de solicitud
                     </button>
@@ -731,7 +731,7 @@ export function InicioProcesoTab({ isActive, onTabChange }: InicioProcesoTabProp
                       disabled={sending || !hasViewedCarta}
                       onClick={handleSendEmail}
                       title={!hasViewedCarta ? "Primero debe revisar la Carta de solicitud" : ""}
-                      className="rounded-xl bg-[#0F2C59] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#1A3E75] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#0F2C59] flex items-center gap-2 shrink-0"
+                      className="rounded-xl bg-[#145962] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#1B727E] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#145962] flex items-center gap-2 shrink-0"
                     >
                       {sending ? (
                         <>

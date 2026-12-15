@@ -291,7 +291,7 @@ export function ExcelCell({
             </div>
           ) : campo.path === "fase_1_registro_estudiante.informacion_practicas.asignaturas_mayor_utilidad" && asignaturasOptions && asignaturasOptions.length > 0 ? (
             <div className="flex items-center gap-1.5 border-b border-[#b0c4de] bg-[#e8eff8] px-2 py-1">
-              <span className="text-[9.5px] font-bold text-[#0F2C59] shrink-0">📚 Asignaturas (Vista SQL):</span>
+              <span className="text-[9.5px] font-bold text-[#145962] shrink-0">📚 Asignaturas (Vista SQL):</span>
               <select
                 disabled={isReadonly}
                 value=""
@@ -393,7 +393,7 @@ export function ExcelCell({
                   <button
                     type="button"
                     onClick={() => setShowHolidayModal(false)}
-                    className="px-4 py-2 rounded-xl bg-[#0F2C59] hover:bg-[#1A3E75] text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#145962] hover:bg-[#1B727E] text-white text-xs font-semibold shadow-sm transition cursor-pointer"
                   >
                     Entendido / Cerrar
                   </button>
