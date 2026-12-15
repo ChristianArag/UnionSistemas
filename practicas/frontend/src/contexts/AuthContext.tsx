@@ -116,7 +116,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           window.location.pathname +
           (nextSearch ? `?${nextSearch}` : "") +
           window.location.hash;
-        window.history.replaceState({}, "", cleanUrl);
+        window.history.replaceState(window.history.state, "", cleanUrl);
         inflightSsoExchange = exchangeSsoToken(ssoToken);
       }
 

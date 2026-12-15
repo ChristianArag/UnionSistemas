@@ -6,6 +6,7 @@ import { etiquetaRol } from "@/types/user";
 import { Badge } from "@/components/ui/Toast";
 import { Icon } from "@/components/ui/Icons";
 import { issueSsoTokenForPoliEmpleo } from "@/lib/api";
+import { returnToPortal } from "@/lib/portal";
 
 const POLIEMPLEO_URL = process.env.NEXT_PUBLIC_POLIEMPLEO_URL || "http://localhost:3001";
 
@@ -33,11 +34,18 @@ interface AppHeaderProps {
 export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
   const { user, logout } = useAuth();
   const [openingPe, setOpeningPe] = useState(false);
+  const [leavingPortal, setLeavingPortal] = useState(false);
 
   if (!user) return null;
 
   const displayName = `${user.nombres} ${user.apellidos}`.trim();
   const canSsoToPoliEmpleo = user.rol === "estudiante" || user.rol === "secretaria";
+
+  function handleReturnToPortal() {
+    if (leavingPortal) return;
+    setLeavingPortal(true);
+    returnToPortal();
+  }
 
   async function handleOpenPoliEmpleo(e: MouseEvent<HTMLAnchorElement>) {
     if (!canSsoToPoliEmpleo || !user || openingPe) return;
@@ -100,31 +108,31 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
 
       {/* User info */}
       <div className="header-user">
+        <button
+          type="button"
+          className="header-portal-btn"
+          data-portal-return="true"
+          onClick={handleReturnToPortal}
+          disabled={leavingPortal}
+          aria-busy={leavingPortal || undefined}
+          title="Regresar al portal inicial para elegir otro perfil"
+          id="btn-return-portal"
+        >
+          <Icon.ArrowLeft size={14} strokeWidth={2.2} />
+          <span>{leavingPortal ? "Volviendo…" : "Portal inicial"}</span>
+        </button>
         <a
           href={POLIEMPLEO_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleOpenPoliEmpleo}
+          className="header-sso-btn"
           title={
             canSsoToPoliEmpleo
               ? "Abrir PoliEmpleo con tu sesión actual"
               : "Abrir Bolsa de Empleo PoliEmpleo"
           }
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            padding: "6px 12px",
-            borderRadius: "8px",
-            border: "1px solid rgba(255, 255, 255, 0.25)",
-            background: "rgba(255, 255, 255, 0.12)",
-            color: "#ffffff",
-            fontSize: "12px",
-            fontWeight: 600,
-            textDecoration: "none",
-            marginRight: "8px",
-            opacity: openingPe ? 0.75 : 1,
-          }}
+          style={{ opacity: openingPe ? 0.75 : 1 }}
         >
           {openingPe ? "Abriendo…" : "PoliEmpleo ↗"}
         </a>

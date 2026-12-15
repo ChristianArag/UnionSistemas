@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { Icon } from "@/components/ui/Icons";
+import { returnToPortal } from "@/lib/portal";
 
 export function LoginScreen() {
   const { login } = useAuth();
@@ -140,6 +142,19 @@ export function LoginScreen() {
             </button>
           </div>
         </form>
+
+        <div className="login-portal-row">
+          <button
+            type="button"
+            className="login-portal-btn"
+            data-portal-return="true"
+            onClick={() => returnToPortal()}
+            title="Regresar al portal inicial para elegir otro perfil"
+          >
+            <Icon.ArrowLeft size={14} strokeWidth={2.2} />
+            <span>Volver al portal inicial</span>
+          </button>
+        </div>
 
         <hr className="login-divider" />
 

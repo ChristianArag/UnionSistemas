@@ -5,6 +5,7 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_PRACTICAS_URL: "http://${SERVER_IP:-localhost}:${PRACTICAS_PORT:-3002}"
+        NEXT_PUBLIC_PORTAL_URL: "http://${SERVER_IP:-localhost}:${PORTAL_PORT:-3000}"
     image: union-poliempleo:latest
     container_name: union_poliempleo
     restart: unless-stopped

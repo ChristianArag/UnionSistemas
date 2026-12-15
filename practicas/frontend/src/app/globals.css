@@ -391,6 +391,34 @@ body {
   cursor: not-allowed;
 }
 
+.login-portal-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.login-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(218, 192, 163, 0.5);
+  background: rgba(218, 192, 163, 0.14);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.login-portal-btn:hover {
+  background: rgba(218, 192, 163, 0.26);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .login-cursive-logo {
   font-family: 'Allura', 'Great Vibes', 'Alex Brush', cursive;
   font-size: 4.2rem;
@@ -486,7 +514,51 @@ body {
 .header-user {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+.header-portal-btn,
+.header-sso-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.header-portal-btn {
+  border: 1px solid rgba(218, 192, 163, 0.55);
+  background: rgba(218, 192, 163, 0.16);
+}
+
+.header-portal-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: rgba(218, 192, 163, 0.28);
+  color: var(--accent);
+}
+
+.header-portal-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.header-sso-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.header-sso-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--accent);
 }
 
 .user-info {
@@ -1110,6 +1182,12 @@ body {
   .header-brand h1 { font-size: 0.88rem; }
   .header-brand p  { display: none; }
   .user-info { display: none; }
+  .header-user { gap: 6px; }
+  .header-portal-btn,
+  .header-sso-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
 
   .dashboard-sidebar {
     position: fixed;

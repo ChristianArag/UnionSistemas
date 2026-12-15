@@ -1,0 +1,38 @@
+const CONFIGURED_PORTAL_URL = (process.env.NEXT_PUBLIC_PORTAL_URL || "")
+  .trim()
+  .replace(/\/$/, "");
+
+/** Resuelve la URL del portal inicial en localhost, IP de red local o dominio de producción. */
+export function resolvePortalUrl(): string {
+  const fallback = "http://localhost:3000";
+  if (typeof window === "undefined") {
+    return CONFIGURED_PORTAL_URL || fallback;
+  }
+
+  try {
+    const target = new URL(CONFIGURED_PORTAL_URL || fallback);
+    const isConfiguredLocal =
+      target.hostname === "localhost" || target.hostname === "127.0.0.1";
+    const isCurrentLocal =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    if (isConfiguredLocal && !isCurrentLocal) {
+      target.protocol = window.location.protocol;
+      target.hostname = window.location.hostname;
+    }
+    return target.toString().replace(/\/$/, "");
+  } catch {
+    return `${window.location.protocol}//${window.location.hostname}:3000`;
+  }
+}
+
+/** Cierra la sesión local de Prácticas y regresa al portal inicial reemplazando el historial. */
+export function returnToPortal(): void {
+  try {
+    sessionStorage.removeItem("user");
+  } catch {
+    // Ignorar si sessionStorage no está disponible.
+  }
+  const portalBase = resolvePortalUrl();
+  window.location.replace(`${portalBase}/?volver=1`);
+}

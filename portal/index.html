@@ -257,6 +257,18 @@
       color: var(--text-muted);
     }
 
+    .system-note {
+      display: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .system-link.disabled .system-note {
+      display: block;
+    }
+
     .system-link:hover:not(.disabled),
     .system-link:focus-visible:not(.disabled) {
       transform: translateY(-2px);
@@ -334,9 +346,11 @@
     <nav class="systems" aria-label="Sistemas disponibles">
       <a id="link-poliempleo" class="system-link" href="#">
         <span class="system-title">PoliEmpleo</span>
+        <span id="note-poliempleo" class="system-note" aria-hidden="true"></span>
       </a>
       <a id="link-practicas" class="system-link" href="#">
         <span class="system-title">Prácticas Preprofesionales</span>
+        <span id="note-practicas" class="system-note" aria-hidden="true"></span>
       </a>
     </nav>
   </main>
@@ -369,31 +383,95 @@
       const errorEl = document.getElementById("quick-error");
       const linkPe = document.getElementById("link-poliempleo");
       const linkPr = document.getElementById("link-practicas");
-      const subPe = document.getElementById("sub-poliempleo");
-      const subPr = document.getElementById("sub-practicas");
+      const notePe = document.getElementById("note-poliempleo");
+      const notePr = document.getElementById("note-practicas");
       const titlePe = linkPe ? linkPe.querySelector(".system-title") : null;
       const titlePr = linkPr ? linkPr.querySelector(".system-title") : null;
-      const origTitlePe = titlePe ? titlePe.textContent : "";
-      const origTitlePr = titlePr ? titlePr.textContent : "";
+      const origTitlePe = titlePe ? titlePe.textContent : "PoliEmpleo";
+      const origTitlePr = titlePr ? titlePr.textContent : "Prácticas Preprofesionales";
 
-      window.addEventListener("pageshow", function (e) {
-        linkPe.classList.remove("busy");
-        linkPr.classList.remove("busy");
-        setText(titlePe, origTitlePe);
-        setText(titlePr, origTitlePr);
-        if (e.persisted || accountsByEmail.size > 0) {
-          syncSelectionUI();
+      let accountsByEmail = new Map();
+      let isNavigating = false;
+      let activeController = null;
+      let safetyTimer = null;
+
+      // Si el usuario regresa explícitamente desde un sistema (?volver=1), limpia el perfil previo y la URL.
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("volver")) {
+          sessionStorage.removeItem(STORAGE_KEY);
+          params.delete("volver");
+          const cleanSearch = params.toString();
+          const cleanUrl = window.location.pathname + (cleanSearch ? "?" + cleanSearch : "") + window.location.hash;
+          window.history.replaceState(null, "", cleanUrl);
         }
-      });
+      } catch (_) { }
 
       linkPe.href = POLIEMPLEO_URL;
       linkPr.href = PRACTICAS_URL;
 
-      let accountsByEmail = new Map();
-
       function setText(el, value) {
         if (el) el.textContent = value;
       }
+
+      function clearBusyVisuals() {
+        linkPe.classList.remove("busy");
+        linkPr.classList.remove("busy");
+        linkPe.removeAttribute("aria-busy");
+        linkPr.removeAttribute("aria-busy");
+        setText(titlePe, origTitlePe);
+        setText(titlePr, origTitlePr);
+      }
+
+      function resetNavigationState(options) {
+        if (safetyTimer) {
+          clearTimeout(safetyTimer);
+          safetyTimer = null;
+        }
+        if (options && options.abortInFlight && activeController) {
+          try { activeController.abort(); } catch (_) { }
+          activeController = null;
+        }
+        isNavigating = false;
+        clearBusyVisuals();
+        if (options && options.clearSelection) {
+          sessionStorage.removeItem(STORAGE_KEY);
+          if (selectEl) selectEl.value = "";
+        }
+        if (accountsByEmail.size > 0) {
+          syncSelectionUI();
+        } else {
+          linkPe.classList.remove("disabled", "sso-ready");
+          linkPr.classList.remove("disabled", "sso-ready");
+          linkPe.removeAttribute("aria-disabled");
+          linkPr.removeAttribute("aria-disabled");
+        }
+      }
+
+      // Al volver al portal (incluso si el navegador usó BFCache), desbloquea siempre los botones.
+      window.addEventListener("pageshow", function (e) {
+        resetNavigationState({ abortInFlight: true, clearSelection: Boolean(e.persisted) });
+      });
+
+      // Limpia el estado visual antes de abandonar la página para evitar capturas "busy" en BFCache.
+      window.addEventListener("pagehide", function () {
+        if (safetyTimer) {
+          clearTimeout(safetyTimer);
+          safetyTimer = null;
+        }
+        isNavigating = false;
+        clearBusyVisuals();
+      });
+
+      window.addEventListener("focus", function () {
+        if (!isNavigating) clearBusyVisuals();
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible" && !isNavigating) {
+          clearBusyVisuals();
+        }
+      });
 
       function showError(msg) {
         if (!errorEl) return;
@@ -411,7 +489,8 @@
           const res = await fetch(API_BASE + path, options);
           const ct = res.headers.get("content-type") || "";
           if (ct.includes("application/json")) return res;
-        } catch (_) {
+        } catch (err) {
+          if (err && err.name === "AbortError") throw err;
           // fallback directo al puerto 8000 si el proxy Nginx no está activo
         }
         return fetch(baseHost + ":8000/api/v1" + path, options);
@@ -452,6 +531,8 @@
         const saved = sessionStorage.getItem(STORAGE_KEY) || "";
         if (saved && accountsByEmail.has(saved)) {
           selectEl.value = saved;
+        } else {
+          selectEl.value = "";
         }
         syncSelectionUI();
       }
@@ -477,8 +558,8 @@
           linkPr.removeAttribute("aria-disabled");
           linkPe.removeAttribute("title");
           linkPr.removeAttribute("title");
-          setText(subPe, "Bolsa de empleo y pasantías");
-          setText(subPr, "Gestión de informes F_AA_119");
+          setText(notePe, "");
+          setText(notePr, "");
           return;
         }
 
@@ -509,13 +590,13 @@
           linkPe.classList.remove("disabled");
           linkPe.removeAttribute("aria-disabled");
           linkPe.title = "Entrar directo a PoliEmpleo como " + acc.label;
-          setText(subPe, "Entrar directo con SSO →");
+          setText(notePe, "");
         } else {
           linkPe.classList.remove("sso-ready");
           linkPe.classList.add("disabled");
           linkPe.setAttribute("aria-disabled", "true");
           linkPe.title = "No aplica para rol " + acc.role_group;
-          setText(subPe, "No aplica para rol " + acc.role_group);
+          setText(notePe, "No aplica para este rol");
         }
 
         if (acc.practicas) {
@@ -523,33 +604,48 @@
           linkPr.classList.remove("disabled");
           linkPr.removeAttribute("aria-disabled");
           linkPr.title = "Entrar directo a Prácticas como " + acc.label;
-          setText(subPr, "Entrar directo con SSO →");
+          setText(notePr, "");
         } else {
           linkPr.classList.remove("sso-ready");
           linkPr.classList.add("disabled");
           linkPr.setAttribute("aria-disabled", "true");
           linkPr.title = "No aplica para rol " + acc.role_group;
-          setText(subPr, "No aplica para rol " + acc.role_group);
+          setText(notePr, "No aplica para este rol");
         }
       }
 
-      async function enterSystem(target, linkEl, subEl, titleEl) {
+      /** Reemplaza la entrada del portal en el historial para que el botón Atrás no regrese a un estado obsoleto. */
+      function navigateToSystem(url) {
+        sessionStorage.removeItem(STORAGE_KEY);
+        window.location.replace(url);
+      }
+
+      async function enterSystem(target, linkEl, titleEl) {
+        if (isNavigating) return;
         const email = selectEl.value;
         const acc = accountsByEmail.get(email);
-        if (!acc) return; // navegación normal
+        if (!acc) return;
 
-        const labelEl = subEl || titleEl;
-        const prevText = labelEl ? labelEl.textContent : "";
+        isNavigating = true;
         showError("");
         linkEl.classList.add("busy");
-        setText(labelEl, "Iniciando sesión…");
+        linkEl.setAttribute("aria-busy", "true");
+        setText(titleEl, "Iniciando sesión…");
+
+        const controller = new AbortController();
+        activeController = controller;
+        const timeoutId = setTimeout(function () { controller.abort(); }, 12000);
 
         try {
           const res = await apiFetch("/auth/sso-issue-demo", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: acc.email, target: target })
+            body: JSON.stringify({ email: acc.email, target: target }),
+            signal: controller.signal
           });
+
+          clearTimeout(timeoutId);
+          activeController = null;
 
           if (!res.ok) {
             let detail = "No se pudo iniciar el acceso rápido.";
@@ -565,35 +661,63 @@
             throw new Error("El servidor no devolvió un token SSO válido.");
           }
 
-          if (target === "poliempleo") {
-            window.location.href = POLIEMPLEO_URL + "/api/sso?token=" + encodeURIComponent(data.token);
-          } else {
-            window.location.href = PRACTICAS_URL + "/?sso=" + encodeURIComponent(data.token);
-          }
+          const dest = target === "poliempleo"
+            ? POLIEMPLEO_URL + "/api/sso?token=" + encodeURIComponent(data.token)
+            : PRACTICAS_URL + "/?sso=" + encodeURIComponent(data.token);
+
+          // Respaldo de seguridad si la navegación es cancelada por el usuario o falla el servidor destino.
+          safetyTimer = setTimeout(function () {
+            resetNavigationState();
+          }, 5000);
+
+          navigateToSystem(dest);
         } catch (err) {
-          linkEl.classList.remove("busy");
-          setText(labelEl, prevText);
-          showError(
-            (err && err.message ? err.message : "Error de conexión.") +
-            " Puedes continuar con «Selecciona un perfil» vacío para ingreso manual."
-          );
+          clearTimeout(timeoutId);
+          activeController = null;
+          resetNavigationState();
+          const msg = err && err.name === "AbortError"
+            ? "Tiempo de espera agotado al iniciar sesión."
+            : (err && err.message ? err.message : "Error de conexión.");
+          showError(msg + " Puedes continuar con «Selecciona un perfil» vacío para ingreso manual.");
         }
+      }
+
+      function isPrimaryUnmodifiedClick(e) {
+        return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
       }
 
       selectEl.addEventListener("change", syncSelectionUI);
 
       linkPe.addEventListener("click", function (e) {
-        if (!selectEl.value) return;
+        if (isNavigating || linkPe.classList.contains("disabled")) {
+          e.preventDefault();
+          return;
+        }
+        if (!selectEl.value) {
+          if (isPrimaryUnmodifiedClick(e)) {
+            e.preventDefault();
+            navigateToSystem(POLIEMPLEO_URL);
+          }
+          return;
+        }
         e.preventDefault();
-        if (linkPe.classList.contains("disabled")) return;
-        enterSystem("poliempleo", linkPe, subPe, titlePe);
+        enterSystem("poliempleo", linkPe, titlePe);
       });
 
       linkPr.addEventListener("click", function (e) {
-        if (!selectEl.value) return;
+        if (isNavigating || linkPr.classList.contains("disabled")) {
+          e.preventDefault();
+          return;
+        }
+        if (!selectEl.value) {
+          if (isPrimaryUnmodifiedClick(e)) {
+            e.preventDefault();
+            navigateToSystem(PRACTICAS_URL);
+          }
+          return;
+        }
         e.preventDefault();
-        if (linkPr.classList.contains("disabled")) return;
-        enterSystem("practicas", linkPr, subPr, titlePr);
+        enterSystem("practicas", linkPr, titlePr);
       });
 
       // Carga las cuentas activas desde la BD compartida (si SEED_DEMO=false se oculta el panel)

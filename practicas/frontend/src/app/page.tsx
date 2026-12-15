@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { LoginScreen } from "@/components/auth/LoginScreen";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { BackNavigationGuard } from "@/components/navigation/BackNavigationGuard";
 import type { TabId } from "@/components/dashboard/Sidebar";
 import { InicioProcesoTab } from "@/components/tabs/InicioProcesoTab";
 import { NuevoInformeTab } from "@/components/tabs/NuevoInformeTab";
@@ -134,7 +135,14 @@ export default function HomePage() {
     );
   }
 
-  if (!user) return <LoginScreen />;
+  if (!user) {
+    return (
+      <>
+        <BackNavigationGuard />
+        <LoginScreen />
+      </>
+    );
+  }
 
   const fallbackTab: TabId =
     user.rol === "estudiante"
@@ -181,12 +189,14 @@ export default function HomePage() {
   const isSecretaria = user.rol === "secretaria";
 
   return (
-    <DashboardShell
-      activeTab={safeTab}
-      onTabChange={handleTabChange}
-      horasAcumuladas={displayHours}
-      tipoPractica={displayTipo}
-    >
+    <>
+      <BackNavigationGuard />
+      <DashboardShell
+        activeTab={safeTab}
+        onTabChange={handleTabChange}
+        horasAcumuladas={displayHours}
+        tipoPractica={displayTipo}
+      >
       {/* Vista estudiante: crear / continuar informe */}
       {isStudent && (
         <>
@@ -254,7 +264,8 @@ export default function HomePage() {
           />
         </>
       )}
-    </DashboardShell>
+      </DashboardShell>
+    </>
   );
 }
 

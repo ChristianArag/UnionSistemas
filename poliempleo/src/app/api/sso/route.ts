@@ -18,23 +18,28 @@ export async function GET(req: NextRequest) {
 
   const email = consumeSsoToken(token, "poliempleo");
   if (!email) {
-    return NextResponse.redirect(
+    const errRes = NextResponse.redirect(
       new URL("/login?error=" + encodeURIComponent("El enlace de acceso rápido expiró o ya fue utilizado."), origin),
     );
+    errRes.headers.set("Cache-Control", "no-store");
+    return errRes;
   }
 
   const row = getDb()
     .prepare("SELECT id, role FROM users WHERE lower(email) = lower(?) AND active = 1")
     .get(email);
   if (!row) {
-    return NextResponse.redirect(
+    const errRes = NextResponse.redirect(
       new URL("/login?error=" + encodeURIComponent("Esta cuenta no tiene acceso activo en PoliEmpleo."), origin),
     );
+    errRes.headers.set("Cache-Control", "no-store");
+    return errRes;
   }
 
   const { token: sessionToken, expires } = issueSessionToken(Number(row.id));
   const dest = next.startsWith("/") && !next.startsWith("//") ? next : homeFor(row.role as Role);
   const res = NextResponse.redirect(new URL(dest, origin));
+  res.headers.set("Cache-Control", "no-store");
   res.cookies.set(SESSION_COOKIE, sessionToken, {
     httpOnly: true,
     sameSite: "lax",

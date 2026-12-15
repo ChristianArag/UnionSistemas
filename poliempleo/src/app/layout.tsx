@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
+import { BackNavigationGuard } from "@/components/BackNavigationGuard";
 import { Flash } from "@/components/Flash";
 import { NotificationPrompt } from "@/components/NotificationPrompt";
 import { Footer } from "@/components/Footer";
+import { getSession } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: { default: "poliEmpleo · Bolsa de empleo y pasantías", template: "%s · poliEmpleo" },
@@ -14,6 +16,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const user = getSession();
+  const sessionKey = user ? `${user.role}:${user.id}` : "guest";
   return (
     <html lang="es">
       <head>
@@ -25,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-[#F0F2F5] text-[#1F2937] antialiased">
+        <BackNavigationGuard sessionKey={sessionKey} />
         <Navbar />
         <NotificationPrompt />
         <main className="px-4 py-8">

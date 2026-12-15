@@ -6,6 +6,7 @@ import { CAREERS, MODALITIES } from "@/lib/catalog";
 import { logoutAction } from "@/app/actions";
 import { FotoPerfil } from "@/components/explore/FotoPerfil";
 import { UserMenu } from "./UserMenu";
+import { PortalLink } from "./PortalLink";
 import { SearchBar } from "./SearchBar";
 import { Avatar, Badge } from "./ui";
 
@@ -129,6 +130,10 @@ export function Navbar() {
           {!user && links.map((l) => (
             <Link key={l.href + l.label} href={l.href} className="rounded-[6px] px-2.5 py-1.5 text-[0.85rem] font-medium text-white/85 transition hover:bg-white/12 hover:text-[#DAC0A3]">{l.label}</Link>
           ))}
+          <PortalLink
+            clearSession={Boolean(user)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-[#DAC0A3]/55 bg-[#DAC0A3]/16 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-[#DAC0A3] hover:bg-[#DAC0A3]/28 hover:text-[#DAC0A3] disabled:cursor-wait disabled:opacity-70"
+          />
           <a
             href={PRACTICAS_SSO_HREF}
             target="_blank"
@@ -187,12 +192,25 @@ export function Navbar() {
                       </a>
                     )}
                   </nav>
-                  <form action={logoutAction} className="mt-2 border-t border-[#E5E7EB] pt-2">
-                    <button role="menuitem" className="flex w-full items-center gap-2.5 rounded-[7px] px-3 py-2 text-left text-[0.85rem] font-medium text-[#6B7280] transition hover:bg-[#FEF2F2] hover:text-[#991B1B]">
-                      <Icon name="logout" className="size-4" />
-                      Cerrar Sesión
-                    </button>
-                  </form>
+                  <div className="mt-2 flex flex-col gap-1 border-t border-[#E5E7EB] pt-2">
+                    <PortalLink
+                      clearSession
+                      role="menuitem"
+                      className="flex w-full cursor-pointer items-center gap-2.5 rounded-[7px] px-3 py-2 text-left text-[0.85rem] font-medium text-[#0F2C59] transition hover:bg-[#EEF2F8] disabled:cursor-wait disabled:opacity-70"
+                    >
+                      <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M19 12H5" />
+                        <path d="m12 19-7-7 7-7" />
+                      </svg>
+                      Cambiar perfil (Portal inicial)
+                    </PortalLink>
+                    <form action={logoutAction}>
+                      <button role="menuitem" className="flex w-full items-center gap-2.5 rounded-[7px] px-3 py-2 text-left text-[0.85rem] font-medium text-[#6B7280] transition hover:bg-[#FEF2F2] hover:text-[#991B1B]">
+                        <Icon name="logout" className="size-4" />
+                        Cerrar Sesión
+                      </button>
+                    </form>
+                  </div>
                 </UserMenu>
               </div>
             </div>
