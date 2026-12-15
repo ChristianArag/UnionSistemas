@@ -8,24 +8,6 @@ import { Icon } from "@/components/ui/Icons";
 import { issueSsoTokenForPoliEmpleo } from "@/lib/api";
 
 const POLIEMPLEO_URL = process.env.NEXT_PUBLIC_POLIEMPLEO_URL || "http://localhost:3001";
-const PORTAL_URL = (process.env.NEXT_PUBLIC_PORTAL_URL || "").replace(/\/$/, "");
-
-function resolvePortalBaseUrl(): string {
-  const base = PORTAL_URL || "http://localhost:3000";
-  try {
-    const target = new URL(base);
-    if (
-      (target.hostname === "localhost" || target.hostname === "127.0.0.1") &&
-      window.location.hostname !== "localhost" &&
-      window.location.hostname !== "127.0.0.1"
-    ) {
-      target.hostname = window.location.hostname;
-    }
-    return target.toString().replace(/\/$/, "");
-  } catch {
-    return `${window.location.protocol}//${window.location.hostname}:3000`;
-  }
-}
 
 function resolvePoliEmpleoBaseUrl(): string {
   try {
@@ -118,26 +100,6 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
 
       {/* User info */}
       <div className="header-user">
-        <a
-          href={resolvePortalBaseUrl()}
-          title="Volver al portal para elegir otro perfil"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            padding: "6px 12px",
-            borderRadius: "8px",
-            border: "1px solid rgba(255, 255, 255, 0.25)",
-            background: "rgba(255, 255, 255, 0.12)",
-            color: "#ffffff",
-            fontSize: "12px",
-            fontWeight: 600,
-            textDecoration: "none",
-            marginRight: "8px",
-          }}
-        >
-          ← Portal
-        </a>
         <a
           href={POLIEMPLEO_URL}
           target="_blank"

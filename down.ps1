@@ -10,13 +10,16 @@ if ($Purge) {
     $downArgs += "-v"
 }
 
-Write-Host "[1/3] Deteniendo Practicas Preprofesionales..." -ForegroundColor Cyan
+Write-Host "[1/4] Deteniendo Portal Unificado..." -ForegroundColor Cyan
+docker compose -f "$root\portal\docker-compose.yml" @downArgs
+
+Write-Host "[2/4] Deteniendo Practicas Preprofesionales..." -ForegroundColor Cyan
 docker compose -f "$root\practicas\docker-compose.yml" @downArgs
 
-Write-Host "[2/3] Deteniendo PoliEmpleo..." -ForegroundColor Cyan
+Write-Host "[3/4] Deteniendo PoliEmpleo..." -ForegroundColor Cyan
 docker compose -f "$root\poliempleo\docker-compose.yml" @downArgs
 
-Write-Host "[3/3] Deteniendo Base de Datos compartida..." -ForegroundColor Cyan
+Write-Host "[4/4] Deteniendo Base de Datos compartida..." -ForegroundColor Cyan
 docker compose -f "$root\database\docker-compose.yml" @downArgs
 
 if ($Purge) {

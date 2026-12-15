@@ -6,7 +6,6 @@ import { CAREERS, MODALITIES } from "@/lib/catalog";
 import { logoutAction } from "@/app/actions";
 import { FotoPerfil } from "@/components/explore/FotoPerfil";
 import { UserMenu } from "./UserMenu";
-import { PortalLink } from "./PortalLink";
 import { SearchBar } from "./SearchBar";
 import { Avatar, Badge } from "./ui";
 
@@ -130,9 +129,6 @@ export function Navbar() {
           {!user && links.map((l) => (
             <Link key={l.href + l.label} href={l.href} className="rounded-[6px] px-2.5 py-1.5 text-[0.85rem] font-medium text-white/85 transition hover:bg-white/12 hover:text-[#DAC0A3]">{l.label}</Link>
           ))}
-          <PortalLink className="inline-flex items-center gap-1.5 rounded-[8px] border border-white/25 bg-white/12 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20 hover:text-[#DAC0A3]">
-            ← Portal
-          </PortalLink>
           <a
             href={PRACTICAS_SSO_HREF}
             target="_blank"

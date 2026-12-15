@@ -1,0 +1,22 @@
+# ─────────────────────────────────────────────────────────────
+#  Portal Unificado UnionSistemas (Nginx :3000)
+#  Conectado a la red compartida union_sistemas_net (creada por database/)
+# ─────────────────────────────────────────────────────────────
+
+services:
+  union_portal:
+    image: nginx:alpine
+    container_name: union_portal
+    restart: unless-stopped
+    ports:
+      - "${PORTAL_PORT:-3000}:80"
+    volumes:
+      - .:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - union_net
+
+networks:
+  union_net:
+    name: union_sistemas_net
+    external: true

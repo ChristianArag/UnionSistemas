@@ -253,9 +253,8 @@
     }
 
     .system-sub {
-      /* Los botones muestran solo el nombre del sistema; el JS sigue usando
-         estos nodos para el estado interno sin mostrar texto adicional. */
-      display: none;
+      font-size: 0.74rem;
+      color: var(--text-muted);
     }
 
     .system-link:hover:not(.disabled),
@@ -320,7 +319,6 @@
     <section id="quick-panel" class="quick-panel" aria-label="Acceso rápido por rol">
       <div class="quick-head">
         <label class="quick-label" for="quick-role-select">Acceso rápido</label>
-        <span id="quick-mode-badge" class="quick-badge">Ingreso manual</span>
       </div>
 
       <select id="quick-role-select" class="quick-select">
@@ -336,11 +334,9 @@
     <nav class="systems" aria-label="Sistemas disponibles">
       <a id="link-poliempleo" class="system-link" href="#">
         <span class="system-title">PoliEmpleo</span>
-        <span id="sub-poliempleo" class="system-sub"></span>
       </a>
       <a id="link-practicas" class="system-link" href="#">
         <span class="system-title">Prácticas Preprofesionales</span>
-        <span id="sub-practicas" class="system-sub"></span>
       </a>
     </nav>
   </main>
@@ -351,8 +347,8 @@
       const baseHost = window.location.protocol + "//" + window.location.hostname;
       const POLIEMPLEO_URL = baseHost + ":3001";
       const PRACTICAS_URL = baseHost + ":3002";
-      // Mismo origen: Nginx del portal hace proxy hacia el backend FastAPI.
-      const API_BASE = baseHost + "/api/v1";
+      // Usa mismo origen vía proxy Nginx (/api/v1) para evitar CORS en cualquier IP o dominio.
+      const API_BASE = "/api/v1";
 
       const FALLBACK_ACCOUNTS = [
         { email: "estudiante@demo.com", label: "Camila Andrade Rivas", role_group: "Estudiante EPN", role_label: "Estudiante EPN (Demo)", poliempleo: true, practicas: true },
@@ -375,19 +371,32 @@
       const linkPr = document.getElementById("link-practicas");
       const subPe = document.getElementById("sub-poliempleo");
       const subPr = document.getElementById("sub-practicas");
+      const titlePe = linkPe ? linkPe.querySelector(".system-title") : null;
+      const titlePr = linkPr ? linkPr.querySelector(".system-title") : null;
+      const origTitlePe = titlePe ? titlePe.textContent : "";
+      const origTitlePr = titlePr ? titlePr.textContent : "";
 
-      // Si falta algún nodo, el SSO no debe fallar en silencio.
-      if (!panel || !selectEl || !badgeEl || !statusEl || !errorEl || !linkPe || !linkPr || !subPe || !subPr) {
-        console.error("Portal: faltan elementos DOM del acceso rápido.");
-        return;
-      }
+      window.addEventListener("pageshow", function (e) {
+        linkPe.classList.remove("busy");
+        linkPr.classList.remove("busy");
+        setText(titlePe, origTitlePe);
+        setText(titlePr, origTitlePr);
+        if (e.persisted || accountsByEmail.size > 0) {
+          syncSelectionUI();
+        }
+      });
 
       linkPe.href = POLIEMPLEO_URL;
       linkPr.href = PRACTICAS_URL;
 
       let accountsByEmail = new Map();
 
+      function setText(el, value) {
+        if (el) el.textContent = value;
+      }
+
       function showError(msg) {
+        if (!errorEl) return;
         if (!msg) {
           errorEl.textContent = "";
           errorEl.classList.remove("visible");
@@ -395,6 +404,17 @@
         }
         errorEl.textContent = msg;
         errorEl.classList.add("visible");
+      }
+
+      async function apiFetch(path, options) {
+        try {
+          const res = await fetch(API_BASE + path, options);
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("application/json")) return res;
+        } catch (_) {
+          // fallback directo al puerto 8000 si el proxy Nginx no está activo
+        }
+        return fetch(baseHost + ":8000/api/v1" + path, options);
       }
 
       function populateDropdown(accounts) {
@@ -443,20 +463,27 @@
 
         if (!acc) {
           sessionStorage.removeItem(STORAGE_KEY);
-          badgeEl.textContent = "Ingreso manual";
-          statusEl.innerHTML = "<span>Elige un perfil para entrar directamente sin volver a iniciar sesión.</span>";
+          setText(badgeEl, "Ingreso manual");
+          if (statusEl) {
+            statusEl.textContent = "";
+            const span = document.createElement("span");
+            span.textContent = "Elige un perfil para entrar directamente sin volver a iniciar sesión.";
+            statusEl.appendChild(span);
+          }
 
           linkPe.classList.remove("sso-ready", "disabled");
           linkPr.classList.remove("sso-ready", "disabled");
           linkPe.removeAttribute("aria-disabled");
           linkPr.removeAttribute("aria-disabled");
-          subPe.textContent = "";
-          subPr.textContent = "";
+          linkPe.removeAttribute("title");
+          linkPr.removeAttribute("title");
+          setText(subPe, "Bolsa de empleo y pasantías");
+          setText(subPr, "Gestión de informes F_AA_119");
           return;
         }
 
         sessionStorage.setItem(STORAGE_KEY, acc.email);
-        badgeEl.textContent = acc.role_group;
+        setText(badgeEl, acc.role_group);
 
         const systemsText = acc.poliempleo && acc.practicas
           ? "PoliEmpleo y Prácticas"
@@ -464,54 +491,61 @@
             ? "Solo PoliEmpleo"
             : "Solo Prácticas";
 
-        statusEl.textContent = "";
-        const infoSpan = document.createElement("span");
-        infoSpan.append("Sesión rápida: ");
-        const strongName = document.createElement("strong");
-        strongName.textContent = acc.label;
-        infoSpan.append(strongName, " (" + systemsText + ")");
-        const emailSpan = document.createElement("span");
-        emailSpan.className = "mono";
-        emailSpan.textContent = acc.email;
-        statusEl.append(infoSpan, emailSpan);
+        if (statusEl) {
+          statusEl.textContent = "";
+          const infoSpan = document.createElement("span");
+          infoSpan.append("Sesión rápida: ");
+          const strongName = document.createElement("strong");
+          strongName.textContent = acc.label;
+          infoSpan.append(strongName, " (" + systemsText + ")");
+          const emailSpan = document.createElement("span");
+          emailSpan.className = "mono";
+          emailSpan.textContent = acc.email;
+          statusEl.append(infoSpan, emailSpan);
+        }
 
         if (acc.poliempleo) {
           linkPe.classList.add("sso-ready");
           linkPe.classList.remove("disabled");
           linkPe.removeAttribute("aria-disabled");
-          subPe.textContent = "";
+          linkPe.title = "Entrar directo a PoliEmpleo como " + acc.label;
+          setText(subPe, "Entrar directo con SSO →");
         } else {
           linkPe.classList.remove("sso-ready");
           linkPe.classList.add("disabled");
           linkPe.setAttribute("aria-disabled", "true");
-          subPe.textContent = "";
+          linkPe.title = "No aplica para rol " + acc.role_group;
+          setText(subPe, "No aplica para rol " + acc.role_group);
         }
 
         if (acc.practicas) {
           linkPr.classList.add("sso-ready");
           linkPr.classList.remove("disabled");
           linkPr.removeAttribute("aria-disabled");
-          subPr.textContent = "";
+          linkPr.title = "Entrar directo a Prácticas como " + acc.label;
+          setText(subPr, "Entrar directo con SSO →");
         } else {
           linkPr.classList.remove("sso-ready");
           linkPr.classList.add("disabled");
           linkPr.setAttribute("aria-disabled", "true");
-          subPr.textContent = "";
+          linkPr.title = "No aplica para rol " + acc.role_group;
+          setText(subPr, "No aplica para rol " + acc.role_group);
         }
       }
 
-      async function enterSystem(target, linkEl, subEl) {
+      async function enterSystem(target, linkEl, subEl, titleEl) {
         const email = selectEl.value;
         const acc = accountsByEmail.get(email);
         if (!acc) return; // navegación normal
 
-        const prevText = subEl.textContent;
+        const labelEl = subEl || titleEl;
+        const prevText = labelEl ? labelEl.textContent : "";
         showError("");
         linkEl.classList.add("busy");
-        subEl.textContent = "";
+        setText(labelEl, "Iniciando sesión…");
 
         try {
-          const res = await fetch(API_BASE + "/auth/sso-issue-demo", {
+          const res = await apiFetch("/auth/sso-issue-demo", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: acc.email, target: target })
@@ -538,10 +572,10 @@
           }
         } catch (err) {
           linkEl.classList.remove("busy");
-          subEl.textContent = prevText;
+          setText(labelEl, prevText);
           showError(
             (err && err.message ? err.message : "Error de conexión.") +
-            " Puedes continuar con «Ingreso manual»."
+            " Puedes continuar con «Selecciona un perfil» vacío para ingreso manual."
           );
         }
       }
@@ -552,35 +586,18 @@
         if (!selectEl.value) return;
         e.preventDefault();
         if (linkPe.classList.contains("disabled")) return;
-        enterSystem("poliempleo", linkPe, subPe);
+        enterSystem("poliempleo", linkPe, subPe, titlePe);
       });
 
       linkPr.addEventListener("click", function (e) {
         if (!selectEl.value) return;
         e.preventDefault();
         if (linkPr.classList.contains("disabled")) return;
-        enterSystem("practicas", linkPr, subPr);
-      });
-
-      // Al volver con el botón "Atrás" del navegador, la página puede restaurarse
-      // desde el BFCache con la clase "busy" todavía aplicada. Se limpia y se
-      // resincroniza el perfil para que los botones nunca queden bloqueados.
-      function restorePortalState() {
-        linkPe.classList.remove("busy");
-        linkPr.classList.remove("busy");
-        if (accountsByEmail.size) syncSelectionUI();
-      }
-
-      window.addEventListener("pageshow", function (e) {
-        if (e.persisted) restorePortalState();
-      });
-      window.addEventListener("focus", restorePortalState);
-      document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) restorePortalState();
+        enterSystem("practicas", linkPr, subPr, titlePr);
       });
 
       // Carga las cuentas activas desde la BD compartida (si SEED_DEMO=false se oculta el panel)
-      fetch(API_BASE + "/auth/quick-accounts")
+      apiFetch("/auth/quick-accounts")
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
         .then(function (data) {
           if (!data || data.enabled === false) {

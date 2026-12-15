@@ -3,8 +3,30 @@ import type { InformePracticas } from "@/types/informe";
 import type { FormularioHistorico } from "@/types/formulario";
 import type { Usuario } from "@/types/user";
 
-const API_URL =
+const RAW_API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
+
+/**
+ * Resuelve la URL base del backend dinámicamente en el navegador:
+ * si el build quedó con `localhost` pero el usuario accede desde una IP LAN/servidor
+ * (ej. http://172.28.36.26:3002), ajusta el host automáticamente a esa misma IP.
+ */
+export function getApiUrl(): string {
+  if (typeof window === "undefined") return RAW_API_URL;
+  try {
+    const parsed = new URL(RAW_API_URL);
+    if (
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") &&
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1"
+    ) {
+      parsed.hostname = window.location.hostname;
+    }
+    return parsed.toString().replace(/\/$/, "");
+  } catch {
+    return RAW_API_URL;
+  }
+}
 
 async function request<T>(
   path: string,
@@ -15,7 +37,7 @@ async function request<T>(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(`${API_URL}${path}`, {
+    const res = await fetch(`${getApiUrl()}${path}`, {
       ...fetchInit,
       signal: controller.signal,
       headers: {
@@ -136,7 +158,7 @@ export async function importPlantilla(file: File, version: string): Promise<Conf
   formData.append("file", file);
   formData.append("version", version);
 
-  const res = await fetch(`${API_URL}/plantillas/importar`, {
+  const res = await fetch(`${getApiUrl()}/plantillas/importar`, {
     method: "POST",
     body: formData,
   });
@@ -205,7 +227,7 @@ export async function exportExcel(payload: {
   version_plantilla?: string;
   datos: InformePracticas;
 }): Promise<Blob> {
-  const res = await fetch(`${API_URL}/formularios/export/excel`, {
+  const res = await fetch(`${getApiUrl()}/formularios/export/excel`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -243,7 +265,7 @@ export async function extraerPdfHistorico(file: File): Promise<{
   const formData = new FormData();
   formData.append("file", file);
 
-  const res = await fetch(`${API_URL}/formularios/extraer-pdf`, {
+  const res = await fetch(`${getApiUrl()}/formularios/extraer-pdf`, {
     method: "POST",
     body: formData,
   });
@@ -264,7 +286,7 @@ export async function subirPdfFirmado(formId: string, file: File): Promise<any> 
   const formData = new FormData();
   formData.append("file", file);
 
-  const res = await fetch(`${API_URL}/formularios/${formId}/subir-pdf-firmado`, {
+  const res = await fetch(`${getApiUrl()}/formularios/${formId}/subir-pdf-firmado`, {
     method: "POST",
     body: formData,
   });
@@ -282,7 +304,7 @@ export async function subirPdfFirmado(formId: string, file: File): Promise<any> 
 }
 
 export async function descargarPdfFirmado(formId: string, filename?: string): Promise<void> {
-  const res = await fetch(`${API_URL}/formularios/${formId}/descargar-pdf-firmado`);
+  const res = await fetch(`${getApiUrl()}/formularios/${formId}/descargar-pdf-firmado`);
   if (!res.ok) {
     let errorMsg = await res.text();
     try {
@@ -319,7 +341,7 @@ export async function migrarHistoricoCompleto(params: {
     formData.append("tutor_academico_epn", params.tutor_academico_epn);
   }
 
-  const res = await fetch(`${API_URL}/formularios/migrar-historico`, {
+  const res = await fetch(`${getApiUrl()}/formularios/migrar-historico`, {
     method: "POST",
     body: formData,
   });
@@ -511,7 +533,7 @@ export async function generarAnalisisActa(payload: {
 }
 
 export async function generarDocxActa(payload: GenerarDocxPayload): Promise<Blob> {
-  const res = await fetch(`${API_URL}/acta/generar-docx`, {
+  const res = await fetch(`${getApiUrl()}/acta/generar-docx`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -550,7 +572,7 @@ export async function fetchActasHistorial(): Promise<ActaHistorialItem[]> {
 }
 
 export async function descargarActaHistorial(idActa: string, filename?: string): Promise<void> {
-  const res = await fetch(`${API_URL}/acta/historial/${idActa}/descargar`);
+  const res = await fetch(`${getApiUrl()}/acta/historial/${idActa}/descargar`);
   if (!res.ok) {
     const detail = await res.text();
     throw new Error(detail || `HTTP ${res.status}`);

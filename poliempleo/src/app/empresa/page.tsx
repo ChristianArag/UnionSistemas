@@ -1,96 +1,152 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { getJob, jobApplicants } from "@/lib/data";
-import { deleteJobAction, setJobStatusAction, updateApplicationAction } from "@/app/actions";
-import { APP_STATUSES, JOB_STATUS_LABEL } from "@/lib/catalog";
-import { Avatar, Badge, Card, Empty, LinkButton, PageHeader, ScoreBadge, Stars, TagList, fmtDate } from "@/components/ui";
+import { getCompany, listJobs } from "@/lib/data";
+import { setJobStatusAction } from "@/app/actions";
+import { JOB_STATUS_LABEL } from "@/lib/catalog";
+import { Alert, Badge, Card, Empty, LinkButton, PageHeader, Stat, fmtDate } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
 
-export const metadata = { title: "Postulantes" };
+export const metadata = { title: "Panel de empresa" };
 
-const NEXT: Record<string, string[]> = {
-  "En revisión": ["Entrevista", "Rechazado"],
-  "Entrevista": ["Seleccionado", "Rechazado"],
-  "Seleccionado": ["Entrevista"],
-  "Rechazado": ["En revisión"],
-};
+export default function CompanyDashboard({ searchParams }: { searchParams: { estado?: string } }) {
+  const u = requireUser("company");
+  const c = getCompany(u.id);
+  const allJobs = listJobs({ companyId: u.id, status: "all" });
+  const estado = ["active", "paused", "closed"].includes(searchParams.estado ?? "") ? searchParams.estado! : "all";
+  const jobs = estado === "all" ? allJobs : allJobs.filter((j) => j.status === estado);
+  const here = `/empresa${estado !== "all" ? `?estado=${estado}` : ""}`;
 
-export default function Applicants({ params, searchParams }: { params: { id: string }; searchParams: { origen?: string } }) {
-  const u = requireUser("company", "admin");
-  const job = getJob(Number(params.id));
-  if (!job || (u.role === "company" && job.company_id !== u.id)) notFound();
-  const all = jobApplicants(job.id);
-  const origin = searchParams.origen;
-  const apps = origin ? all.filter((a) => a.student_origin === origin) : all;
-  const here = `/empresa/vacantes/${job.id}${origin ? `?origen=${origin}` : ""}`;
+  const activeCount = allJobs.filter((j) => j.status === "active").length;
+  const pausedCount = allJobs.filter((j) => j.status === "paused").length;
+  const closedCount = allJobs.filter((j) => j.status === "closed").length;
+  const totalApplicants = allJobs.reduce((acc, j) => acc + j.applicant_count, 0);
 
   return (
     <>
-      <PageHeader title={job.title}
-        description={<>{job.modality} · {job.job_type} · publicada {fmtDate(job.created_at)} · <Badge variant={job.status === "active" ? "success" : "warning"}>{JOB_STATUS_LABEL[job.status]}</Badge></>}
-        action={u.role === "company" ? (
+      <PageHeader
+        title={c?.name || u.name}
+        description={
+          <>
+            {[c?.sector, c?.city].filter(Boolean).join(" · ") || "Panel de gestión de vacantes"}
+            {" · "}
+            {c?.verified ? <Badge variant="theme">✓ Verificada</Badge> : <Badge variant="warning">Verificación pendiente</Badge>}
+          </>
+        }
+        action={
           <div className="flex flex-wrap gap-2">
-            <LinkButton href={`/empleos/${job.id}`} variant="ghost">Ver publicación</LinkButton>
-            <LinkButton href={`/empresa/vacantes/${job.id}/editar`} variant="cancel">Editar</LinkButton>
-            {(["active", "paused", "closed"] as const).filter((s) => s !== job.status).map((s) => (
-              <form key={s} action={setJobStatusAction}>
-                <input type="hidden" name="id" value={job.id} /><input type="hidden" name="status" value={s} /><input type="hidden" name="back" value={here} />
-                <SubmitButton variant="secondary">{s === "active" ? "Activar" : s === "paused" ? "Pausar" : "Cerrar"}</SubmitButton>
-              </form>
-            ))}
-            <form action={deleteJobAction}><input type="hidden" name="id" value={job.id} />
-              <SubmitButton variant="destructive" confirm="¿Eliminar la vacante y todas sus postulaciones? Esta acción no se puede deshacer.">Eliminar</SubmitButton></form>
+            <LinkButton href="/empresa/perfil" variant="cancel">Perfil de empresa</LinkButton>
+            <LinkButton href="/empresa/vacantes/nueva">Publicar vacante</LinkButton>
           </div>
-        ) : null} />
+        }
+      />
 
-      <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-semibold uppercase tracking-[0.04em] text-[#6B7280]">Origen:</span>
-        {[["", "Todos"], ["EPN", "Postulantes EPN"], ["EXTERNO", "Postulantes externos"]].map(([v, l]) => (
-          <Link key={v} href={v ? `?origen=${v}` : "?"} className={`rounded-full border px-3 py-1.5 font-semibold transition ${(origin ?? "") === v ? "border-[#0F2C59] bg-[#0F2C59] text-white" : "border-[#CBD5E1] bg-white text-[#475569] hover:border-[#0F2C59] hover:bg-[#EEF2F8] hover:text-[#0F2C59]"}`}>
-            {l} <span className="font-mono tabular-nums">({v ? all.filter((a) => a.student_origin === v).length : all.length})</span>
-          </Link>
-        ))}
-        <span className="ml-auto text-xs text-[#6B7280]">Ordenados por afinidad · etiquetas en verde = coinciden con la vacante</span>
+      {c && !c.verified ? (
+        <div className="mb-6">
+          <Alert
+            variant="theme"
+            title="Tu empresa está pendiente de verificación"
+            action={<LinkButton href="/empresa/perfil" size="sm">Completar perfil</LinkButton>}
+          >
+            Mantén tu RUC y datos corporativos actualizados para agilizar la validación institucional.
+          </Alert>
+        </div>
+      ) : null}
+
+      <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Stat label="Vacantes activas" value={activeCount} hint={`${allJobs.length} publicadas en total`} />
+        <Stat label="Postulantes" value={totalApplicants} hint="En todas tus vacantes" />
+        <Stat label="Pausadas" value={pausedCount} />
+        <Stat label="Cerradas" value={closedCount} />
       </div>
 
-      {all.length === 0 ? <Empty title="Aún no hay postulantes">Comparte la vacante; los postulantes aparecerán aquí ordenados por afinidad.</Empty> : (
-        <div className="grid gap-4 lg:grid-cols-4">
-          {APP_STATUSES.map((st) => {
-            const col = apps.filter((a) => a.status === st);
-            return (
-              <div key={st} className="flex flex-col gap-3 rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-                <div className="flex items-center justify-between border-b border-[#E5E7EB] px-1 pb-2 text-xs font-bold uppercase tracking-[0.04em] text-[#0F2C59]">{st}<span className="rounded-full bg-[#EEF2F8] px-2 py-0.5 font-mono text-xs tabular-nums text-[#0F2C59]">{col.length}</span></div>
-                {col.map((a) => (
-                  <Card key={a.id} className="flex flex-col gap-2.5 p-3.5 transition-all duration-200 hover:border-[#1A3E75]/50 hover:shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
-                    <div className="flex items-start gap-2.5">
-                      <Avatar name={a.student_name} size="sm" />
-                      <div className="min-w-0 flex-1">
-                        <Link href={`/candidatos/${a.student_id}?app=${a.id}`} className="block truncate font-semibold text-[#0F2C59] hover:text-[#1A3E75]">{a.student_name}</Link>
-                        <div className="truncate text-xs text-[#6B7280]">{a.student_career || a.student_headline}</div>
-                      </div>
-                      <ScoreBadge score={a.match_score} />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Badge variant={a.student_origin === "EPN" ? "theme" : "secondary"}>{a.student_origin === "EPN" ? "EPN" : "Externo"}</Badge>
-                      <Stars value={a.rating} />
-                    </div>
-                    <TagList tags={a.student_tags} highlight={job.tags} max={4} />
-                    <div className="flex flex-wrap gap-1.5 border-t border-[#E5E7EB] pt-2.5">
-                      {NEXT[st].map((to) => (
-                        <form key={to} action={updateApplicationAction}>
-                          <input type="hidden" name="application_id" value={a.id} /><input type="hidden" name="status" value={to} /><input type="hidden" name="back" value={here} />
-                          <SubmitButton size="xs" variant={to === "Rechazado" ? "ghost" : "cancel"} className={to === "Rechazado" ? "text-[#DC2626] hover:bg-[#FEF2F2] hover:text-[#991B1B]" : ""}>{to === "Rechazado" ? "Rechazar" : `→ ${to}`}</SubmitButton>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            ["all", "Todas", allJobs.length],
+            ["active", "Activas", activeCount],
+            ["paused", "Pausadas", pausedCount],
+            ["closed", "Cerradas", closedCount],
+          ].map(([v, l, count]) => (
+            <Link
+              key={String(v)}
+              href={v === "all" ? "/empresa" : `/empresa?estado=${v}`}
+              className={`rounded-full border px-3 py-1.5 font-semibold transition ${
+                estado === v
+                  ? "border-[#0F2C59] bg-[#0F2C59] text-white"
+                  : "border-[#CBD5E1] bg-white text-[#475569] hover:border-[#0F2C59] hover:bg-[#EEF2F8] hover:text-[#0F2C59]"
+              }`}
+            >
+              {l} <span className="font-mono tabular-nums">({count})</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {jobs.length === 0 ? (
+        <Empty
+          title={allJobs.length === 0 ? "Aún no tienes vacantes publicadas" : "No hay vacantes con este estado"}
+          action={<LinkButton href="/empresa/vacantes/nueva">Publicar vacante</LinkButton>}
+        >
+          {allJobs.length === 0
+            ? "Publica tu primera vacante o pasantía para recibir postulaciones ordenadas por afinidad."
+            : "Cambia el filtro superior o publica una nueva vacante."}
+        </Empty>
+      ) : (
+        <Card className="custom-scrollbar overflow-x-auto border-[#CBD5E1]">
+          <table className="w-full border-collapse text-[0.85rem]">
+            <thead>
+              <tr className="bg-[#0F2C59] text-left text-[0.75rem] uppercase tracking-[0.04em] text-white">
+                <th className="px-4 py-3 font-bold">Vacante</th>
+                <th className="px-3 py-3 font-bold">Estado</th>
+                <th className="px-3 py-3 font-bold">Postulantes</th>
+                <th className="px-3 py-3 font-bold">Publicada</th>
+                <th className="px-4 py-3 text-right font-bold">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {jobs.map((j) => (
+                <tr key={j.id} className="border-b border-[#E5E7EB] transition-colors duration-150 last:border-0 even:bg-[#F8FAFC] hover:bg-[#EFF6FF]/60">
+                  <td className="px-4 py-3">
+                    <Link href={`/empresa/vacantes/${j.id}`} className="font-semibold text-[#0F2C59] hover:text-[#1A3E75] hover:underline">
+                      {j.title}
+                    </Link>
+                    <div className="text-xs text-[#6B7280]">{j.modality} · {j.job_type} · {j.city}</div>
+                  </td>
+                  <td className="px-3">
+                    <Badge
+                      variant={j.status === "active" ? "success" : j.status === "paused" ? "warning" : "secondary"}
+                      className="uppercase tracking-[0.03em]"
+                    >
+                      {JOB_STATUS_LABEL[j.status]}
+                    </Badge>
+                  </td>
+                  <td className="px-3">
+                    <Link href={`/empresa/vacantes/${j.id}`} className="font-mono font-semibold tabular-nums text-[#0F2C59] hover:underline">
+                      {j.applicant_count}
+                    </Link>
+                  </td>
+                  <td className="whitespace-nowrap px-3 font-mono text-xs text-[#6B7280]">{fmtDate(j.created_at)}</td>
+                  <td className="px-4">
+                    <div className="flex flex-wrap justify-end gap-1.5">
+                      <LinkButton href={`/empresa/vacantes/${j.id}`} size="sm" variant="secondary">Postulantes</LinkButton>
+                      <LinkButton href={`/empresa/vacantes/${j.id}/editar`} size="sm" variant="ghost">Editar</LinkButton>
+                      {(["active", "paused", "closed"] as const).filter((s) => s !== j.status).map((s) => (
+                        <form key={s} action={setJobStatusAction}>
+                          <input type="hidden" name="id" value={j.id} />
+                          <input type="hidden" name="status" value={s} />
+                          <input type="hidden" name="back" value={here} />
+                          <SubmitButton size="sm" variant="ghost">
+                            {s === "active" ? "Activar" : s === "paused" ? "Pausar" : "Cerrar"}
+                          </SubmitButton>
                         </form>
                       ))}
-                      <LinkButton href={`/candidatos/${a.student_id}?app=${a.id}`} size="xs" variant="ghost">Ver CV</LinkButton>
                     </div>
-                  </Card>
-                ))}
-              </div>
-            );
-          })}
-        </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Card>
       )}
     </>
   );
