@@ -371,13 +371,32 @@
       const linkPr = document.getElementById("link-practicas");
       const subPe = document.getElementById("sub-poliempleo");
       const subPr = document.getElementById("sub-practicas");
+      const titlePe = linkPe ? linkPe.querySelector(".system-title") : null;
+      const titlePr = linkPr ? linkPr.querySelector(".system-title") : null;
+      const origTitlePe = titlePe ? titlePe.textContent : "";
+      const origTitlePr = titlePr ? titlePr.textContent : "";
+
+      window.addEventListener("pageshow", function (e) {
+        linkPe.classList.remove("busy");
+        linkPr.classList.remove("busy");
+        setText(titlePe, origTitlePe);
+        setText(titlePr, origTitlePr);
+        if (e.persisted || accountsByEmail.size > 0) {
+          syncSelectionUI();
+        }
+      });
 
       linkPe.href = POLIEMPLEO_URL;
       linkPr.href = PRACTICAS_URL;
 
       let accountsByEmail = new Map();
 
+      function setText(el, value) {
+        if (el) el.textContent = value;
+      }
+
       function showError(msg) {
+        if (!errorEl) return;
         if (!msg) {
           errorEl.textContent = "";
           errorEl.classList.remove("visible");
@@ -385,6 +404,17 @@
         }
         errorEl.textContent = msg;
         errorEl.classList.add("visible");
+      }
+
+      async function apiFetch(path, options) {
+        try {
+          const res = await fetch(API_BASE + path, options);
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("application/json")) return res;
+        } catch (_) {
+          // fallback directo al puerto 8000 si el proxy Nginx no está activo
+        }
+        return fetch(baseHost + ":8000/api/v1" + path, options);
       }
 
       function populateDropdown(accounts) {
@@ -433,20 +463,27 @@
 
         if (!acc) {
           sessionStorage.removeItem(STORAGE_KEY);
-          badgeEl.textContent = "Ingreso manual";
-          statusEl.innerHTML = "<span>Elige un perfil para entrar directamente sin volver a iniciar sesión.</span>";
+          setText(badgeEl, "Ingreso manual");
+          if (statusEl) {
+            statusEl.textContent = "";
+            const span = document.createElement("span");
+            span.textContent = "Elige un perfil para entrar directamente sin volver a iniciar sesión.";
+            statusEl.appendChild(span);
+          }
 
           linkPe.classList.remove("sso-ready", "disabled");
           linkPr.classList.remove("sso-ready", "disabled");
           linkPe.removeAttribute("aria-disabled");
           linkPr.removeAttribute("aria-disabled");
-          subPe.textContent = "Bolsa de empleo y pasantías";
-          subPr.textContent = "Gestión de informes F_AA_119";
+          linkPe.removeAttribute("title");
+          linkPr.removeAttribute("title");
+          setText(subPe, "Bolsa de empleo y pasantías");
+          setText(subPr, "Gestión de informes F_AA_119");
           return;
         }
 
         sessionStorage.setItem(STORAGE_KEY, acc.email);
-        badgeEl.textContent = acc.role_group;
+        setText(badgeEl, acc.role_group);
 
         const systemsText = acc.poliempleo && acc.practicas
           ? "PoliEmpleo y Prácticas"
@@ -454,54 +491,61 @@
             ? "Solo PoliEmpleo"
             : "Solo Prácticas";
 
-        statusEl.textContent = "";
-        const infoSpan = document.createElement("span");
-        infoSpan.append("Sesión rápida: ");
-        const strongName = document.createElement("strong");
-        strongName.textContent = acc.label;
-        infoSpan.append(strongName, " (" + systemsText + ")");
-        const emailSpan = document.createElement("span");
-        emailSpan.className = "mono";
-        emailSpan.textContent = acc.email;
-        statusEl.append(infoSpan, emailSpan);
+        if (statusEl) {
+          statusEl.textContent = "";
+          const infoSpan = document.createElement("span");
+          infoSpan.append("Sesión rápida: ");
+          const strongName = document.createElement("strong");
+          strongName.textContent = acc.label;
+          infoSpan.append(strongName, " (" + systemsText + ")");
+          const emailSpan = document.createElement("span");
+          emailSpan.className = "mono";
+          emailSpan.textContent = acc.email;
+          statusEl.append(infoSpan, emailSpan);
+        }
 
         if (acc.poliempleo) {
           linkPe.classList.add("sso-ready");
           linkPe.classList.remove("disabled");
           linkPe.removeAttribute("aria-disabled");
-          subPe.textContent = "Entrar directo con SSO →";
+          linkPe.title = "Entrar directo a PoliEmpleo como " + acc.label;
+          setText(subPe, "Entrar directo con SSO →");
         } else {
           linkPe.classList.remove("sso-ready");
           linkPe.classList.add("disabled");
           linkPe.setAttribute("aria-disabled", "true");
-          subPe.textContent = "No aplica para rol " + acc.role_group;
+          linkPe.title = "No aplica para rol " + acc.role_group;
+          setText(subPe, "No aplica para rol " + acc.role_group);
         }
 
         if (acc.practicas) {
           linkPr.classList.add("sso-ready");
           linkPr.classList.remove("disabled");
           linkPr.removeAttribute("aria-disabled");
-          subPr.textContent = "Entrar directo con SSO →";
+          linkPr.title = "Entrar directo a Prácticas como " + acc.label;
+          setText(subPr, "Entrar directo con SSO →");
         } else {
           linkPr.classList.remove("sso-ready");
           linkPr.classList.add("disabled");
           linkPr.setAttribute("aria-disabled", "true");
-          subPr.textContent = "No aplica para rol " + acc.role_group;
+          linkPr.title = "No aplica para rol " + acc.role_group;
+          setText(subPr, "No aplica para rol " + acc.role_group);
         }
       }
 
-      async function enterSystem(target, linkEl, subEl) {
+      async function enterSystem(target, linkEl, subEl, titleEl) {
         const email = selectEl.value;
         const acc = accountsByEmail.get(email);
         if (!acc) return; // navegación normal
 
-        const prevText = subEl.textContent;
+        const labelEl = subEl || titleEl;
+        const prevText = labelEl ? labelEl.textContent : "";
         showError("");
         linkEl.classList.add("busy");
-        subEl.textContent = "Iniciando sesión…";
+        setText(labelEl, "Iniciando sesión…");
 
         try {
-          const res = await fetch(API_BASE + "/auth/sso-issue-demo", {
+          const res = await apiFetch("/auth/sso-issue-demo", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: acc.email, target: target })
@@ -528,10 +572,10 @@
           }
         } catch (err) {
           linkEl.classList.remove("busy");
-          subEl.textContent = prevText;
+          setText(labelEl, prevText);
           showError(
             (err && err.message ? err.message : "Error de conexión.") +
-            " Puedes continuar con «Ingreso manual»."
+            " Puedes continuar con «Selecciona un perfil» vacío para ingreso manual."
           );
         }
       }
@@ -542,18 +586,18 @@
         if (!selectEl.value) return;
         e.preventDefault();
         if (linkPe.classList.contains("disabled")) return;
-        enterSystem("poliempleo", linkPe, subPe);
+        enterSystem("poliempleo", linkPe, subPe, titlePe);
       });
 
       linkPr.addEventListener("click", function (e) {
         if (!selectEl.value) return;
         e.preventDefault();
         if (linkPr.classList.contains("disabled")) return;
-        enterSystem("practicas", linkPr, subPr);
+        enterSystem("practicas", linkPr, subPr, titlePr);
       });
 
       // Carga las cuentas activas desde la BD compartida (si SEED_DEMO=false se oculta el panel)
-      fetch(API_BASE + "/auth/quick-accounts")
+      apiFetch("/auth/quick-accounts")
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
         .then(function (data) {
           if (!data || data.enabled === false) {
