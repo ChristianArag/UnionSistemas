@@ -34,5 +34,5 @@ export function returnToPortal(): void {
     // Ignorar si sessionStorage no está disponible.
   }
   const portalBase = resolvePortalUrl();
-  window.location.replace(`${portalBase}/?volver=1`);
+  window.location.replace(`${portalBase}/`);
 }

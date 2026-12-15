@@ -68,7 +68,7 @@ services:
       APP_ENV: "production"
       DEBUG: "false"
       API_PREFIX: "/api/v1"
-      CORS_ORIGINS: "http://localhost:${PRACTICAS_PORT:-3002},http://localhost:${POLIEMPLEO_PORT:-3001},http://localhost:${PORTAL_PORT:-3000},http://practicas-frontend:3002,http://${SERVER_IP:-localhost}:${PRACTICAS_PORT:-3002},http://${SERVER_IP:-localhost}:${POLIEMPLEO_PORT:-3001},http://${SERVER_IP:-localhost}:${PORTAL_PORT:-3000}"
+      CORS_ORIGINS: "http://localhost:${PRACTICAS_PORT:-3002},http://localhost:${POLIEMPLEO_PORT:-3001},http://practicas-frontend:3002,http://${SERVER_IP:-localhost}:${PRACTICAS_PORT:-3002},http://${SERVER_IP:-localhost}:${POLIEMPLEO_PORT:-3001}"
       USE_SQLITE: "true"
       SQLITE_URL: "sqlite+aiosqlite:////database/union_sistemas.db"
       SEED_DEMO: "${SEED_DEMO:-true}"

@@ -10,7 +10,7 @@ function externalOrigin(req: NextRequest): string {
   return `${proto}://${host}`;
 }
 
-/** Recibe un token SSO efímero (desde la portada o desde Prácticas), inicia sesión y redirige. */
+/** Recibe un token SSO efímero desde Prácticas, inicia sesión y redirige. */
 export async function GET(req: NextRequest) {
   const origin = externalOrigin(req);
   const token = (req.nextUrl.searchParams.get("token") ?? "").trim();

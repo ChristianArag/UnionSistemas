@@ -74,3 +74,6 @@ credentials.json
 ~$*.docx
 .DS_Store
 Thumbs.db
+
+#AGENT
+AGENTS.md

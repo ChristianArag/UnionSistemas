@@ -65,7 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [activeForm, setActiveForm] = useState<FormularioHistorico | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Load session: prioritize incoming ?sso=<token> from Portal/PoliEmpleo, fallback to sessionStorage
+  // Load session: prioritize incoming ?sso=<token> from PoliEmpleo, fallback to sessionStorage
   useEffect(() => {
     let cancelled = false;
 

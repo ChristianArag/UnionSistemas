@@ -38,7 +38,7 @@ export function PortalLink({
   children,
   clearSession = false,
   role,
-  title = "Regresar al portal inicial para elegir otro perfil",
+  title = "Regresar al portal inicial",
 }: PortalLinkProps) {
   const [leaving, setLeaving] = useState(false);
 
@@ -62,7 +62,7 @@ export function PortalLink({
     }
 
     const portalBase = resolvePortalUrl();
-    window.location.replace(`${portalBase}/?volver=1`);
+    window.location.replace(`${portalBase}/`);
   }
 
   return (
