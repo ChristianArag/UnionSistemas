@@ -112,6 +112,18 @@ services:
     networks:
       - union_net
 
+  union_portal:
+    image: nginx:alpine
+    container_name: union_portal
+    restart: unless-stopped
+    ports:
+      - "${PORTAL_PORT:-3000}:80"
+    volumes:
+      - ./portal:/usr/share/nginx/html:ro
+      - ./portal/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - union_net
+
 volumes:
   union_db_data:
     name: union_sistemas_db_data

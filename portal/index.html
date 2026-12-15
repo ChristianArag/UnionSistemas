@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnionSistemas · FIS - EPN</title>
+  <style>
+    :root {
+      /* Paleta institucional EPN (misma que PoliEmpleo y Prácticas) */
+      --primary-dark: #0a1f40;
+      --primary: #0F2C59;
+      --accent: #DAC0A3;
+      --text-main: #F8FAFC;
+      --text-muted: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-main);
+      background-color: var(--primary-dark);
+      background-image: url('campus.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Overlay azul institucional: mismo efecto que el login de Prácticas */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 31, 64, 0.68) 0%, rgba(15, 44, 89, 0.82) 100%);
+      z-index: 0;
+    }
+
+    .portal {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      width: 100%;
+      animation: floatIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand-logo {
+      max-height: 92px;
+      width: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+    }
+
+    .divider {
+      width: 220px;
+      height: 1px;
+      border: none;
+      background: rgba(218, 192, 163, 0.55);
+      margin: 24px auto 28px;
+    }
+
+    .kicker {
+      margin: 0 0 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.4px;
+      color: var(--accent);
+    }
+
+    .question {
+      margin: 0 0 38px;
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.3px;
+      color: var(--text-main);
+    }
+
+    .systems {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px 48px;
+    }
+
+    .system-link {
+      display: inline-block;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(218, 192, 163, 0.55);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .system-link:hover,
+    .system-link:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    @media (max-width: 600px) {
+      .systems {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .question { font-size: 1.2rem; margin-bottom: 30px; }
+      .brand-logo { max-height: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="portal">
+    <img src="epn-logo.svg" class="brand-logo" alt="Escuela Politécnica Nacional" />
+    <hr class="divider" />
+
+    <p class="kicker">Facultad de Ingeniería de Sistemas</p>
+    <p class="question">Selecciona el sistema al que deseas ingresar</p>
+
+    <nav class="systems">
+      <a id="link-poliempleo" class="system-link" href="#">PoliEmpleo</a>
+      <a id="link-practicas" class="system-link" href="#">Prácticas Preprofesionales</a>
+    </nav>
+  </main>
+
+  <script>
+    const host = window.location.protocol + "//" + window.location.hostname;
+    document.getElementById("link-poliempleo").href = host + ":3001";
+    document.getElementById("link-practicas").href = host + ":3002";
+  </script>
+</body>
+</html>
