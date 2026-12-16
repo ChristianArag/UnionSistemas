@@ -31,16 +31,6 @@ export function NuevoInformeTab({ isActive, onTabChange }: NuevoInformeTabProps)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isActive]);
 
-  // Notify focus mode change asynchronously after hideHeader state updates
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      window.dispatchEvent(
-        new CustomEvent("toggle-focus-mode", { detail: { focus: hideHeader } })
-      );
-    }, 0);
-    return () => clearTimeout(timer);
-  }, [hideHeader]);
-
   const handleToggle = () => {
     setHideHeader((prev) => {
       const next = !prev;

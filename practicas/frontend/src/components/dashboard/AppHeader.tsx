@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { etiquetaRol } from "@/types/user";
+import { etiquetaRol, type RolUsuario } from "@/types/user";
+import type { TabId } from "@/types/tab";
 import { Badge } from "@/components/ui/Toast";
 import { Icon } from "@/components/ui/Icons";
 import { issueSsoTokenForPoliEmpleo } from "@/lib/api";
 import { returnToPortal } from "@/lib/portal";
+import { UserMenu } from "./UserMenu";
 
 const POLIEMPLEO_URL = process.env.NEXT_PUBLIC_POLIEMPLEO_URL || "http://localhost:3001";
 
@@ -27,11 +29,46 @@ function resolvePoliEmpleoBaseUrl(): string {
   }
 }
 
-interface AppHeaderProps {
-  onToggleSidebar: () => void;
+interface ModuleAction {
+  id: TabId;
+  label: string;
+  icon: ReactNode;
 }
 
-export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
+/** Módulos que ya existen en el sistema para cada rol (sin añadir apartados nuevos). */
+const MODULE_ACTIONS: Record<RolUsuario, ModuleAction[]> = {
+  estudiante: [
+    { id: "drafts", label: "Informes en Trámite", icon: <Icon.Clipboard size={16} /> },
+    { id: "new-report", label: "Nuevo informe", icon: <Icon.Plus size={16} /> },
+  ],
+  tutor: [
+    { id: "approvals", label: "Bandeja de Aprobaciones", icon: <Icon.Inbox size={16} /> },
+  ],
+  secretaria: [
+    { id: "approvals", label: "Bandeja de Aprobaciones", icon: <Icon.Inbox size={16} /> },
+    { id: "consult", label: "Bandeja Histórico", icon: <Icon.Users size={16} /> },
+    { id: "kpi", label: "Módulo KPI", icon: <Icon.BarChart size={16} /> },
+    { id: "acta", label: "Informes", icon: <Icon.FileText size={16} /> },
+    { id: "holidays", label: "Días Festivos", icon: <Icon.Calendar size={16} /> },
+    { id: "template", label: "Subir Excel", icon: <Icon.Sliders size={16} /> },
+  ],
+};
+
+function iniciales(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+interface AppHeaderProps {
+  onTabChange: (tab: TabId) => void;
+  onNewReport: () => void;
+}
+
+export function AppHeader({ onTabChange, onNewReport }: AppHeaderProps) {
   const { user, logout } = useAuth();
   const [openingPe, setOpeningPe] = useState(false);
   const [leavingPortal, setLeavingPortal] = useState(false);
@@ -39,6 +76,7 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
   if (!user) return null;
 
   const displayName = `${user.nombres} ${user.apellidos}`.trim();
+  const initials = iniciales(displayName);
   const canSsoToPoliEmpleo = user.rol === "estudiante" || user.rol === "secretaria";
 
   function handleReturnToPortal() {
@@ -47,8 +85,8 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
     returnToPortal();
   }
 
-  async function handleOpenPoliEmpleo(e: MouseEvent<HTMLAnchorElement>) {
-    if (!canSsoToPoliEmpleo || !user || openingPe) return;
+  async function handleOpenPoliEmpleo(e: MouseEvent<HTMLButtonElement>) {
+    if (!user || openingPe) return;
     e.preventDefault();
     const base = resolvePoliEmpleoBaseUrl();
     const tab = window.open("", "_blank");
@@ -56,6 +94,11 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
 
     setOpeningPe(true);
     try {
+      if (!canSsoToPoliEmpleo) {
+        if (tab) tab.location.href = base;
+        else window.open(base, "_blank", "noopener,noreferrer");
+        return;
+      }
       const token = await issueSsoTokenForPoliEmpleo(user.email, user.uid);
       const dest = `${base}/api/sso?token=${encodeURIComponent(token)}`;
       if (tab) {
@@ -74,22 +117,16 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
     }
   }
 
+  function handleModule(action: ModuleAction, close: () => void) {
+    close();
+    if (action.id === "new-report") onNewReport();
+    else onTabChange(action.id);
+  }
+
   return (
     <header className="app-header">
-      {/* Brand + Hamburger */}
+      {/* Brand */}
       <div className="header-brand">
-        {user.rol !== "estudiante" && (
-          <button
-            type="button"
-            className="btn-icon sidebar-toggle"
-            onClick={onToggleSidebar}
-            title="Mostrar / Ocultar Menú"
-            id="btn-toggle-sidebar"
-          >
-            <Icon.Menu size={18} />
-          </button>
-        )}
-
         {/* Institutional EPN crest */}
         <span className="brand-icon" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -100,67 +137,104 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
           />
         </span>
 
-        <div>
-          <h1>ESCUELA POLITÉCNICA NACIONAL</h1>
-          <p>Facultad de Ingeniería en Sistemas</p>
-        </div>
+        <h1>ESCUELA POLITÉCNICA NACIONAL</h1>
       </div>
 
-      {/* User info */}
+      {/* Menú de usuario: avatar circular + acciones del rol */}
       <div className="header-user">
-        <button
-          type="button"
-          className="header-portal-btn"
-          data-portal-return="true"
-          onClick={handleReturnToPortal}
-          disabled={leavingPortal}
-          aria-busy={leavingPortal || undefined}
-          title="Regresar al portal inicial"
-          id="btn-return-portal"
+        <UserMenu
+          trigger={<span className="user-avatar">{initials}</span>}
         >
-          <Icon.ArrowLeft size={14} strokeWidth={2.2} />
-          <span>{leavingPortal ? "Volviendo…" : "Portal inicial"}</span>
-        </button>
-        <a
-          href={POLIEMPLEO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={handleOpenPoliEmpleo}
-          className="header-sso-btn"
-          title={
-            canSsoToPoliEmpleo
-              ? "Abrir PoliEmpleo con tu sesión actual"
-              : "Abrir Bolsa de Empleo PoliEmpleo"
-          }
-          style={{ opacity: openingPe ? 0.75 : 1 }}
-        >
-          {openingPe ? "Abriendo…" : "PoliEmpleo ↗"}
-        </a>
-        <div className="user-info">
-          <span className="user-name" id="user-display-name">
-            {displayName}
-          </span>
-          <Badge
-            variant={
-              user.rol === "tutor"
-                ? "info"
-                : user.rol === "estudiante"
-                  ? "success"
-                  : "warning"
-            }
-          >
-            {etiquetaRol(user.rol)}
-          </Badge>
-        </div>
-        <button
-          type="button"
-          className="btn-icon btn-logout"
-          onClick={logout}
-          title="Cerrar Sesión"
-          id="logout-btn"
-        >
-          <Icon.LogOut size={18} />
-        </button>
+          {(close) => (
+            <>
+              <div className="user-menu-profile">
+                <span className="user-avatar user-avatar-lg">{initials}</span>
+                <div className="user-menu-identity">
+                  <strong title={displayName}>{displayName}</strong>
+                  <span title={user.email}>{user.email}</span>
+                  <Badge
+                    variant={
+                      user.rol === "tutor"
+                        ? "info"
+                        : user.rol === "estudiante"
+                          ? "success"
+                          : "warning"
+                    }
+                  >
+                    {etiquetaRol(user.rol)}
+                  </Badge>
+                </div>
+              </div>
+
+              <nav className="user-menu-list" role="none">
+                {MODULE_ACTIONS[user.rol].map((action) => (
+                  <button
+                    key={action.id}
+                    type="button"
+                    role="menuitem"
+                    className="user-menu-item"
+                    onClick={() => handleModule(action, close)}
+                  >
+                    {action.icon}
+                    <span>{action.label}</span>
+                  </button>
+                ))}
+              </nav>
+
+              <div className="user-menu-footer">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={(e) => {
+                    close();
+                    void handleOpenPoliEmpleo(e);
+                  }}
+                  className="user-menu-item user-menu-item-featured"
+                  title={
+                    canSsoToPoliEmpleo
+                      ? "Abrir PoliEmpleo con tu sesión actual"
+                      : "Abrir Bolsa de Empleo PoliEmpleo"
+                  }
+                  style={{ opacity: openingPe ? 0.75 : 1 }}
+                >
+                  <Icon.Briefcase size={16} />
+                  <span>{openingPe ? "Abriendo…" : "PoliEmpleo ↗"}</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  data-portal-return="true"
+                  onClick={() => {
+                    close();
+                    handleReturnToPortal();
+                  }}
+                  disabled={leavingPortal}
+                  aria-busy={leavingPortal || undefined}
+                  className="user-menu-item"
+                  title="Regresar al portal inicial"
+                  id="btn-return-portal"
+                >
+                  <Icon.ArrowLeft size={16} />
+                  <span>{leavingPortal ? "Volviendo…" : "Portada inicial"}</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    close();
+                    logout();
+                  }}
+                  className="user-menu-item user-menu-item-danger"
+                  title="Cerrar Sesión"
+                  id="logout-btn"
+                >
+                  <Icon.LogOut size={16} />
+                  <span>Cerrar Sesión</span>
+                </button>
+              </div>
+            </>
+          )}
+        </UserMenu>
       </div>
     </header>
   );

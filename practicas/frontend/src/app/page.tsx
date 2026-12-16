@@ -5,7 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { LoginScreen } from "@/components/auth/LoginScreen";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { BackNavigationGuard } from "@/components/navigation/BackNavigationGuard";
-import type { TabId } from "@/components/dashboard/Sidebar";
+import type { TabId } from "@/types/tab";
 import { InicioProcesoTab } from "@/components/tabs/InicioProcesoTab";
 import { NuevoInformeTab } from "@/components/tabs/NuevoInformeTab";
 import { EnTramiteTab } from "@/components/tabs/EnTramiteTab";
@@ -42,7 +42,7 @@ function isTabAllowed(rol: string, tab: TabId): boolean {
 
 
 export default function HomePage() {
-  const { user, activeForm, loading } = useAuth();
+  const { user, loading } = useAuth();
   const { forms, loading: formsLoading } = useFormularios();
   const [activeTab, setActiveTab] = useState<TabId | null>(null);
   const [hasSetInitialTab, setHasSetInitialTab] = useState(false);
@@ -64,24 +64,6 @@ export default function HomePage() {
   // initKey permite resetear el estado de InicioProcesoTab al crear un nuevo informe
   const [initKey, setInitKey] = useState(0);
   const [createdFormId, setCreatedFormId] = useState<string | null>(null);
-  const [localStats, setLocalStats] = useState<{
-    horas: number;
-    tipo_practica: string | null;
-  } | null>(null);
-
-  useEffect(() => {
-    const handleStatsChange = (e: Event) => {
-      const customEvent = e as CustomEvent;
-      setLocalStats(customEvent.detail);
-    };
-    window.addEventListener("active-form-data-change", handleStatsChange);
-    return () =>
-      window.removeEventListener("active-form-data-change", handleStatsChange);
-  }, []);
-
-  useEffect(() => {
-    setLocalStats(null);
-  }, [activeForm?.id]);
 
   // Al cargar el usuario y sus formularios, determinar la vista inicial inteligente
   useEffect(() => {
@@ -178,12 +160,6 @@ export default function HomePage() {
     setActiveTab("init-process");
   }
 
-  const displayHours = localStats ? localStats.horas : (activeForm?.horas ?? 0);
-  const displayTipo = localStats
-    ? localStats.tipo_practica
-    : (activeForm?.datos as { fase_1_registro_estudiante?: { informacion_practicas?: { tipo_practica?: string | null } } })
-        ?.fase_1_registro_estudiante?.informacion_practicas?.tipo_practica;
-
   const isStudent = user.rol === "estudiante";
   const isTutor = user.rol === "tutor";
   const isSecretaria = user.rol === "secretaria";
@@ -192,10 +168,8 @@ export default function HomePage() {
     <>
       <BackNavigationGuard />
       <DashboardShell
-        activeTab={safeTab}
         onTabChange={handleTabChange}
-        horasAcumuladas={displayHours}
-        tipoPractica={displayTipo}
+        onNewReport={handleNuevoInforme}
       >
       {/* Vista estudiante: crear / continuar informe */}
       {isStudent && (
