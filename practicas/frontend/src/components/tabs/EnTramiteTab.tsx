@@ -258,12 +258,9 @@ export function EnTramiteTab({
 
           {/* SECCIÓN SUPERIOR: TRÁMITES ACTIVOS */}
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
-              <Icon.Activity size={18} />
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--primary)", margin: 0 }}>
-                Trámites Activos
-              </h3>
-            </div>
+            <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--primary)", margin: "0 0 14px" }}>
+              Trámites Activos
+            </h3>
             {tramite.length === 0 ? (
               <div className="empty-state" style={{ padding: "20px", minHeight: "120px" }}>
                 <div className="empty-icon" style={{ fontSize: "1.5rem" }}>
@@ -289,12 +286,9 @@ export function EnTramiteTab({
 
           {/* SECCIÓN INFERIOR: HISTORIAL DE TRÁMITES */}
           <div style={{ borderTop: "1px solid var(--border-color)", paddingTop: "24px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
-              <Icon.History size={18} className="text-slate-600" />
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--primary)", margin: 0 }}>
-                Historial de Trámites
-              </h3>
-            </div>
+            <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--primary)", margin: "0 0 14px" }}>
+              Historial de Trámites
+            </h3>
             {historial.length === 0 ? (
               <div className="empty-state" style={{ padding: "20px", minHeight: "120px" }}>
                 <div className="empty-icon" style={{ fontSize: "1.5rem" }}>

@@ -113,8 +113,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 18px 16px;
+      gap: 8px;
+      padding: 22px 18px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
@@ -123,6 +123,15 @@
       color: var(--text-main);
       text-decoration: none;
       transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .system-icon {
+      display: block;
+      height: 48px;
+      width: 48px;
+      margin: 0 auto 2px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.4));
     }
 
     .system-title {
@@ -153,6 +162,11 @@
       .brand-logo {
         max-height: 74px;
       }
+
+      .system-icon {
+        height: 42px;
+        width: 42px;
+      }
     }
   </style>
 </head>
@@ -166,9 +180,11 @@
 
     <nav class="systems" aria-label="Sistemas disponibles">
       <a id="link-poliempleo" class="system-link" href="#">
+        <img src="IconoPoliEmpleo.png" class="system-icon" alt="" aria-hidden="true" />
         <span class="system-title">PoliEmpleo</span>
       </a>
       <a id="link-practicas" class="system-link" href="#">
+        <img src="IconoPoliPracticas.png" class="system-icon" alt="" aria-hidden="true" />
         <span class="system-title">Prácticas Preprofesionales</span>
       </a>
     </nav>
