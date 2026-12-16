@@ -11,7 +11,8 @@ generated/
 tests/
 inspect_db.py
 
-scripts/
+scripts/*
+!scripts/seed_formularios.py
 serviceAccountKey.json
 *.json
 !requirements.txt
