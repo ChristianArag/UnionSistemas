@@ -81,8 +81,13 @@ export function Logo() {
         alt="PoliEmpleo"
         className="h-11 w-11 shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-transform group-hover:scale-[1.03] md:h-12 md:w-12"
       />
-      <span className="epn-navbar-cursive text-white">
-        Poli<span className="text-[#DAC0A3]">Empleo</span>
+      <span className="flex flex-col leading-none">
+        <span className="epn-navbar-cursive text-white">
+          Poli<span className="text-[#DAC0A3]">Empleo</span>
+        </span>
+        <span className="mt-0.5 text-[10px] font-medium tracking-[0.06em] text-white/75">
+          Acercando a los mejores
+        </span>
       </span>
     </Link>
   );

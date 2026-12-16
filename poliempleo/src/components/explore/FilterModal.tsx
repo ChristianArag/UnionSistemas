@@ -29,7 +29,11 @@ export function FilterModal({ open, initial, onClose, onApply }: Props) {
   }, [open, onClose]);
 
   const toggle = (o: string) => setDraft((d) => (d.includes(o) ? d.filter((x) => x !== o) : [...d, o]));
-  const add = (o: string) => setDraft((d) => (d.includes(o) ? d : [...d, o]));
+  const setSelect = (options: readonly string[], value: string) =>
+    setDraft((d) => {
+      const rest = d.filter((x) => !options.includes(x));
+      return value ? [...rest, value] : rest;
+    });
   const visibleTags = useMemo(
     () => ALL_TAGS.filter((t) => t.toLowerCase().includes(tagQuery.trim().toLowerCase())),
     [tagQuery],
@@ -63,30 +67,23 @@ export function FilterModal({ open, initial, onClose, onApply }: Props) {
 
             <div className="flex-1 overflow-y-auto px-6 py-5">
               <div className="grid gap-4 sm:grid-cols-3">
-                {SELECTS.map((s) => (
-                  <label key={s.label} className="flex flex-col gap-1.5 text-[0.8rem] font-semibold text-[#1F2937]">
-                    {s.label}
-                    <select
-                      value=""
-                      onChange={(e) => { if (e.target.value) add(e.target.value); }}
-                      className="h-9 rounded-[6px] border border-[#CBD5E1] bg-white px-3 text-sm font-normal text-[#1F2937] outline-none transition focus:border-[#0F2C59] focus:shadow-[0_0_0_3px_rgba(15,44,89,0.10)]"
-                    >
-                      <option value="">Cualquiera</option>
-                      {s.options.map((o) => <option key={o} value={o}>{o}</option>)}
-                    </select>
-                  </label>
-                ))}
+                {SELECTS.map((s) => {
+                  const current = draft.find((x) => s.options.includes(x)) ?? "";
+                  return (
+                    <label key={s.label} className="flex flex-col gap-1.5 text-[0.8rem] font-semibold text-[#1F2937]">
+                      {s.label}
+                      <select
+                        value={current}
+                        onChange={(e) => setSelect(s.options, e.target.value)}
+                        className="h-9 rounded-[6px] border border-[#CBD5E1] bg-white px-3 text-sm font-normal text-[#1F2937] outline-none transition focus:border-[#0F2C59] focus:shadow-[0_0_0_3px_rgba(15,44,89,0.10)]"
+                      >
+                        <option value="">Cualquiera</option>
+                        {s.options.map((o) => <option key={o} value={o}>{o}</option>)}
+                      </select>
+                    </label>
+                  );
+                })}
               </div>
-
-              {draft.length ? (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {draft.map((o) => (
-                    <button key={o} onClick={() => toggle(o)} className="rounded-full bg-[#0F2C59] px-3 py-1 text-xs font-semibold text-white transition hover:bg-[#1A3E75]">
-                      {o} ×
-                    </button>
-                  ))}
-                </div>
-              ) : null}
 
               <div className="mt-6">
                 <p className="mb-2 text-[0.8rem] font-semibold text-[#1F2937]">Etiquetas</p>

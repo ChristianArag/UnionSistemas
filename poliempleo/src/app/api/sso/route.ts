@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { consumeSsoToken, homeFor, issueSessionToken, SESSION_COOKIE, type Role } from "@/lib/auth";
+import { consumeSsoToken, issueSessionToken, SESSION_COOKIE } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
   }
 
   const { token: sessionToken, expires } = issueSessionToken(Number(row.id));
-  const dest = next.startsWith("/") && !next.startsWith("//") ? next : homeFor(row.role as Role);
+  const dest = next.startsWith("/") && !next.startsWith("//") ? next : "/";
   const res = NextResponse.redirect(new URL(dest, origin));
   res.headers.set("Cache-Control", "no-store");
   res.cookies.set(SESSION_COOKIE, sessionToken, {

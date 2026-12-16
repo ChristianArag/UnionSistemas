@@ -21,7 +21,7 @@ type Opcion = {
 
 const OPCIONES: Opcion[] = [
   { text: "poliEmpleo", imagen: "/poliempleo.jpg", angulo: 0, href: "#conecta", negrita: true },
-  { text: "Postulante", imagen: "/estudiante.jpg", angulo: 120, href: "/postulante" },
+  { text: "Postulante", imagen: "/estudiante.jpg?v=2", angulo: 120, href: "/postulante" },
   { text: "Empresas", imagen: "/empresa.png", angulo: 180, href: "/empresa-acceso" },
   { text: "Administración", imagen: "/administracion.png", angulo: 240, href: "/admin-acceso" },
 ];
