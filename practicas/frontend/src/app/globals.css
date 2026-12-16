@@ -615,6 +615,44 @@ body {
   gap: 10px;
 }
 
+/* Acceso rápido al portal: cresta EPN + "PORTAL" en la firma cursiva del login. */
+.header-portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid rgba(218, 192, 163, 0.35);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.header-portal-link:hover:not(:disabled),
+.header-portal-link:focus-visible {
+  background: rgba(218, 192, 163, 0.16);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.header-portal-link:disabled { opacity: 0.7; cursor: wait; }
+
+.header-portal-icon {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-portal-cursive {
+  font-family: 'Allura', 'Great Vibes', 'Alex Brush', cursive;
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
 /* Menú de usuario: avatar circular + desplegable (mismo patrón que PoliEmpleo). */
 .user-menu-root {
   position: relative;
@@ -1291,6 +1329,9 @@ body {
   .brand-logo-img { height: 36px; width: 36px; }
   .header-brand h1 { font-size: 1.35rem; }
   .header-user { gap: 6px; }
+  .header-portal-link { padding: 3px 9px; gap: 6px; }
+  .header-portal-icon { height: 19px; }
+  .header-portal-cursive { font-size: 1.15rem; }
   .user-menu-dropdown {
     position: fixed;
     top: 60px;

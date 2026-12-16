@@ -105,6 +105,11 @@ export function Navbar() {
     <header className="epn-header sticky top-0 z-50 text-white">
       <div className="mx-auto flex min-h-[56px] max-w-6xl items-center gap-x-5 px-4 py-2 md:min-h-[64px]">
         <Logo />
+        <PortalLink className="epn-portal-shortcut" title="Ir al portal inicial">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/epn_LogoSolo.png" alt="" aria-hidden="true" className="epn-portal-shortcut-icon" />
+          <span className="epn-portal-cursive">Portal</span>
+        </PortalLink>
         {user ? (
           <div className="ml-auto flex items-center gap-1">
             {/* Mensajes: aún no existe la función; el icono queda visible como lugar reservado. */}

@@ -142,8 +142,22 @@ export function AppHeader({ onTabChange, onNewReport }: AppHeaderProps) {
         </h1>
       </div>
 
-      {/* Menú de usuario: avatar circular + acciones del rol */}
+      {/* Acceso rápido al portal + menú de usuario */}
       <div className="header-user">
+        <button
+          type="button"
+          className="header-portal-link"
+          data-portal-return="true"
+          onClick={handleReturnToPortal}
+          disabled={leavingPortal}
+          aria-busy={leavingPortal || undefined}
+          title="Ir al portal inicial"
+          id="btn-header-portal"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/epn_LogoSolo.png" alt="" aria-hidden="true" className="header-portal-icon" />
+          <span className="header-portal-cursive">Portal</span>
+        </button>
         <UserMenu
           trigger={<span className="user-avatar">{initials}</span>}
         >
