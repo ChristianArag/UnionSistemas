@@ -11,6 +11,7 @@ Este directorio contiene los scripts utilitarios, migradores de datos y herramie
 | [`setup_sqlite_schema.sql`](./setup_sqlite_schema.sql) | SQLite | DDL canónico de creación de tablas del RediseñoBD (`Usuario`, `Formulario`, `FormularioDetalle`, `FileStorage`, `ActaDocumento`). | `python -c "import sqlite3; conn = sqlite3.connect('../storage/database/epn_informes.db'); conn.executescript(open('scripts/setup_sqlite_schema.sql', encoding='utf-8').read()); conn.close()"` |
 | [`setup_dgip_simulation.sql`](./setup_dgip_simulation.sql) | SQL Server | Creación de base de datos `DGIP`, tablas maestras y vistas estandarizadas (`vwAlumno`, `vwTutor`, `vwCarrera`, `vwConvenio`, etc.). | Ejecutar en Azure Data Studio / SSMS conectado al contenedor `epn_sqlserver` (puerto 14333). |
 | [`seed_usuarios.py`](./seed_usuarios.py) | SQLite | Puebla los usuarios iniciales de prueba (1 Tutor, 1 Secretaría, 4 Estudiantes) con contraseñas hasheadas (`epn2026`). | `python scripts/seed_usuarios.py` |
+| [`seed_formularios.py`](./seed_formularios.py) | SQLite | Siembra formularios institucionales `F_AA_119_v4` (`Formulario` + `FormularioDetalle`) en múltiples estados y modalidades de forma idempotente. Se ejecuta automáticamente al levantar Docker (`SEED_DEMO=true`). | `python scripts/seed_formularios.py [--db-file RUTA] [--force]` |
 
 ---
 

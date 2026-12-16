@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
@@ -38,6 +39,18 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # Sembrar usuarios por defecto si la tabla está vacía
         user_repo = SQLiteUsuarioRepository(settings.sqlite_url_resolved)
         await user_repo.seed_default_users()
+
+        # Sembrar formularios F_AA_119_v4 de demostración al inicializar (idempotente)
+        if settings.seed_demo:
+            from scripts.seed_formularios import seed_formularios
+
+            seed_res = await asyncio.to_thread(seed_formularios, settings.sqlite_file_path)
+            if seed_res["inserted"] > 0:
+                logger.info(
+                    "Seed automático de formularios F_AA_119_v4 completado: %d insertados (total=%d).",
+                    seed_res["inserted"],
+                    seed_res["total_existing"],
+                )
 
     yield
 

@@ -30,8 +30,9 @@ RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements_linux.txt \
     && rm requirements_linux.txt
 
-# Copiar código de la aplicación
+# Copiar código de la aplicación y scripts de inicialización
 COPY app/ ./app/
+COPY scripts/ ./scripts/
 
 # Directorios de storage y BD compartida (/database)
 RUN mkdir -p /database /app/storage/database /app/storage/templates \
