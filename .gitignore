@@ -75,5 +75,8 @@ credentials.json
 .DS_Store
 Thumbs.db
 
-#AGENT
+# AGENT
 AGENTS.md
+
+# Memory
+.workbuddy-ai/

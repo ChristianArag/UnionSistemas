@@ -191,10 +191,6 @@ export function listNotifications(userId: number) {
   }));
 }
 
-export function allTagNames(): string[] {
-  return getDb().prepare("SELECT name FROM tags ORDER BY name").all().map((r) => s(r.name));
-}
-
 // ---------------- Buscador global ----------------
 
 export interface SearchParams { q: string; cat: string; modality: string; career: string; tags: string[]; mode: "or" | "and" }

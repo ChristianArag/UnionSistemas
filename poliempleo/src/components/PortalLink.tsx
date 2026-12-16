@@ -38,7 +38,7 @@ export function PortalLink({
   children,
   clearSession = false,
   role,
-  title = "Regresar al portal inicial",
+  title = "Ir a la portada inicial",
 }: PortalLinkProps) {
   const [leaving, setLeaving] = useState(false);
 
@@ -76,28 +76,7 @@ export function PortalLink({
       aria-busy={leaving || undefined}
       className={className}
     >
-      {leaving ? (
-        <span>Volviendo…</span>
-      ) : (
-        children ?? (
-          <>
-            <svg
-              viewBox="0 0 24 24"
-              className="size-3.5 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M19 12H5" />
-              <path d="m12 19-7-7 7-7" />
-            </svg>
-            <span>Portal inicial</span>
-          </>
-        )
-      )}
+      {leaving ? <span>Volviendo…</span> : children}
     </button>
   );
 }
