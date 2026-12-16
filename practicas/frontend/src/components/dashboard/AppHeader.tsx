@@ -131,13 +131,15 @@ export function AppHeader({ onTabChange, onNewReport }: AppHeaderProps) {
         <span className="brand-icon" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-poli.png"
-            alt="Escuela Politécnica Nacional"
+            src="/IconoPoliPracticas.png"
+            alt="PoliPrácticas"
             className="brand-logo-img"
           />
         </span>
 
-        <h1>ESCUELA POLITÉCNICA NACIONAL</h1>
+        <h1>
+          Poli<span>Prácticas</span>
+        </h1>
       </div>
 
       {/* Menú de usuario: avatar circular + acciones del rol */}

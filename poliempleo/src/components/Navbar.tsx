@@ -77,11 +77,11 @@ export function Logo() {
     <Link href="/" className="group flex items-center gap-2.5 text-white">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logo-poli.png"
-        alt="Escuela Politécnica Nacional"
-        className="h-8 w-auto shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] transition-transform group-hover:scale-[1.03] md:h-9"
+        src="/IconoPoliEmpleo.png"
+        alt="PoliEmpleo"
+        className="h-11 w-11 shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-transform group-hover:scale-[1.03] md:h-12 md:w-12"
       />
-      <span className="text-[0.95rem] font-bold uppercase leading-[1.2] tracking-[0.4px] text-white">
+      <span className="epn-navbar-cursive text-white">
         Poli<span className="text-[#DAC0A3]">Empleo</span>
       </span>
     </Link>
