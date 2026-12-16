@@ -115,7 +115,7 @@ export function AppHeader({ onToggleSidebar }: AppHeaderProps) {
           onClick={handleReturnToPortal}
           disabled={leavingPortal}
           aria-busy={leavingPortal || undefined}
-          title="Regresar al portal inicial para elegir otro perfil"
+          title="Regresar al portal inicial"
           id="btn-return-portal"
         >
           <Icon.ArrowLeft size={14} strokeWidth={2.2} />

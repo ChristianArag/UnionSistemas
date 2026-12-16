@@ -217,17 +217,43 @@ body {
    ========================================================= */
 .login-screen {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  height: 100vh;
   min-height: 100vh;
   width: 100%;
+  padding: 2rem 1.5rem;
   background-image: url('/campus.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   position: relative;
-  overflow: hidden;
+  overflow-y: auto;
   font-family: 'Inter', sans-serif;
+}
+
+/* Dos tarjetas: formulario + acceso rápido, con el mismo patrón que el login de PoliEmpleo. */
+.login-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 896px;
+  margin: auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .login-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .login-card { padding: 24px; }
+  .login-form-grid { grid-template-columns: 1fr; gap: 8px; }
+  .login-form-label { text-align: left; padding-right: 0; }
+  .login-cursive-logo { font-size: 2.9rem; }
+  .login-demo-title { font-size: 0.95rem; }
 }
 
 /* Semi-transparent dark overlay for background image to improve contrast */
@@ -247,8 +273,8 @@ body {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   width: 100%;
-  max-width: 440px;
-  padding: 40px 35px;
+  min-width: 0;
+  padding: 32px;
   border-radius: 0px; /* Sharp corners like in mockup */
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
@@ -421,20 +447,97 @@ body {
 
 .login-cursive-logo {
   font-family: 'Allura', 'Great Vibes', 'Alex Brush', cursive;
-  font-size: 4.2rem;
+  font-size: 3.4rem;
   color: white;
   line-height: 0.9;
-  margin-bottom: 0px;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-.login-cursive-sub {
-  font-size: 0.58rem;
-  color: rgba(255, 255, 255, 0.75);
+/* Tarjeta de acceso rápido por rol (mismo patrón visual que PoliEmpleo). */
+.login-demo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.login-demo-badge {
+  display: inline-block;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2px 10px;
+  font-size: 10px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 2.5px;
-  font-weight: 500;
-  margin-bottom: 5px;
+  letter-spacing: 0.06em;
+  color: #DAC0A3;
+}
+
+.login-demo-title {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: white;
+}
+
+.login-demo-note {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.login-demo-note code {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1px 6px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.72rem;
+  color: white;
+}
+
+.login-demo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.login-demo-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
+  text-align: left;
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.login-demo-btn:hover:not(:disabled) {
+  border-color: rgba(218, 192, 163, 0.7);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.login-demo-btn:disabled { opacity: 0.6; cursor: wait; }
+.login-demo-role { display: block; font-size: 0.875rem; font-weight: 600; }
+.login-demo-who { display: block; margin-top: 2px; font-size: 0.75rem; color: rgba(255, 255, 255, 0.75); overflow-wrap: anywhere; }
+.login-demo-who code { font-family: 'Roboto Mono', monospace; font-size: 0.7rem; }
+.login-demo-arrow { flex-shrink: 0; font-weight: 600; color: #DAC0A3; }
+.login-demo-footer {
+  margin-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 16px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .login-error {
